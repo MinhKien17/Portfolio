@@ -7,6 +7,7 @@ import { skills } from "../../data/skills";
 import InkButton from "../../components/ui/InkButton";
 import MaskedWord from "../../components/ui/MaskedWord";
 import Written from "../../components/ui/Written";
+import ResumeModal from "./ResumeModal";
 
 export default function PersonalInfo() {
   const { t } = useLanguage();
@@ -15,6 +16,7 @@ export default function PersonalInfo() {
   const lastName = lastParts.join(" ");
   const featured = projects[0];
   const [showScrollCue, setShowScrollCue] = useState(true);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -92,8 +94,7 @@ export default function PersonalInfo() {
 
             <InkButton
               label={t("profile.resume")}
-              href={profile.resume}
-              download
+              onClick={() => setResumeOpen(true)}
             />
           </div>
 
@@ -174,6 +175,9 @@ export default function PersonalInfo() {
           />
         </button>
       </div>
+      {resumeOpen ? (
+        <ResumeModal onClose={() => setResumeOpen(false)} />
+      ) : null}
     </section>
   );
 }

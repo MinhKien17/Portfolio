@@ -36,7 +36,29 @@
       "cta": "View featured project",
       "portraitAlt": "Portrait of {name}"
     },
-    "resume": "Download CV",
+    "resume": "View CV",
+    "resumeModal": {
+      "dialogLabel": "CV Preview",
+      "switcherLabel": "CV versions",
+      "openNewTab": "Open in new tab",
+      "loading": "Loading CV…",
+      "versions": {
+        "en": {
+          "tab": "English",
+          "badge": "EN",
+          "title": "Curriculum Vitae — English",
+          "subtitle": "PDF · English version",
+          "download": "Download EN"
+        },
+        "vi": {
+          "tab": "Vietnamese",
+          "badge": "VI",
+          "title": "Curriculum Vitae — Vietnamese",
+          "subtitle": "PDF · Vietnamese version",
+          "download": "Download VI"
+        }
+      }
+    },
     "socials": {
       "github": "GitHub",
       "linkedin": "LinkedIn"

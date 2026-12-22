@@ -36,7 +36,29 @@
       "cta": "Xem dự án nổi bật",
       "portraitAlt": "Ảnh chân dung của {name}"
     },
-    "resume": "Tải CV",
+    "resume": "Xem CV",
+    "resumeModal": {
+      "dialogLabel": "Xem trước CV",
+      "switcherLabel": "Các phiên bản CV",
+      "openNewTab": "Mở tab mới",
+      "loading": "Đang tải CV…",
+      "versions": {
+        "en": {
+          "tab": "Tiếng Anh",
+          "badge": "EN",
+          "title": "CV — Phiên bản Tiếng Anh",
+          "subtitle": "PDF · Bản Tiếng Anh",
+          "download": "Tải bản EN"
+        },
+        "vi": {
+          "tab": "Tiếng Việt",
+          "badge": "VI",
+          "title": "CV — Phiên bản Tiếng Việt",
+          "subtitle": "PDF · Bản Tiếng Việt",
+          "download": "Tải bản VI"
+        }
+      }
+    },
     "socials": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
