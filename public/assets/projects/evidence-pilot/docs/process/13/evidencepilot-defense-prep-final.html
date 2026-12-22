@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvidencePilot · Bộ câu hỏi bảo vệ và giải thích main flow</title>
+<style>
+:root{--bg:#f5f5ef;--paper:#fff;--ink:#1c302c;--muted:#586b65;--line:#d9e1d7;--green:#256548;--lime:#d9edb4;--amber:#875700;--amber-bg:#fff2d3;--red:#934338;--blue:#315f8f;--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 "Segoe UI",Arial,sans-serif}a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #397dc9;outline-offset:3px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{position:sticky;top:0;height:100vh;padding:34px 23px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:25px}.brand{font-size:19px;font-weight:750;letter-spacing:-.5px}.brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-top:5px}.sidebar nav{display:grid;gap:4px}.sidebar nav a{text-decoration:none;color:var(--muted);padding:8px 0;font-size:13px}.sidebar nav a:hover{color:var(--ink)}.side-note{font-size:12px;color:var(--muted);margin-top:auto}.main{padding:34px 52px 70px;min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750;color:var(--muted)}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;color:var(--ink)}button:hover{background:#eaf0e4}.hero{padding:36px 40px;background:var(--ink);color:#fff;border-radius:22px}.hero .eyebrow{color:#d5e6cb}.hero h1{font-weight:550;letter-spacing:-1.8px;font-size:clamp(30px,3.3vw,48px);line-height:1.15;max-width:900px;margin:16px 0}.hero p{color:#d5e1d6;max-width:900px;margin:17px 0 0;font-size:17px}.verdict{display:inline-block;margin-top:22px;background:var(--lime);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:19px 0}.stat{border:1px solid var(--line);border-radius:var(--radius);padding:19px;background:#fff}.stat strong{display:block;font-size:30px;line-height:1.1}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:7px}.stat.highlight{background:#e6efd9}section{margin-top:52px}h2{font-size:26px;font-weight:680;letter-spacing:-.6px;margin:0 0 8px}h3{font-size:19px;line-height:1.35;margin:14px 0 7px}.intro{color:var(--muted);max-width:980px}.note{border-left:3px solid #90ac71;padding:4px 16px;font-size:14px;color:var(--muted);margin:17px 0}.warning{background:var(--amber-bg);border:1px solid #ebd3a2;border-radius:var(--radius);padding:20px 23px}.warning h3{margin-top:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.card p{margin:7px 0 0;font-size:14px}.card .tag{margin-bottom:6px}.tag{display:inline-block;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:750;letter-spacing:.4px}.tag.confirmed{background:#e5f0de;color:#2c613a}.tag.caveat{background:var(--amber-bg);color:var(--amber)}.tag.limit{background:#f8e6df;color:var(--red)}.tag.history{background:#eef0f7;color:#596483}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch;margin:20px 0}.flow-step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;min-height:145px}.flow-step b{display:block;margin-bottom:7px}.flow-step span{font-size:13px;color:var(--muted)}.flow-arrow{display:none}.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:auto;background:#fff}table{border-collapse:collapse;width:100%;font-size:13px}th{background:#eaf0e3;text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}.algo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.algo .card{min-height:210px}pre{background:#142521;color:#e0e8df;padding:15px;border-radius:8px;overflow:auto;font:12px/1.65 Consolas,monospace;white-space:pre-wrap}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink)}.toolbar input{flex:1;min-width:240px}.toolbar button[aria-pressed=true]{background:var(--ink);color:#fff}.count{font-size:13px;color:var(--muted);margin-left:auto}.qa-list{display:grid;gap:10px}.qa{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 17px}.qa summary{list-style:none;cursor:pointer;padding:16px 2px;font-weight:650}.qa summary::-webkit-details-marker{display:none}.qa summary:before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;margin-right:9px;color:var(--green);font-weight:800}.qa[open] summary:before{content:"−"}.qa .answer{border-top:1px solid var(--line);padding:13px 2px 17px;color:#31443e;font-size:14px}.qa .answer p{margin:5px 0}.qa .source{font-size:11px;color:var(--muted);margin-top:9px}.qa[hidden]{display:none}.source-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.source-list div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}.source-list code{overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:25px 17px}.main{padding:27px}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.algo{grid-template-columns:1fr}}
+@media(max-width:720px){.layout{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 19px;gap:11px}.sidebar nav{display:flex;gap:15px;overflow:auto}.sidebar nav a{white-space:nowrap;padding:3px 0;font-size:12px}.side-note{display:none}.brand span{display:inline;margin-left:8px}.main{padding:21px 17px 42px}.hero{padding:25px}.hero h1{font-size:34px}.hero p{font-size:15px}.stats{grid-template-columns:1fr 1fr;gap:9px}.grid,.flow,.source-list{grid-template-columns:1fr}.flow-step{min-height:0}.toolbar input{min-width:160px}.count{width:100%;margin:2px 0}.qa{padding:0 13px}h2{font-size:23px}}
+@media print{body{background:#fff;font-size:11px}.layout{display:block;max-width:none}.sidebar,.topline button,.toolbar{display:none!important}.main{padding:0}.hero{background:#fff;color:#16362b;border:2px solid #16362b;padding:22px}.hero p,.hero .eyebrow{color:#36463b}.stats{grid-template-columns:repeat(4,1fr)}section{margin-top:28px}.card,.qa,.flow-step,.stat{break-inside:avoid}.qa .answer{display:block}.qa summary:before{display:none}.qa summary{padding:7px 0;font-size:11px}.qa .answer{padding:5px 0;font-size:10px}.flow{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.main{overflow-wrap:anywhere}
+.study{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0;min-width:0}.study>summary{font-weight:700;cursor:pointer}.study h4{margin:16px 0 6px}.study p,.study li{font-size:14px}.source-ref{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.qa .source{overflow-wrap:anywhere}.formula{font-family:Consolas,monospace;overflow-wrap:anywhere}.vector-demo{border:1px solid var(--line);background:#eaf0e3;border-radius:var(--radius);padding:20px;margin:15px 0}.vector-demo select{max-width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}.vector-demo output{display:block;font-weight:750;font-size:24px;margin:10px 0}.study pre,.vector-demo pre{overflow-wrap:anywhere}.chapter-links{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:15px 0}
+.algorithm{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);min-width:0}.algorithm>h3{font-size:23px;letter-spacing:-.3px}.algorithm>h4{font-size:17px;margin:25px 0 8px}.algorithm>p,.algorithm>ol,.algorithm>ul{font-size:14px}.algorithm .algo{align-items:start}.algorithm th,.algorithm td{overflow-wrap:normal}.legacy-anchor{display:block}.chapter-links{padding:14px 0;border-block:1px solid var(--line)}
+@media print{.vector-demo select{display:none}.study{break-inside:auto}.source-ref{font-size:9px}.algorithm{margin-top:22px;padding-top:14px}.algorithm>h3{font-size:18px}.algorithm>h4{font-size:13px}.algorithm>p,.algorithm>ol,.algorithm>ul{font-size:11px}.chapter-links{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">EvidencePilot<span>Defense preparation</span></div>
+<nav aria-label="Mục lục">
+<a href="#overview">00 / Phạm vi</a>
+<a href="#architecture">01 / Kiến trúc</a>
+<a href="#flows">02 / Main flow</a>
+<a href="#algorithms">03 / Thuật toán</a>
+<a href="#questions">04 / Q&A</a>
+<a href="#limits">05 / Giới hạn</a>
+<a href="#sources">3.14 / File & hàm nguồn</a>
+</nav>
+<div class="side-note">Bản offline · cập nhật 03/10/2026<br>Cream & Forest<br><br>Tìm câu hỏi bằng ô search; mở từng mục để luyện nói.</div>
+</aside>
+<main class="main">
+<div class="topline"><span class="eyebrow">Báo cáo ôn bảo vệ / source-backed</span><button id="print" type="button">In / Lưu PDF</button></div>
+<header class="hero" id="overview">
+<span class="eyebrow">EvidencePilot · AI-assisted research evidence traceability</span>
+<h1>Hiểu đúng hệ thống.<br>Trả lời có bằng chứng.</h1>
+<p>Tài liệu ôn bảo vệ dựa trên source của <code>EvidencePilot</code> và <code>EvidencePilot_models</code>, đối chiếu architecture/AS-IS/demo. Chương 3 đã được mở rộng theo source ngày 03/10/2026; các main flow khác giữ snapshot gốc được ghi bên dưới. Mục tiêu là nói đúng implementation, chỉ rõ giới hạn và không biến heuristic thành “độ chính xác AI”.</p>
+<div class="verdict">Kết luận ngắn: Spring Boot là authority; AI là advisory; Student/Instructor giữ quyết định.</div>
+</header>
+<div class="stats" aria-label="Phạm vi snapshot">
+<div class="stat"><strong>2</strong><span>component repo: Java/React và FastAPI</span></div>
+<div class="stat"><strong>3</strong><span>actor chính: Student · Instructor · Admin</span></div>
+<div class="stat highlight"><strong>9</strong><span>main flow được lập bản đồ</span></div>
+<div class="stat"><strong id="qa-total">95</strong><span>câu hỏi luyện bảo vệ theo nhóm</span></div>
+</div>
+<p class="note">Snapshot gốc cho kiến trúc/main flow: 26/09/2026, EvidencePilot <code>a58c9b1</code> / model service <code>c8833ea</code>. Ghi chú <code>schema.sql</code> của lần ấy là lịch sử, không phải trạng thái working tree hiện tại. Bộ câu hỏi bao phủ flow/nhánh lỗi/thuật toán đã tìm thấy; không cam kết vô hạn mọi cách hỏi của hội đồng.</p>
+<p class="note"><a href="#algorithms">Chương 3 · Thuật toán</a> và Q&A liên quan đã đối chiếu lại ngày 03/10/2026: EvidencePilot <code>1dce735</code> clean; model service <code>1aaae89</code> cùng sửa đổi generation/catalog chưa commit có sẵn. Ví dụ vector/RRF/diff là minh họa tính tay, không phải inference/benchmark đo trên hệ thống. Không sửa product code, config hay dữ liệu trong task này.</p>
+
+<section id="architecture">
+<h2>1 · Bản đồ kiến trúc cần nói trong 30 giây</h2>
+<p class="intro">Đi từ browser vào backend, rồi mới sang các store/worker. Đừng mô tả FastAPI như nơi có quyền truy cập trực tiếp vào database.</p>
+<div class="flow">
+<div class="flow-step"><b>Browser / React</b><span>React Router, Context, Axios + JWT, STOMP/WebSocket. Route guard chỉ là UX.</span></div>
+<div class="flow-step"><b>Spring Boot</b><span>Controller → service → repository; authority cho authorization, trạng thái và business rule.</span></div>
+<div class="flow-step"><b>Durable work</b><span>RabbitMQ nhận extraction, AI evaluation và export; listener chạy trong cùng process Java.</span></div>
+<div class="flow-step"><b>Data stores</b><span>MySQL = business truth; MinIO = bytes/bundle/media; Qdrant = vector index.</span></div>
+<div class="flow-step"><b>FastAPI model</b><span>/extract, /ai/embeddings, /ai/generate; API-key boundary, stateless, provider adapter.</span></div>
+</div>
+<div class="grid">
+<article class="card"><span class="tag confirmed">ĐÃ XÁC NHẬN</span><h3>Vì sao tách ba loại store?</h3><p>MySQL tối ưu quan hệ và trạng thái; MinIO giữ file lớn; Qdrant tìm kiếm vector. Qdrant hit phải được backend map về <code>DocumentChunk</code> và kiểm quyền qua MySQL trước khi thành evidence.</p></article>
+<article class="card"><span class="tag confirmed">ĐÃ XÁC NHẬN</span><h3>Ai chịu trách nhiệm gì?</h3><p>FastAPI xử lý extraction/generation/embedding. Spring Boot quyết định được lưu gì, ai được xem/sửa, queue/job nào hoàn tất và human decision nào có hiệu lực.</p></article>
+<article class="card"><span class="tag caveat">CẦN NÓI ĐÚNG</span><h3>“Hybrid search” nghĩa gì?</h3><p>Qdrant lưu dense+sparse; SourceMatchingService tạo cả hai query và client dùng RRF khi sparse query không rỗng, còn fallback dense-only nếu sparse rỗng. Vì vậy phải nói theo request path, không gắn nhãn full hybrid cho mọi runtime.</p></article>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Boundary</th><th>Kiểm soát</th><th>Câu chốt khi bị hỏi</th></tr></thead>
+<tbody>
+<tr><td>Browser → BE</td><td>JWT filter, token version, session registry, role/resource checks</td><td>Frontend ẩn nút không phải security boundary.</td></tr>
+<tr><td>BE → model</td><td><code>X-API-Key</code>, tokenized download URL, host allowlist</td><td>Model không tự đọc MySQL/MinIO; backend cấp URL ngắn hạn.</td></tr>
+<tr><td>BE → Qdrant</td><td>project/reference filter + map hit về chunk</td><td>Similarity là vector proximity, không phải xác suất đúng.</td></tr>
+<tr><td>Async job</td><td>persist trạng thái, progress, result/error; polling/notification</td><td>Job <code>SUCCESS</code> không đồng nghĩa review <code>complete=true</code>.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="flows">
+<h2>2 · Main flow và câu trả lời 1 phút</h2>
+<p class="intro">Mỗi flow dưới đây có “đầu vào → xử lý → trạng thái → đầu ra → failure path”. Nếu hội đồng hỏi sâu, chuyển sang Q&A ở phần 4.</p>
+<div class="grid">
+<article class="card"><span class="tag confirmed">FLOW A</span><h3>Auth + workspace access</h3><p>Login tạo JWT có user/role/tokenVersion/JTI. Filter validate chữ ký, expiry, session và account. CurrentUserService kiểm project membership, project role, assignment và read-only status.</p></article>
+<article class="card"><span class="tag confirmed">FLOW B</span><h3>Upload → READY</h3><p>Lưu metadata/file, publish sau transaction commit, queue extraction. Worker extract hoặc dùng checkpoint, normalize blocks, chunk, batch embedding, persist chunks, upsert Qdrant, rồi mới mark READY.</p></article>
+<article class="card"><span class="tag confirmed">FLOW C</span><h3>DOI/OpenAlex</h3><p>Tra metadata/reference/cited-by; OA PDF có thể queue extraction. Metadata-only reference dừng ở trạng thái chưa retrievable cho Citation Review, không được giả vờ là evidence-ready.</p></article>
+<article class="card"><span class="tag confirmed">FLOW D</span><h3>Paper + References</h3><p>Instructor quản structure/assignment; Student sửa section được giao. Paper References là danh sách chọn theo paper; remove bị chặn 409 nếu citation đang dùng.</p></article>
+<article class="card"><span class="tag confirmed">FLOW E</span><h3>Citation Review</h3><p>Lấy saved section, fingerprint, tạo/deduplicate job, retrieve evidence từ paper References, generate structured findings, validate envelope/quotes/IDs, lưu snapshot/trace và hiển thị partial nếu có batch lỗi.</p></article>
+<article class="card"><span class="tag confirmed">FLOW F</span><h3>Evidence revision trace</h3><p>Student chọn action (ADD_CITATION, PARAPHRASE, QUALIFY, ...); backend kiểm content fingerprint. Save ghi after-passage/version; recheck dùng queue cũ; Instructor chấm EFFECTIVE/PARTIAL/INEFFECTIVE.</p></article>
+<article class="card"><span class="tag confirmed">FLOW G</span><h3>Self-check standard</h3><p>Requirement versioned, AI trả strict JSON với MET/PARTIAL/NOT_MET/UNVERIFIABLE và exact evidence. Cache theo input/prompt/generation fingerprint; không gọi là auto-grading.</p></article>
+<article class="card"><span class="tag confirmed">FLOW H</span><h3>Submit → feedback → approve</h3><p>Readiness kiểm fingerprint/snapshot. Submit tạo request + checkpoint + section snapshot. Return publish feedback và mở revision; Approve yêu cầu snapshot khớp, chuyển project APPROVED/read-only.</p></article>
+<article class="card"><span class="tag confirmed">FLOW I</span><h3>Traceability/export/notification</h3><p>Traceability JSON/CSV tổng hợp evidence/feedback/revision traces. Export ZIP TeX/media chạy async và lưu MinIO. Notification ghi MySQL trước WebSocket để reconnect không mất inbox.</p></article>
+</div>
+</section>
+
+<section id="algorithms">
+<h2>3 · Thuật toán và logic phải giải thích được</h2>
+<p class="intro">Một chương thống nhất: Chunking, Embedding và Hybrid RAG được tách riêng; các thuật toán còn lại đi theo đầu vào → từng bước → đầu ra → ví dụ → giới hạn. File và hàm nguồn nằm ngay dưới mục liên quan, với bảng tra cứu đầy đủ ở cuối chương.</p>
+<p class="note">Đối chiếu source ngày 03/10/2026: EvidencePilot <code>1dce735</code> (clean), model service <code>1aaae89</code> cùng các sửa đổi generation/catalog chưa commit. Mô tả engine/model là kiến thức nền có nguồn riêng; không đồng nghĩa đã đo inference, model digest hay cấu hình Qdrant live. Graph hiện không khả dụng (<code>Transport closed</code>), nên dùng source trên disk.</p>
+<nav class="chapter-links" aria-label="Mục lục thuật toán">
+<a href="#chunking">3.1 / Chunking</a><a href="#embedding">3.2 / Embedding</a><a href="#sparse-encoding">3.3 / Sparse</a><a href="#hybrid-rag">3.4 / Hybrid RAG</a><a href="#candidate-evidence">3.5 / Candidate & evidence</a><a href="#review-validation">3.6 / Citation Review</a><a href="#fingerprint-cache">3.7 / Fingerprint & cache</a><a href="#project-lifecycle">3.8 / State machine</a><a href="#jwt-auth">3.9 / JWT</a><a href="#lcs-diff">3.10 / LCS diff</a><a href="#feedback-anchor">3.11 / Anchor</a><a href="#standard-detection">3.12 / Nhận diện chuẩn</a><a href="#generation-validation">3.13 / JSON & fallback</a><a href="#sources">3.14 / File & hàm</a>
+</nav>
+<span id="chunk-embedding" class="legacy-anchor" aria-hidden="true"></span>
+<h3>Trước thuật toán: file không được đưa thẳng vào LLM review</h3>
+<p>File đi qua extraction để thành markdown, block tree và media. Block mang <code>type/text</code>, heading thêm <code>level</code> 1–6, caption là ngữ cảnh văn bản nếu có. Worker normalize block tree rồi mới chunk; model review về sau nhận text evidence đã truy hồi, không tự mở toàn bộ PDF hoặc truy cập database. Nhánh PAPER <code>.tex</code> có xử lý riêng trong worker; sơ đồ dưới mô tả ingestion thông thường, không phải mọi loại file hay luồng candidate re-extraction.</p>
+<div class="table-wrap"><table><thead><tr><th>File / đường xử lý</th><th>Dữ liệu đi vào chunking</th><th>Giới hạn cần nói rõ</th></tr></thead><tbody>
+<tr><td>PDF → MinerU</td><td>Markdown, content-list/block tree và media; Java đọc extraction bundle và normalize trước chunk.</td><td>Text/OCR/heading quality ảnh hưởng index. Ảnh chỉ có caption text trong chunk, không multimodal pixel embedding ở đường này.</td></tr>
+<tr><td>DOCX → parser</td><td>Paragraph/heading/list/table → markdown → blocks.</td><td>Parser hiện giữ text/bảng; không OCR ảnh DOCX theo đường này.</td></tr>
+<tr><td>MD / Markdown</td><td>UTF-8 text → parse heading/paragraph/list/table/code/reference blocks.</td><td>Raw markdown lưu riêng; reference blocks được bỏ khỏi retrieval chunks, không xóa nguồn gốc.</td></tr>
+<tr><td>PAPER .tex</td><td>Nhánh TeX riêng ở Java worker; không giả định FastAPI /extract hỗ trợ .tex.</td><td>Paper editable content khác corpus SOURCE được chọn trong References; không dùng file extension để bỏ qua quyền hoặc READY.</td></tr>
+</tbody></table></div>
+<p class="source-ref">File boundary: <code>E:/Code/SEP490/EvidencePilot_models/app/extraction.py</code> — <code>SUPPORTED_SUFFIXES</code>, PDF/DOCX/Markdown readers; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java</code> — bundle/TeX branches. Bộ report không chứa raw file, credentials hay dữ liệu Student.</p>
+<div class="flow" aria-label="Luồng lập chỉ mục nguồn">
+<div class="flow-step"><b>1 / Extract & normalize</b><span>File → markdown và block có type, heading level, text, caption. Worker normalize block tree trước khi chunk.</span></div>
+<div class="flow-step"><b>2 / Chunk ở Java</b><span>DocumentChunker tạo chuỗi có heading + body. Mỗi chuỗi giữ một vùng ngữ cảnh có thể truy hồi.</span></div>
+<div class="flow-step"><b>3 / Hai biểu diễn</b><span>Dense: FastAPI → Ollama. Sparse: Java hash và đếm token. Cả hai xuất phát từ cùng chuỗi chunk.</span></div>
+<div class="flow-step"><b>4 / Gắn đúng ID</b><span>MySQL giữ text/chunkIndex. Qdrant point ID = chunk UUID, chứa named vectors dense/sparse và payload.</span></div>
+<div class="flow-step"><b>5 / READY</b><span>Luồng ingestion thường chỉ gọi markReady sau persist và upsert Qdrant. Source còn phải được chọn vào paper References để review dùng.</span></div>
+</div>
+<p class="source-ref">Luồng hiện tại: <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java:185</code> (<code>processDocument</code>). Re-extraction qua candidate có bước prepare/activate riêng; sơ đồ này mô tả luồng ingestion thường.</p>
+
+
+<article class="algorithm" id="chunking">
+<h3>3.1 · Chunking — biến block thành đơn vị truy hồi có ngữ cảnh</h3>
+<p><b>Input:</b> danh sách block đã normalize, theo thứ tự tài liệu. <b>Output:</b> <code>List&lt;String&gt;</code> gồm heading prefix và body. Chunk chưa có vector hay quyền người dùng; ID được gắn khi persist. Mục đích là tạo đoạn đủ nhỏ để tìm kiếm nhưng vẫn giữ đối tượng, điều kiện, tên bảng và section.</p>
+<h4 id="chunking-rules">3.1.1 · Quy tắc và ngân sách kích thước</h4>
+<div class="table-wrap"><table><thead><tr><th>Thông số</th><th>Ý nghĩa chính xác trong code</th><th>Hệ quả</th></tr></thead><tbody>
+<tr><td><code>MAX_CHARS = 2000</code></td><td>Tính trên toàn chuỗi: heading prefix + ký tự xuống dòng + body, bằng <code>String.length()</code> của Java.</td><td>Đây là UTF-16 code units, không phải 2.000 từ hay 2.000 model tokens. Phần body có thể ngắn hơn 2.000.</td></tr>
+<tr><td><code>MAX_BLOCKS = 3</code></td><td>Gộp tối đa 3 block nội dung được render, đồng thời vẫn phải vừa giới hạn kích thước.</td><td>Ba đoạn ngắn có thể chung một chunk; hai đoạn dài có thể đã phải tách.</td></tr>
+<tr><td><code>LONG_BLOCK_OVERLAP = 150</code></td><td>Phần cuối của slice trước lặp lại ở đầu slice sau khi tách một block dài.</td><td>Các chunk tạo bằng gộp block bình thường không tự overlap. Đổi heading cũng không copy đuôi chunk trước.</td></tr>
+<tr><td>Heading tối đa 6 cấp</td><td>Giữ heading cha và heading hiện tại; đổi heading cấp L thì xóa các heading sâu hơn L.</td><td>Chunk Methods không mang heading con của Results vừa đi qua.</td></tr>
+<tr><td>Thứ tự điểm cắt</td><td>Trong nửa sau cửa sổ: newline → dấu <code>.?!</code> theo sau bởi whitespace → whitespace → hard cut.</td><td>Ưu tiên ranh giới đọc được, nhưng vẫn có fallback nếu text không có dấu/ngắt.</td></tr>
+</tbody></table></div>
+<div class="algo">
+<article class="card"><h3>Một lượt qua block tree</h3><p>Gặp heading thì flush các block đang gom và cập nhật prefix. Gặp nội dung thì render thành text; nếu thêm vào vượt 3 block hoặc 2.000 ký tự, flush trước khi thêm. Một block tự nó quá dài sẽ đi nhánh split riêng.</p><pre>prefix = heading cha + heading hiện tại
+chunk = prefix + "\n\n" + join(blocks, "\n\n")
+capacity(body) = 2000 - length(prefix) - (prefix rỗng ? 0 : 2)
+
+end = min(start + capacity, text.length)
+end = boundary ở nửa sau cửa sổ, nếu còn text
+nextStart = max(end - 150, start + 1)</pre><p><code>start + 1</code> bảo đảm vòng lặp tiến lên. Nếu heading/table header chiếm quá nhiều chỗ khiến capacity ≤150, code báo lỗi thay vì tạo slice không hữu ích.</p></article>
+<article class="card"><h3>Loại block ảnh hưởng dữ liệu embedding</h3><p><b>Reference block:</b> không đưa vào retrieval chunks; markdown gốc vẫn được giữ. <b>Image:</b> chỉ caption được render; path ảnh và pixels không đi vào dense embedding ở luồng này. <b>Table:</b> giữ caption/header, chia theo hàng khi quá dài; hàng quá dài mới tách slice có overlap.</p><p>Nhận diện type và heading phụ thuộc extraction/normalization đầu vào. Chunker giữ cấu trúc được cấp; nó không tự hiểu một đoạn là Methods hay Results bằng mô hình ngữ nghĩa.</p></article>
+</div>
+<p class="source-ref">Nguồn: <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentChunker.java:17</code> (<code>chunk</code>), <code>:110</code> (<code>splitLongBlock</code>), <code>:134</code> (<code>findBoundary</code>), <code>:159</code> (<code>splitTable</code>).</p>
+
+<h4 id="chunking-examples">3.1.2 · Ba ví dụ kiểm được bằng tay</h4>
+<details class="study" open><summary>Ví dụ A · 4 paragraph ngắn dưới cùng heading</summary>
+<p>Input dưới đây đều nhỏ hơn giới hạn. Chunk 1 chứa P1–P3; P4 sang chunk 2 vì cap 3 block. Heading được lặp lại, nhưng paragraph không bị copy giữa hai chunk.</p>
+<div class="algo"><div><h4>Block đầu vào</h4><pre>heading(level=1): Paper
+heading(level=2): Methods
+paragraph P1: We use a retrieval model.
+paragraph P2: Evidence comes from selected sources.
+paragraph P3: A reviewer checks each claim.
+paragraph P4: The result includes limitations.
+reference: Smith, 2024.</pre></div><div><h4>Chuỗi thực sự đưa đi embed</h4><pre>CHUNK 0
+# Paper
+## Methods
+
+We use a retrieval model.
+
+Evidence comes from selected sources.
+
+A reviewer checks each claim.
+
+CHUNK 1
+# Paper
+## Methods
+
+The result includes limitations.</pre></div></div>
+<p>Nếu sau đó gặp heading <code>Results</code>, chunk hiện tại được flush trước; chunk tiếp theo mang heading Results. Reference block không xuất hiện trong hai chuỗi trên.</p>
+</details>
+<details class="study"><summary>Ví dụ B · 5.000 ký tự không có dấu/ngắt: tính overlap chính xác</summary>
+<p>Lấy heading <code># Methods</code> dài 9 và hai newline, nên body capacity = 2.000 − 9 − 2 = <b>1.989</b>. Body là 5.000 chữ ASCII <code>x</code>, không có boundary tự nhiên. Interval dưới đây dùng chỉ số bắt đầu 0 và điểm cuối loại trừ.</p>
+<div class="table-wrap"><table><thead><tr><th>Chunk</th><th>Body lấy từ text gốc</th><th>Body length</th><th>Tổng với prefix</th></tr></thead><tbody>
+<tr><td>0</td><td><code>[0, 1989)</code></td><td>1.989</td><td>2.000</td></tr>
+<tr><td>1</td><td><code>[1839, 3828)</code></td><td>1.989</td><td>2.000</td></tr>
+<tr><td>2</td><td><code>[3678, 5000)</code></td><td>1.322</td><td>1.333</td></tr>
+</tbody></table></div>
+<p>Chunk 0 và 1 cùng chứa vùng <code>[1839,1989)</code>; chunk 1 và 2 cùng chứa <code>[3678,3828)</code>. Mỗi vùng lặp dài 150. Tổng body được embed là 5.300 ký tự cho text gốc 5.000: overlap giữ ngữ cảnh nhưng tốn thêm tính toán/lưu trữ. Nếu có newline hoặc dấu câu phù hợp, điểm cắt có thể sớm hơn và interval thay đổi.</p>
+</details>
+<details class="study"><summary>Ví dụ C · Table cần lặp header; image chỉ dùng caption</summary>
+<div class="algo"><div><h4>Table dài</h4><pre>CHUNK A
+# Results
+
+Table 1. Accuracy
+
+| Model | Score |
+| --- | --- |
+| model-0 | 0.81 |
+... các hàng còn vừa ...
+
+CHUNK B
+# Results
+
+Table 1. Accuracy
+
+| Model | Score |
+| --- | --- |
+... các hàng tiếp theo ...</pre><p>Đây là minh họa hình dạng, không phải text fixture đầy đủ. Các hàng bình thường không overlap; caption và hai dòng header lặp để điểm số vẫn có tên cột.</p></div><div><h4>Image block</h4><pre>image:
+  path = images/figure-1.png
+  caption = Accuracy improves after retrieval.
+
+rendered text:
+Accuracy improves after retrieval.</pre><p>Caption có thể được gộp với block khác nếu vừa giới hạn. Ảnh không caption cho rendered text rỗng và bị bỏ khỏi chunks; file/media vẫn được xử lý qua luồng lưu trữ riêng.</p></div></div>
+</details>
+<p class="source-ref">Các case tương ứng đã có trong <code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/DocumentChunkerTest.java</code>: 3-block grouping, heading change, long-block overlap, repeated table header. Test fixture là bằng chứng về rule; không đo chất lượng retrieval.</p>
+
+
+<h4>3.1.3 · Vì sao cách này được chọn, và nó không giải quyết điều gì?</h4>
+<p>Đây là <b>structural chunking + giới hạn ký tự</b>, không phải semantic chunking bằng model. Một lượt duyệt block; nhóm tối đa 3 block giữ chi phí ghép có trần, còn text dài sinh thêm slices. Chi phí thực tế phụ thuộc tổng text được đọc/copy, heading lặp và overlap; không phải chỉ đếm số paragraph.</p>
+<p>Prefix giúp một đoạn được tìm riêng vẫn mang ngữ cảnh heading. Overlap giữ đoạn nối khi một block quá dài; tăng overlap cũng tăng dữ liệu lặp và khả năng các hit gần nhau chứa cùng thông tin. Cắt bảng theo hàng giữ tên cột tốt hơn cắt mù theo ký tự, nhưng một hàng quá dài vẫn có thể bị tách giữa cấu trúc.</p>
+<p class="note">2.000 / 3 / 150 là rule hiện tại, chưa có benchmark trong các file này chứng minh là tối ưu. OCR sai, heading bị normalize sai hoặc caption thiếu sẽ đi tiếp vào index; chunker không tự chữa nội dung. Rule dùng UTF-16 length; fallback hard cut/overlap không có kiểm surrogate-boundary riêng như feedback anchor. Đổi rule cần tạo lại chunks và vectors, không chỉ sửa cấu hình search.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentChunker.java</code> — <code>chunk:17</code>, <code>render:83</code>, <code>composedLength:106</code>, <code>slices:120</code>, <code>splitTable:159</code>. Caller: <code>DocumentExtractionWorkerImpl.processDocument</code>. Test rule: <code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/DocumentChunkerTest.java</code>; không phải bằng chứng retrieval quality.</p>
+</article>
+<article class="algorithm" id="embedding">
+<h3>3.2 · Dense embedding — từ chuỗi text đến vector ngữ nghĩa</h3>
+<p><b>Input:</b> mỗi chuỗi chunk hoặc excerpt query. <b>Output:</b> một list số cho mỗi chuỗi; worker ingestion yêu cầu 768 chiều. Embedding chỉ là inference bằng model đã có, khác với generation trả JSON review và khác với sparse token hashing.</p>
+<h4 id="embedding-mechanism">3.2.1 · Tokenizer → encoder → pooling → vector</h4>
+<p>Mỗi chunk tạo <b>một vector</b>, bất kể nó chứa một câu hay ba paragraph. Ví dụ <code>v = [0.012, −0.034, …]</code> gồm 768 tọa độ trong contract ingestion. Tọa độ là đặc trưng do model học, không phải 768 từ khóa, 768 nhãn có tên hay một bản mã hóa có thể giải ngược chính xác thành text.</p>
+<div class="flow" aria-label="Cơ chế encoder ở mức mô hình">
+<div class="flow-step"><b>Text</b><span>Chuỗi heading + body. Đây là input mà backend đã chọn.</span></div>
+<div class="flow-step"><b>Tokenization</b><span>Model tokenizer tách text thành token/subword và tạo token IDs.</span></div>
+<div class="flow-step"><b>Encoder</b><span>Các lớp model tạo đặc trưng theo ngữ cảnh cho token.</span></div>
+<div class="flow-step"><b>Pooling</b><span>Gộp đặc trưng token thành một biểu diễn cho cả chuỗi.</span></div>
+<div class="flow-step"><b>Vector</b><span>Ollama trả danh sách số; Java ghép vector đúng chunk và kiểm 768 chiều.</span></div>
+</div>
+<p>Model card Nomic minh họa tokenizer → encoder → mean pooling (bỏ padding) → normalization. Java nhận vector từ Ollama, không triển khai các lớp này. <a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1.5">Nguồn: Nomic model card</a>. Settings mặc định <code>nomic-embed-text</code>, có thể override bằng <code>OLLAMA_EMBEDDING_MODEL</code>; chưa xác minh model digest đang chạy.</p>
+<details class="study"><summary>Vì sao vector gần nhau có thể biểu thị ý nghĩa gần nhau?</summary><p>Nomic học biểu diễn từ các cặp text liên quan/không liên quan qua contrastive training. Khi upload, app chỉ chạy inference; không huấn luyện lại model. <a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1.5#training">Nguồn: Nomic training</a>.</p><pre>Minh họa mean pooling, m token hợp lệ:
+v_j = (h_1j + h_2j + ... + h_mj) / m
+
+Mỗi token có biểu diễn theo ngữ cảnh.
+Pooling tạo một biểu diễn chung cho cả chunk.</pre><p>Một chunk chứa nhiều chủ đề có thể làm tín hiệu retrieval kém tập trung; một chunk quá ngắn có thể mất đối tượng, điều kiện hoặc đơn vị. Đây là lý do chunking và embedding cần được xem cùng nhau.</p></details>
+<div class="warning"><h3>Contract hiện tại và phần cần kiểm thêm</h3><p>App gửi <code>{model, input: texts}</code> đến <code>/api/embed</code>; không thêm task prefix, không đặt <code>dimensions</code> hay <code>truncate</code>. Nomic model card hướng dẫn prefix <code>search_document:</code>/<code>search_query:</code>. Đó là hướng dẫn cần đối chiếu với phiên bản model thực tế, chưa phải hành vi đã có trong project. <a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1.5#usage">Nomic usage</a>.</p><p>API Ollama mô tả mặc định <code>truncate=true</code> khi vượt context. Giới hạn 2.000 ký tự của Java không đo token của model; không được suy ra chắc chắn mọi input đều nằm trong context chỉ từ số ký tự. <a href="https://docs.ollama.com/api/embed">Ollama embed API</a>.</p></div>
+
+<h4 id="embedding-batches">3.2.2 · Batch, concurrency và invariant mapping</h4>
+<pre>Ví dụ có 65 chunks: C0 ... C64
+batch 0: C0 ... C31   → 32 vectors
+batch 1: C32 ... C63  → 32 vectors
+batch 2: C64          → 1 vector
+
+Worker pool: tối đa 2 batch chạy đồng thời trong một lượt embed
+Ghép kết quả: future(batch 0), rồi batch 1, rồi batch 2
+Invariant: chunks[i] ↔ dense[i] ↔ sparse[i] ↔ savedChunks[i]</pre>
+<p>Batch 1 có thể trả trước batch 0, nhưng code thu <code>Future</code> theo submission order. Nếu ghép theo thời gian hoàn thành, text C0 có thể bị gắn vector của C32: số chiều vẫn đúng mà evidence sai. Java dùng batch 32; FastAPI cho tối đa 64 texts trong một batch request. Batch càng lớn không làm mỗi vector “giỏi hơn”; nó thay đổi số lượt HTTP và tải xử lý.</p>
+<div class="table-wrap"><table><thead><tr><th>Tầng</th><th>Gọi gì / kiểm gì?</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Java worker</td><td><code>embed → embedBatch</code>; count bằng số chunk trong batch, mỗi vector 768 chiều.</td><td>Một vector cho mỗi chuỗi, giữ order.</td></tr>
+<tr><td>Java client</td><td><code>POST /ai/embeddings/batch</code> với <code>{texts:[...]}</code>; kiểm count, vector list không rỗng, ép giá trị Number sang Float.</td><td>Không tự tokenize/pool; chuyển và kiểm response.</td></tr>
+<tr><td>FastAPI</td><td>API-key boundary; strip input, reject batch rỗng/quá 64 hoặc text rỗng.</td><td>Gọi cùng hàm <code>generate_embeddings</code> cho single/batch.</td></tr>
+<tr><td>Ollama adapter</td><td><code>POST /api/embed</code>; local call gate; timeout 120 giây; kiểm count/list không rỗng rồi convert float.</td><td>Provider lỗi → 503; response không hợp lệ → 502.</td></tr>
+<tr><td>MySQL / Qdrant</td><td>MySQL: text, chunk UUID, index, active. Qdrant: UUID point, dense/sparse, payload document_id/chunk_id/chunk_index/text.</td><td>Text authoritative được đọc lại từ MySQL khi retrieval; Qdrant cũng giữ bản text trong payload.</td></tr>
+</tbody></table></div>
+<p class="source-ref">Nguồn: <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java:426</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java:432</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/main.py:161</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/ollama_client.py:92</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/models.py:137</code>. Các đường dẫn rút gọn ở đây được mở đầy đủ trong bảng nguồn cuối chương.</p>
+<p class="note">Kiểm count/kiểu số/chiều dài không chứng minh vector có chất lượng ngữ nghĩa. Code đã đọc cũng chưa có kiểm <code>isfinite</code> tường minh cho embedding. Một dense vector 768 float32 cần 3.072 byte dữ liệu số thuần; sparse, payload, index và overhead lưu trữ là phần bổ sung.</p>
+
+
+<details class="study"><summary>Đào sâu · Encoder tạo biểu diễn theo ngữ cảnh, không gán số bằng tay</summary>
+<p>Minh họa Transformer: token IDs được ánh xạ thành vector, kết hợp thông tin vị trí. Self-attention trộn thông tin giữa token; nhiều head quan sát các quan hệ khác nhau, rồi các lớp feed-forward/residual/normalization tiếp tục biến đổi biểu diễn. Đây là kiến thức nền, không phải code Java tự cài hay cấu hình chính xác của model Ollama đang chạy. <a href="https://arxiv.org/html/1706.03762v7#S3.SS2">Nguồn: Attention Is All You Need §3.2</a>.</p>
+<pre>X = các biểu diễn token
+Q = XWq, K = XWk, V = XWv
+Attention(Q,K,V) = softmax(QKᵀ / √dₖ)V
+
+Q/K/V ở đây là ma trận trong attention.
+Q KHÔNG phải Qdrant query hay câu hỏi người dùng.
+W là trọng số đã học; upload không cập nhật W.</pre>
+<p>Attention weights biểu thị mức trộn thông tin token, không phải mức đúng/sai của một claim. Sau encoder, pooling gộp biểu diễn token hợp lệ thành một vector cho cả chuỗi; padding không nên góp vào trung bình. Ví dụ toán học gán tay: hai biểu diễn <code>[1,0]</code> và <code>[0,1]</code> cho mean <code>[0.5,0.5]</code>; đây không phải output model thực.</p>
+<p>Chunk dài nhiều chủ đề có thể làm biểu diễn chung ít tập trung; chunk ngắn mất điều kiện cũng có thể truy hồi sai. Do đó tăng số chiều không tự chữa lỗi chunking, OCR hoặc corpus thiếu nguồn.</p>
+</details>
+
+<h4>3.2.3 · Cosine và ví dụ tương tác</h4>
+
+<p class="formula">cos(q,v) = Σ(qᵢ × vᵢ) / (√Σqᵢ² × √Σvᵢ²)</p>
+<p>Dense collection được tạo với distance <code>Cosine</code>. Cosine dùng cả vector để so sánh, không đếm số tọa độ bằng nhau. Chọn một tình huống để thấy phép tính; vector 3 chiều bên dưới được gán bằng tay cho mục đích giảng giải.</p>
+<div class="vector-demo">
+<label for="vector-case"><b>Thử tình huống vector minh họa</b></label><br>
+<select id="vector-case"><option value="near">Câu gần ý nghĩa</option><option value="different">Câu khác chủ đề</option><option value="contradiction">Cùng chủ đề, nhưng kết luận ngược</option></select>
+<pre id="vector-calculation"></pre>
+<output id="vector-score" aria-live="polite"></output>
+<p id="vector-meaning"></p><p class="source-ref">Số minh họa, không phải output của nomic-embed-text và không phải benchmark accuracy.</p>
+</div>
+
+<p>Vector zero làm mẫu số cosine bằng 0; ba vector minh họa đều khác zero. App đọc vector provider và kiểm count/dimension, nhưng các hàm embedding đã đọc chưa có kiểm norm-zero hoặc <code>isfinite</code> tường minh. Không biến việc “đủ 768 số” thành tuyên bố vector chắc chắn hợp lệ về mọi mặt.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java:426</code> — <code>embed/embedBatch</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java:432</code> — <code>generateEmbeddings</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/main.py</code> — single/batch routes; <code>E:/Code/SEP490/EvidencePilot_models/app/ollama_client.py:92</code> — <code>generate_embeddings</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/settings.py</code> — default model; đường dẫn đầy đủ ở 3.14.</p>
+</article>
+<article class="algorithm" id="sparse-encoding">
+<h3>3.3 · Sparse encoding — hash token và đếm tần suất</h3>
+<p><b>Input:</b> cùng text được dùng cho dense. <b>Output:</b> hai list song song <code>indices/values</code> chỉ chứa tọa độ có giá trị; không cấp phát một vector khổng lồ chứa toàn số 0. Java dùng cùng generator cho chunk và query để token có cùng cách ánh xạ.</p>
+<h4>3.3.1 · Hai biểu diễn bổ sung nhau như thế nào?</h4>
+<div class="table-wrap"><table><thead><tr><th></th><th>Dense</th><th>Sparse hiện tại</th></tr></thead><tbody>
+<tr><td>Tạo ở đâu?</td><td>Embedding model qua FastAPI/Ollama.</td><td><code>SparseVectorGenerator</code> trong Java.</td></tr>
+<tr><td>Biểu diễn</td><td>Vector đặc trưng ngữ nghĩa với 768 chiều trong contract ingestion.</td><td>Chỉ số token và tần suất, lưu bằng hai list <code>indices</code>/<code>values</code>.</td></tr>
+<tr><td>Thuật toán của app</td><td>Gửi text và nhận vector do model trả.</td><td>Lowercase → giữ <code>a-z0-9</code>/whitespace → bỏ English stop words → Murmur3 hash &amp; <code>0x7fffffff</code> → đếm → sort indices.</td></tr>
+<tr><td>Giúp tìm gì?</td><td>Cách diễn đạt khác nhau nhưng chủ đề/ý nghĩa liên quan.</td><td>Token trùng, thuật ngữ hoặc số còn lại sau normalization.</td></tr>
+<tr><td>Giới hạn</td><td>Gần nghĩa không bảo đảm cùng kết luận hoặc đúng điều kiện.</td><td>ASCII filter làm mất ký tự có dấu; hash có collision; stop words có cả <code>not/no</code>. Không dùng sparse để phán định mâu thuẫn.</td></tr>
+</tbody></table></div>
+<details class="study"><summary>Ví dụ sparse · “The model improves accuracy accuracy.”</summary><pre>lowercase + bỏ punctuation:
+the model improves accuracy accuracy
+
+bỏ stop word "the":
+model, improves, accuracy, accuracy
+
+h(token) = Murmur3_32(token) & 0x7fffffff
+count[h(model)] = 1
+count[h(improves)] = 1
+count[h(accuracy)] = 2
+
+indices = các h(token) được sort tăng dần
+values  = count tương ứng với từng index</pre><p>Đếm theo hash nên các token khác nhau có thể cộng vào cùng index khi collision. Java chưa làm BM25 đầy đủ; khi tạo collection, client cấu hình sparse <code>modifier="idf"</code> để Qdrant xử lý IDF. Collection đã tồn tại không được tái tạo bởi mỗi request, nên cấu hình bootstrap không tự chứng minh cấu hình live.</p></details>
+
+
+<h4>3.3.2 · Hashing và IDF không phải cùng một việc</h4>
+<p><code>Murmur3</code> ánh xạ token về integer, sau đó <code>&amp; Integer.MAX_VALUE</code> bỏ bit dấu. Nó không học ngữ nghĩa, không mã hóa bảo mật và không phải SHA-256 dùng cho fingerprint. <code>freq.merge</code> cộng số lần xuất hiện; sort indices rồi lấy values theo đúng thứ tự, tránh ghép nhầm index/count. Với T token và U hash khác nhau, thao tác đếm trung bình O(T), sort O(U log U), bộ nhớ O(U), ngoài bước đọc text.</p>
+<details class="study"><summary>Đào sâu · Qdrant IDF modifier thêm trọng số corpus</summary>
+<p>Collection bootstrap đặt <code>sparse.modifier="idf"</code>. Theo tài liệu Qdrant, IDF dùng thống kê theo shard; token hiếm có trọng số lớn hơn. Filter References không tự khiến thống kê IDF chỉ tính lại trên paper đó. App không gửi tham số IDF-scoping riêng. <a href="https://qdrant.tech/documentation/manage-data/indexing/#idf-modifier">Nguồn: Qdrant IDF Modifier</a>.</p>
+<pre>IDF(t) = ln(1 + (N - n(t) + 0.5)/(n(t) + 0.5))
+N: số documents/points trong thống kê shard
+n(t): số points có tọa độ t khác 0
+
+Ví dụ giả định N=100:
+n(t)=1  → IDF≈4.2097
+n(t)=80 → IDF≈0.2269</pre>
+<p>TF-count trong Java cộng IDF ở engine chưa chứng minh BM25 chuẩn: generator không có TF saturation hoặc document-length normalization của BM25. Với hash collision, thống kê cũng là thống kê trên tọa độ hash.</p>
+</details>
+<p class="note">Punctuation bị xóa chứ không thay bằng space: <code>state-of-art</code> trở thành <code>stateofart</code>; <code>3.14</code> thành <code>314</code>. Chữ có dấu có thể mất từng ký tự chứ không được transliterate. Stop words loại cả <code>not/no/never</code>, nên sparse không thể dùng riêng để kết luận phủ định hay mâu thuẫn. Sparse rỗng vẫn có nhánh dense-only ở search.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SparseVectorGenerator.java:44</code> — <code>generate</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/QdrantClientImpl.java:287</code> — <code>ensureCollection</code>; caller ingestion <code>processDocument</code>, caller query <code>SourceMatchingService.searchChunks</code>.</p>
+</article>
+<article class="algorithm" id="hybrid-rag">
+<h3>3.4 · Hybrid RAG — retrieval hai nhánh, bổ sung context, rồi review</h3>
+<p><b>RAG = Retrieval-Augmented Generation.</b> Trong project, “Generation” tạo <em>kết quả review có cấu trúc</em>, không phải tự viết bài thay Student. “Hybrid” nằm ở Retrieval: dense tìm đoạn gần ngữ nghĩa; sparse tìm token trùng; Qdrant hợp nhất thứ hạng bằng RRF. Không có nghĩa dùng hai LLM cùng bỏ phiếu.</p>
+<div class="flow" aria-label="Hybrid RAG hiện tại">
+<div class="flow-step"><b>R / Chọn corpus</b><span>Paper References → SOURCE active và READY/COMPLETED → allowed document IDs.</span></div>
+<div class="flow-step"><b>R / Hai query</b><span>Excerpt → dense qua Ollama và sparse qua Java. Cùng query text, hai tín hiệu khác nhau.</span></div>
+<div class="flow-step"><b>R / Prefetch + RRF</b><span>Cả hai nhánh có cùng document filter; lấy candidate pool rồi fusion thành top-K.</span></div>
+<div class="flow-step"><b>A / Context có ID</b><span>Đọc text từ MySQL, lọc active/allowed; gắn sourceId/chunkId/citationKey vào từng candidate.</span></div>
+<div class="flow-step"><b>G / Review + validate</b><span>Model trả verdict; Java kiểm envelope, exact quote và relation trước finding/snapshot.</span></div>
+</div>
+<h4>3.4.1 · Trình tự thực thi và vai trò từng tầng</h4>
+<div class="table-wrap"><table><thead><tr><th>Bước</th><th>Thực hiện</th><th>Hệ quả cần giải thích</th></tr></thead><tbody>
+<tr><td>0. Index trước</td><td>Source đã extract → chunk → dense/sparse → persist → upsert; sau đó mới READY và được chọn vào References.</td><td>Metadata DOI không có text/vector chưa trở thành evidence retrievable.</td></tr>
+<tr><td>1. Corpus</td><td><code>retrievableReferenceSources(paperId)</code> lấy References active, loại SOURCE chưa READY/COMPLETED. Tạo map <code>allowedDocuments</code>.</td><td>Không search mọi source của project hoặc toàn bộ collection một cách không giới hạn.</td></tr>
+<tr><td>2. Query embedding</td><td><code>generateEmbeddings(excerpts)</code> tạo dense theo thứ tự input; response count phải khớp.</td><td>Corpus và query cần embedding space tương thích. Không đủ khi chỉ “cùng 768 chiều”.</td></tr>
+<tr><td>3. Fanout query</td><td><code>searchChunks</code> dùng pool tối đa 4 query; mỗi query tự tạo sparse và gọi Qdrant. Thu Future theo submission order.</td><td>Giữ matches[i] đúng excerpt[i]. Đây không phải pool 2 batch của ingestion.</td></tr>
+<tr><td>4. Engine search</td><td>Sparse không rỗng: prefetch dense/sparse, cùng filter, RRF; sparse rỗng: dense-only. <code>safeTopK=clamp(topK,1,20)</code>.</td><td>“Hybrid” có điều kiện, không phải mọi query đều chạy hai nhánh.</td></tr>
+<tr><td>5. Candidate pool</td><td><code>candidateLimit=min(100,max(20,4×safeTopK))</code>. Review top-K 5 → 20/nhánh. Source suggestion top-K 20 → 80/nhánh.</td><td>Pool để fusion lớn hơn K cuối; 20/nhánh không có nghĩa gửi 40 chunk vào model.</td></tr>
+<tr><td>6. Qdrant response</td><td>Trả point ID và score; <code>with_payload=false</code>. ID không parse được bị bỏ khi map.</td><td>Payload có text trong index nhưng search path này không dùng nó làm text authoritative.</td></tr>
+<tr><td>7. MySQL hydrate</td><td>Gom unique chunk IDs, fetch một lượt, lọc chunk active, document tồn tại và nằm trong allowed map.</td><td>Vector hit cũ/missing/inactive không được nâng thành evidence. Không có bảo đảm trả đủ K sau khi lọc.</td></tr>
+<tr><td>8. Augment</td><td>Review gắn evidence vào từng câu; text context giới hạn 600 ký tự/chunk. Prompt JSON mang ID/title/text và policy section.</td><td>Model không đọc toàn bộ corpus. Quote phải nằm trong đúng context đã cấp.</td></tr>
+<tr><td>9. Generate/ground</td><td>Model → strict parsing + business validation → findings, batch snapshots, final/partial result.</td><td>Retrieval chọn “đoạn nào liên quan”; verdict xét “nó hỗ trợ hay mâu thuẫn thế nào”.</td></tr>
+</tbody></table></div>
+<pre>F = document_id thuộc allowedReferenceDocumentIds
+K = clamp(requestedTopK, 1, 20)
+
+if sparseQuery.indices rỗng:
+  query(qDense, using="dense", filter=F, limit=K)
+else:
+  L = min(100, max(20, 4*K))
+  prefetch dense(qDense, F, L)
+  prefetch sparse(qSparse, F, L)
+  main query = {rrf:{}}, limit=K
+
+ids/scores → MySQL chunks → active + allowed → evidence text</pre>
+<p class="note">Phân quyền người dùng nằm ở controller/current-user/service trước khi gọi luồng này; SourceMatchingService bổ sung <em>scope corpus và kiểm chunk/document</em>. Không nói vector filter thay thế toàn bộ authorization.</p>
+<h4>3.4.2 · RRF tính gì? Vì sao không cộng cosine với sparse score?</h4>
+<p>Hai nhánh có thang điểm khác nhau. RRF nhận vị trí từng chunk trong các danh sách, cộng đóng góp theo rank; chunk không xuất hiện ở một danh sách không có đóng góp từ danh sách đó. Với weight mặc định 1, công thức <code>score(d)=Σ 1/(k+rank_r(d))</code>. Tài liệu Qdrant dùng rank bắt đầu 0 và mặc định k=2; app gửi <code>{rrf:{}}</code>, không pin k/weights. Đây là tham chiếu tài liệu, chưa xác minh version/config server live. <a href="https://qdrant.tech/documentation/search/hybrid-queries/#reciprocal-rank-fusion-rrf">Nguồn: Qdrant RRF</a>.</p>
+<p>Ví dụ <b>thứ hạng gán tay</b>: dense xếp B,A,C; sparse xếp A,C,B. B đứng đầu dense nhưng A được hai nhánh cùng ưu tiên tốt, nên A lên đầu sau fusion.</p>
+<div class="table-wrap"><table><thead><tr><th>Chunk</th><th>Dense rank</th><th>Sparse rank</th><th>RRF với k=2</th><th>Rank cuối</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>0</td><td><code>1/3 + 1/2 = 0.8333</code></td><td>0</td></tr>
+<tr><td>B</td><td>0</td><td>2</td><td><code>1/2 + 1/4 = 0.7500</code></td><td>1</td></tr>
+<tr><td>C</td><td>2</td><td>1</td><td><code>1/4 + 1/3 = 0.5833</code></td><td>2</td></tr>
+</tbody></table></div>
+<p><code>similarityScore</code> là tên field backend dùng lại cho score trả về. Ở dense-only nó thuộc nhánh dense/Cosine; ở hybrid nó là fused score. Nhân 100 một fused score không biến nó thành “83,33% câu đúng”, không phải cosine nữa và không so thẳng với thang điểm của request dense-only.</p>
+<details class="study"><summary>Đào sâu · Qdrant thực hiện dense/sparse search bên trong như thế nào?</summary>
+<p>Theo tài liệu engine: HNSW là graph nhiều tầng để tiếp cận các vector gần query, nhưng planner có thể chọn full scan khi tập nhỏ/filter hẹp. Sparse index giống inverted index và dùng exact search. Java không cài hai engine này, không pin <code>ef/m/hnsw_config</code> trong request đang đọc. Vì vậy không khẳng định mọi request live đều đi HNSW hay đều exact dense. <a href="https://qdrant.tech/documentation/manage-data/indexing/#vector-index">Nguồn: Qdrant indexing</a>.</p>
+<p>RRF là bước fusion sau khi có danh sách candidate, không phải thuật toán tạo embedding và cũng không phải cross-encoder đọc claim–passage để rerank ngữ nghĩa.</p>
+</details>
+<h4>3.4.3 · Ví dụ từ claim đến finding</h4>
+<pre>Saved claim: "The experiment included 120 participants."
+References: Source A đã READY, Source B metadata-only
+
+Corpus retrievable: chỉ Source A
+Dense/sparse tìm được chunk của Source A:
+"The experiment included 80 participants."
+
+Backend cấp đúng source_id/chunk_id và text cho candidate.
+Model có thể trả SOURCE_DISCREPANCY + CONTRADICTS.
+Java yêu cầu quote "80 participants" nằm trong text được cấp.
+
+Similarity cao giúp tìm đúng chủ đề.
+Số 120 so với 80 và điều kiện nghiên cứu mới là chuyện phải đọc.</pre>
+<p>Đây là kịch bản minh họa, không phải kết quả model đã đo. Nếu model trích quote bịa hoặc ID của Source B chưa được retrieve, validation reject. Nếu evidence đã cắt 600 ký tự không chứa câu liên quan, model không được trích phần nằm ngoài context dù nó tồn tại ở cuối chunk gốc.</p>
+<h4>3.4.4 · Nhánh lỗi, retrieval miss và cách đánh giá</h4>
+<p>Không có References retrievable → kết quả evidence rỗng; Citation Review ghi limitation và vẫn có thể chạy policy review. Qdrant/embedding lỗi → propagate vào batch failure; không được âm thầm gọi đó là “không có bằng chứng trong toàn bộ tài liệu”. Hit bị drop sau hydrate có thể làm còn ít hơn K; luồng này không tự fetch bù thêm một vòng.</p>
+<p>Đường search đã đọc dùng RRF trực tiếp; không có bước gọi cross-encoder reranker, HyDE, MMR hay web search trong <code>SourceMatchingService.search → searchChunks</code>. Đây là mô tả request path này, không phải kết luận phủ định về mọi module khác. Thêm một kỹ thuật không tự chứng minh tăng chất lượng.</p>
+<p>Muốn đo: corpus/query gán nhãn và allowed scope cố định → Recall@K cho passage cần thiết, rank/MRR, grounding/quote validity, factual review outcomes do người gán nhãn, latency và provider cost. Một lỗi có thể do extraction, chunk boundary, embedding space, lexical normalization, candidate pool, context truncation hoặc semantic generation; không quy tất cả cho “LLM yếu”.</p>
+<h4>3.4.5 · Trade-off của toàn pipeline</h4>
+<div class="algo">
+<article class="card"><h3>Vì sao chọn 2.000 / 3 / 150?</h3><p>Đây là rule thiết kế đang dùng, không có bằng chứng trong các file đã đối chiếu rằng chúng là tối ưu thực nghiệm. Chunk nhỏ tăng số vector/request và dễ mất ngữ cảnh. Chunk lớn giữ nhiều ngữ cảnh hơn nhưng có thể trộn chủ đề; overlap giảm đứt đoạn với chi phí lặp. Muốn chứng minh lựa chọn tốt hơn cần corpus/queries gán nhãn, đo retrieval Recall@K, grounding, latency và kích thước index.</p></article>
+<article class="card"><h3>Khi đổi model hoặc khi một batch lỗi</h3><p>Đổi embedding model cần re-embed corpus và query tương ứng: cùng 768 chiều vẫn có thể thuộc hai không gian khác nhau. Đổi sang dimension khác còn cần sửa contract/collection. Batch lỗi hoặc vector không đúng 768 làm ingestion thất bại trước READY. Checkpoint có thể tiết kiệm extraction lại, nhưng không phải bằng chứng đã có vector hợp lệ.</p><p>MySQL và Qdrant không nằm trong một transaction chung ở flow thường; có thể đã lưu chunks khi upsert lỗi. Giữ trạng thái và retry phù hợp mới khôi phục được index đầy đủ.</p></article>
+</div>
+
+
+<article class="card" id="embedding-defense" style="margin-top:17px"><span class="tag confirmed">LUYỆN NÓI · 90 GIÂY</span><h3>Từ file đến Hybrid RAG · câu trả lời 90 giây</h3><p>“Sau extraction, backend nhận các block đã normalize và chunk theo cấu trúc. Mỗi chunk giữ heading, tối đa 3 block và 2.000 ký tự gồm cả prefix. Block dài hoặc hàng bảng quá dài được cắt có overlap 150; bảng lặp header, ảnh chỉ dùng caption. Việc này giúp evidence còn đủ ngữ cảnh khi được tìm lại.</p><p>Mỗi chuỗi chunk được gửi qua FastAPI đến embedding model trên Ollama, mặc định là nomic-embed-text. Model trả một vector; worker yêu cầu 768 chiều và giữ đúng thứ tự với text. Java gửi batch 32, tối đa hai batch xử lý đồng thời trong lượt embed, còn sparse được tạo bằng hash và đếm token. MySQL giữ text/ID; Qdrant giữ dense+sparse để tìm kiếm.</p><p>Khi review một câu, hệ thống tạo query vector theo cùng đường, lọc References được phép, rồi tìm top-K bằng dense hoặc dense+sparse RRF. Backend đọc lại text từ MySQL để model kiểm chứng. Điểm similarity chỉ giúp xếp hạng đoạn liên quan; nó không phải xác suất câu đúng, vì hai câu cùng chủ đề vẫn có thể mâu thuẫn.”</p></article>
+
+
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SourceMatchingService.java</code> — <code>search:52</code>, <code>searchChunks:91</code>, <code>fetchChunks:136</code>, <code>toSourceMatch:207</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/QdrantClientImpl.java:157</code> — <code>findClosestChunks</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/QdrantServiceImpl.java</code> — <code>upsertVectors/stageVectors</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java</code> — <code>retrieveCandidateEvidence/reviewPrompt/validateEvidence</code>. Đường dẫn đầy đủ ở 3.14.</p>
+</article>
+<article class="algorithm" id="candidate-evidence">
+<h3>3.5 · Candidate và evidence selection — ba đường xử lý khác nhau</h3>
+<p><b>Candidate</b> là đoạn trong section cần review; <b>chunk</b> là đoạn source đã index. Hai loại đều là text nhưng có vai trò và giới hạn khác nhau. Không áp dụng rule chunk 2.000/overlap 150 cho việc chia candidate của Citation Review.</p>
+<h4>3.5.1 · Review section: BreakIterator giữ offset vào saved LaTeX</h4>
+<ol>
+<li>Dùng <code>BreakIterator.getSentenceInstance(Locale.ENGLISH)</code> trên saved <code>contentTex</code>, không trên bản HTML preview.</li>
+<li>Mỗi sentence span được trim whitespace ở hai đầu và bỏ một dấu kết thúc <code>.?!</code> nếu có. Chỉ bỏ candidate khi span cuối cùng rỗng.</li>
+<li>Gán ID tăng dần cùng <code>[startOffset,endOffset)</code>; excerpt chính là substring tại range đó. Không có rule min 30/max 1.000 ở nhánh này.</li>
+<li>Chia danh sách thành batch 10. N candidate → <code>ceil(N/10)</code> batches; 23 candidate → 10/10/3.</li>
+<li>Trong mỗi batch: query từng excerpt top-K 5; dedup chunk ID <em>riêng từng candidate</em>; text mỗi evidence chỉ giữ tối đa 600 ký tự.</li>
+</ol>
+<pre>Saved text: "We use a model."
+candidate.text = "We use a model"
+candidate.startOffset = 0
+candidate.endOffset = 14   // dấu "." tại index 14 không nằm trong range
+saved.substring(0,14) == candidate.text</pre>
+<p>Sentence splitting chỉ chọn đơn vị review, không chứng minh mọi sentence là external claim. LaTeX command, viết tắt, công thức hoặc tiếng Việt có thể làm sentence boundary không như người đọc mong muốn. Policy section và semantic model quyết định nên flag điều gì; backend giữ offset để UI highlight đúng text được lưu.</p>
+<h4>3.5.2 · Helper retrieveEvidence: lọc câu và round-robin</h4>
+<p>Helper riêng split bằng regex sau <code>.!?</code> rồi whitespace, chọn các candidate dài 30–1.000 ký tự, tối đa 10. Search top-K 5/candidate; đi rank 0 của tất cả candidate trước, rồi rank 1…, dedup theo chunkId bằng insertion-ordered map, dừng ở 12 unique chunks; text giữ tối đa 1.200 ký tự. Đây <b>không phải</b> cách <code>retrieveCandidateEvidence</code> đóng context cho từng câu ở review chính.</p>
+<pre>C1 hits: A, B
+C2 hits: A, C
+C3 hits: D
+
+rank 0: lấy A; A trùng bỏ; lấy D
+rank 1: lấy B; lấy C
+kết quả: A, D, B, C
+
+Greedy lấy hết C1 trước có thể dành context cho một câu.
+Round-robin phân bổ cơ hội evidence cho nhiều candidate.</pre>
+<p>Helper vẫn chỉ lấy các hit được truy hồi; cap 12 và cắt text có thể bỏ passage hữu ích. Round-robin là heuristic phân bổ context, không bảo đảm đa dạng chủ đề hay evidence đầy đủ.</p>
+<h4>3.5.3 · sourceMatches: gợi ý tối đa 3 source khác nhau</h4>
+<p>UI gửi 1–10 findings/ranges. Backend kiểm findingIndex không trùng, range hợp lệ và excerpt bằng đúng saved substring; stale range trả 409. Search top-K <b>20 chunks</b>, duyệt theo thứ hạng và giữ chunk đầu tiên của mỗi source document bằng <code>putIfAbsent(sourceId,...)</code>, dừng khi có 3 source khác nhau. Không phải lấy ba chunk đầu bất kể chúng thuộc cùng tài liệu.</p>
+<div class="table-wrap"><table><thead><tr><th>Nhánh</th><th>Candidate</th><th>Retrieval / chọn</th><th>Context</th></tr></thead><tbody>
+<tr><td>Review chính</td><td>BreakIterator, mọi span không rỗng, batch 10</td><td>5 hits/câu; dedup từng câu</td><td>600 ký tự/chunk</td></tr>
+<tr><td>Helper retrieveEvidence</td><td>Regex, 30–1.000 ký tự, tối đa 10</td><td>5 hits/câu; round-robin, 12 unique chunks</td><td>1.200 ký tự/chunk</td></tr>
+<tr><td>Source suggestion</td><td>1–10 findings có saved range đã kiểm</td><td>20 hits/finding → tối đa 3 source khác nhau</td><td>sourceExcerpt bỏ leading headings</td></tr>
+</tbody></table></div>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java</code> — <code>sectionCandidates/addCandidate</code>, <code>candidateClaims/retrieveEvidence</code>, <code>retrieveCandidateEvidence</code>, <code>sourceMatches:272</code>; search caller <code>SourceMatchingService.search</code>.</p>
+</article>
+
+<article class="algorithm" id="review-validation">
+<h3>3.6 · Citation Review — generate, grounding, checkpoint và partial</h3>
+<p><b>Input:</b> saved section, prompt/selection hiện tại, candidate + evidence context và input fingerprint kỳ vọng. <b>Output:</b> findings có range/quote/source/chunk/relation, metadata model, limitations và <code>complete</code>. AI advisory; result hợp schema không phải quyết định học thuật cuối cùng.</p>
+<h4>3.6.1 · Orchestration theo batch</h4>
+<ol>
+<li><code>run</code> kiểm section active thuộc đúng PAPER/project và content không rỗng. Fingerprint hiện tại phải khớp expected; lệch trả 409 trước heavy work.</li>
+<li>Reuse final snapshot <code>complete=true</code> cùng fingerprint nếu có. Nếu chưa có, load batch snapshots cùng fingerprint và bỏ qua batch đã làm; Abstract/REFERENCE có policy exemption, không phải “AI đã xác nhận không lỗi”.</li>
+<li>Với batch chưa làm: pacer → retrieve → pacer → generate/validate. Các review batches đi theo vòng lặp; fanout bên trong retrieval tối đa 4 query là cơ chế khác.</li>
+<li>Verdict <code>OK</code> không tạo finding. Finding UNSUBSTANTIATED được bỏ khi heuristic <code>alreadyCited</code> phát hiện <code>\cite</code> trong excerpt hoặc đầu suffix 80 ký tự; đây không phải phép kiểm citation thực sự support claim.</li>
+<li>Thêm findings, tăng completed counter, ghi batch snapshot qua persistence riêng và phát checkpoint với pending limitations. Không giữ một DB transaction dài xuyên suốt AI loop.</li>
+<li>Batch exception ghi limitation, tiếp tục các batch còn lại. Cuối cùng sort findings theo startOffset; nếu tất cả batch thất bại thì throw last failure; nếu đã có batch hoàn thành, trả result có thể partial.</li>
+</ol>
+<h4>3.6.2 · Validation kiểm chính xác những gì?</h4>
+<div class="table-wrap"><table><thead><tr><th>Tầng kiểm</th><th>Rule source hiện tại</th><th>Ví dụ reject</th></tr></thead><tbody>
+<tr><td>Parsing</td><td>Strict mapper reject unknown properties, float-as-int, null primitive; enum/UUID phải parse được.</td><td><code>candidate_id=1.5</code> hoặc verdict không thuộc enum.</td></tr>
+<tr><td>Envelope</td><td>Đúng sectionId và batchIndex; số verdict bằng số contexts; mỗi candidate ID có đúng một verdict.</td><td>Model trả thiếu một câu, lặp ID hoặc kết quả batch khác.</td></tr>
+<tr><td>OK</td><td>Evidence list phải rỗng. Với finding cần confidence, rationale không blank và ≤1.000 ký tự.</td><td>OK kèm evidence; rationale rỗng cho discrepancy.</td></tr>
+<tr><td>Provenance</td><td>Tối đa 3 evidence/finding; chunk ID thuộc evidence của <em>candidate đó</em> và sourceId khớp.</td><td>Trích chunk có ở câu khác hoặc source chưa retrieve.</td></tr>
+<tr><td>Quote</td><td>Relation khác NOT_FOUND cần quote không rỗng và substring verbatim trong context đã cấp.</td><td>Quote tự diễn giải hoặc text nằm ngoài phần 600 ký tự.</td></tr>
+<tr><td>Consistency</td><td>UNSUBSTANTIATED không được SUPPORTS; SOURCE_DISCREPANCY phải có ≥1 CONTRADICTS.</td><td>Discrepancy chỉ có NOT_FOUND hoặc không có evidence.</td></tr>
+</tbody></table></div>
+<p>Check verbatim bảo vệ provenance, không chứng minh quote được diễn giải đúng, so cùng đối tượng/điều kiện hay đủ context. Confidence HIGH/MEDIUM/LOW là nhãn model trả; code validator đã đọc không đặt calibrated probability hoặc threshold từ similarity cho các nhãn đó.</p>
+<h4>3.6.3 · Progress, complete và snapshot không phải một khái niệm</h4>
+<pre>Ví dụ 23 candidates → 3 batches
+batch 1: valid, có findings
+batch 2: provider lỗi
+batch 3: valid
+
+progress callback cuối: 3/3 batches đã đi qua
+completedBatches: 2
+complete: false
+limitations: batch 2 không review được
+findings: giữ từ batch 1 và 3</pre>
+<p><code>onProgress</code> nằm trong finally nên kể cả batch lỗi vẫn tăng progress. <code>complete</code> được tính từ completed counter, không từ phần trăm progress; summary rỗng cũng không chứng minh toàn bài đúng. Source hiện tăng counter trước <code>saveBatchSnapshot</code>: không dùng counter riêng để chứng minh mọi write persistence đã commit. Kết quả/job/error cần đọc cùng nhau.</p>
+<p>Snapshot theo fingerprint giúp refresh/retry không mất phần đã xong và không trả lại batch cũ khi input đổi. <code>cached</code> có thể trả partial final hoặc merge batch rows sau interruption, còn <code>run</code> chỉ short-circuit final complete. Prompt/model config được kiểm lại trong vòng chạy và trước final save. Generation budget 300.000 ms ở call/batch, không phải bảo đảm toàn section kết thúc trong 5 phút.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java</code> — <code>run/generate</code>, <code>generateBatchReview</code>, <code>validateReview:789</code>, <code>validateVerdict/validateEvidence</code>, <code>alreadyCited</code>, <code>cached/mergeBatchSnapshots</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/ReviewPersistenceService.java</code> — lưu snapshot. <code>AiModelClientImpl.generateValidated</code> điều phối regeneration khi business validation reject.</p>
+</article>
+
+<article class="algorithm" id="fingerprint-cache">
+<h3>3.7 · SHA-256 fingerprint và cache — định danh đúng input, không chấm chất lượng</h3>
+<p><b>Input:</b> các phần quyết định review. <b>Output:</b> digest SHA-256 dạng 64 ký tự hex. Cùng bytes đầu vào cho cùng digest; dùng để tìm snapshot tương ứng và phát hiện stale result. Hash không là mã hóa có thể giải ngược, cũng không là chữ ký xác thực người dùng.</p>
+<div class="table-wrap"><table><thead><tr><th>Thành phần trong review input</th><th>Vì sao cần?</th></tr></thead><tbody>
+<tr><td>REVIEW_VERSION / RULE_CATALOG_VERSION</td><td>Đổi implementation/rule phải phân biệt kết quả cũ.</td></tr>
+<tr><td>prompt.fingerprint / generationFingerprint</td><td>Đổi prompt hoặc selection generation làm input thay đổi.</td></tr>
+<tr><td>Target standard; section ID/title</td><td>Policy và ngữ cảnh section có thể khác dù text giống nhau.</td></tr>
+<tr><td>sectionContentFingerprint</td><td>SHA-256 UTF-8 của content saved (null → chuỗi rỗng); helper này không tự normalize LF như anchor.</td></tr>
+<tr><td>corpusRevision</td><td>References đang active: ID, title/fallback filename, processingStatus, fileHashSha256, processedAt, chunkCount.</td></tr>
+</tbody></table></div>
+<pre>contentHash = SHA256(UTF8(savedContent))
+sourceRevision = join(fields, NUL)
+corpus = join(sourceRevisions, SOH)
+
+reviewInput = join(
+  reviewVersion, ruleVersion, promptFP, generationFP,
+  standard, sectionId, sectionTitle, contentHash, corpus,
+  NUL)
+reviewFP = SHA256(UTF8(reviewInput))
+
+lookup = projectId + snapshotStyle + reviewFP</pre>
+<p>NUL/SOH là delimiter hiện tại, không phải nối các số không dấu phân cách. Corpus lấy theo thứ tự repository References; đổi metadata/status hoặc processedAt có thể invalid cache dù bài source không thay đổi về nghĩa. Đây là invalidation bảo thủ, không semantic equivalence detection.</p>
+<h4>Ví dụ cache hit / miss</h4>
+<ul>
+<li>Saved content, References, prompt và generation selection giữ nguyên → cùng fingerprint, có thể reuse snapshot/batches.</li>
+<li>Student đổi một claim hoặc thêm/bỏ Reference → fingerprint đổi, không reuse kết quả cho input cũ.</li>
+<li>Source xử lý lại và processedAt/chunkCount/hash đổi → corpus revision đổi.</li>
+<li>Chỉ UI đổi cách hiển thị mà các phần input trên không đổi → không vì thế phải gọi AI lại.</li>
+</ul>
+<p><code>sectionVersion</code> được trả trong result nhưng không được thêm trực tiếp vào chuỗi input ở hàm này; content hash mới là thành phần nội dung. Cache chỉ nhạy với fields đã include: không tự chứng minh model weights, vector index hay mọi text chunk đều được hash lại. Generation fingerprint không đồng nghĩa embedding-model digest; đổi embedding vẫn cần quản lý rebuild corpus/query space.</p>
+<p class="note">Tính hash O(L) với L là số bytes serialized input; việc đọc metadata References thêm chi phí DB. Collision SHA-256 không nên được gọi “bất khả thi tuyệt đối”; quan trọng hơn trong workflow này là không bỏ sót một input dependency. Một cached finding sai vẫn sai—cache không nâng accuracy.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java</code> — <code>reviewInputFingerprint</code>, <code>sectionContentFingerprint</code>, <code>sha256</code>, <code>corpusRevision</code>, <code>requireCurrent</code>, <code>cached</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/repository/ReviewSnapshotRepository.java</code> — lookup project/style/inputFingerprint; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/ReviewPersistenceService.java</code> — batch/final persistence.</p>
+</article>
+<article class="algorithm" id="project-lifecycle">
+<h3>3.8 · Project state machine — danh sách chuyển trạng thái hợp lệ</h3>
+<p><b>Input:</b> status hiện tại và target status. <b>Output:</b> boolean <code>canTransitionTo</code>; service còn kiểm actor, resource, readiness/snapshot và business preconditions. State machine tập trung luật lifecycle, tránh mỗi endpoint tự suy luận một tập trạng thái khác nhau.</p>
+<h4>3.8.1 · Bảng transition đầy đủ và phép kiểm</h4>
+<div class="table-wrap"><table><thead><tr><th>Status hiện tại</th><th>Target được enum cho phép</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>CREATED</td><td>ASSIGNED, PENDING_DELETE</td><td>Chuẩn bị project hoặc schedule delete.</td></tr>
+<tr><td>ASSIGNED</td><td>IN_PROGRESS, SUBMITTED_FOR_REVIEW, PENDING_DELETE</td><td>Enum có cả edge submit trực tiếp; UI/service có điều kiện riêng.</td></tr>
+<tr><td>IN_PROGRESS</td><td>SUBMITTED_FOR_REVIEW, APPROVED, PENDING_DELETE</td><td>Không rút gọn toàn bộ luật thành một đường tuyến tính.</td></tr>
+<tr><td>SUBMITTED_FOR_REVIEW</td><td>RETURNED, APPROVED, IN_PROGRESS</td><td>Review, return hoặc quay lại trạng thái làm việc theo workflow.</td></tr>
+<tr><td>RETURNED</td><td>SUBMITTED_FOR_REVIEW, IN_PROGRESS, PENDING_DELETE</td><td>Writable; Student sửa và resubmit.</td></tr>
+<tr><td>APPROVED</td><td>ARCHIVED</td><td><code>isReadOnly=true</code>.</td></tr>
+<tr><td>ARCHIVED</td><td>APPROVED</td><td>Unarchive không mở bài thành IN_PROGRESS.</td></tr>
+<tr><td>PENDING_DELETE</td><td>CREATED, ASSIGNED, IN_PROGRESS, RETURNED</td><td>Revocation khôi phục pre-deletion status; không phải UI tùy chọn target.</td></tr>
+</tbody></table></div>
+<pre>legal = target != null AND LEGAL_TRANSITIONS[current].contains(target)
+readOnly = current IN {APPROVED, ARCHIVED, PENDING_DELETE}
+
+endpoint:
+  verify actor/resource/preconditions
+  reject illegal transition (409)
+  perform authorized state update</pre>
+<h4>3.8.2 · Quyền ghi, nhánh lỗi và giới hạn concurrency</h4>
+<p>Main flow quen thuộc: CREATED → ASSIGNED → IN_PROGRESS → SUBMITTED_FOR_REVIEW → APPROVED → ARCHIVED; revision: SUBMITTED_FOR_REVIEW → RETURNED → SUBMITTED_FOR_REVIEW. Bảng trên mới là tập edge của enum, không phải tất cả edge đều là nút có thể bấm bởi mọi actor.</p>
+<p><code>SUBMITTED_FOR_REVIEW</code> không nằm trong <code>isReadOnly</code> nhưng <code>requireProjectWriteAccess</code> vẫn chặn write thường của non-admin để bảo vệ review. Admin được xét ngoại lệ sau read-only check; review endpoints dùng quyền review riêng. Đừng nói “false isReadOnly nghĩa ai cũng sửa được”. Map lookup có chi phí hằng số trên tập status nhỏ; nó không tự là khóa DB hay chống concurrent updates.</p>
+<pre>APPROVED → IN_PROGRESS: enum không cho phép → reject transition
+ARCHIVED → APPROVED: enum cho phép, nhưng vẫn cần endpoint/actor hợp lệ
+SUBMITTED_FOR_REVIEW: isReadOnly=false, non-admin write vẫn bị chặn
+
+Trạng thái hợp lệ chỉ là một điều kiện.
+Không dùng canTransitionTo để thay thế authorization/snapshot checks.</pre>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/enums/ProjectStatus.java</code> — <code>LEGAL_TRANSITIONS/canTransitionTo/isReadOnly</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/CurrentUserServiceImpl.java:113</code> — <code>requireProjectWriteAccess</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/ProjectServiceImpl.java</code> — approve/archive/unarchive callers.</p>
+</article>
+
+<article class="algorithm" id="jwt-auth">
+<h3>3.9 · JWT, session và tokenVersion — xác thực nhiều lớp</h3>
+<p><b>Input:</b> Bearer token + user/session hiện tại. <b>Output:</b> Authentication trong Spring Security context, hoặc không authenticated/lỗi 401/403 theo nhánh. JWT có chữ ký HMAC nhưng payload không được mã hóa bí mật; không đặt password hay secret trong claims.</p>
+<ol>
+<li><code>JwtUtils.generateToken</code> tạo JTI UUID mới, sub=user UUID, email/role/tokenVersion, issuedAt/expiry rồi ký bằng secret key. Default expiry 24h là config default, không phải giá trị production đã đo.</li>
+<li>Filter lấy header Bearer. Không có/không hợp lệ thì đi tiếp không tạo Authentication; route protected còn bị security configuration chặn.</li>
+<li>JJWT parse signed claims kiểm chữ ký/expiry; tiếp theo <code>sessionRegistry.isValid(jti)</code> phải tìm được session.</li>
+<li>Load user từ DB. Account không ACTIVE → 403; tokenVersion thiếu/lệch current DB → 401 stale token.</li>
+<li>Tạo authority từ <b>role hiện tại của user DB</b>, không chỉ tin role ghi trong JWT. Sau đó service kiểm project membership, project role, assignment và write/review scope.</li>
+</ol>
+<pre>token ký đúng, exp chưa hết
+token.jti có trong registry
+DB account ACTIVE
+token.tokenVersion = 3
+DB user.tokenVersion = 4
+→ reject stale token, dù chữ ký vẫn đúng
+
+Auth hợp lệ ≠ có quyền sửa mọi project/section.</pre>
+<h4>Session rotation có gì khác tokenVersion?</h4>
+<p>Registry production dùng <code>SessionRepository</code>; set in-memory chỉ là constructor test-only. <code>rotate(old,new)</code> consume old JTI với affected-row count đúng 1 rồi register new trong transaction; token cũ không tiếp tục dùng sau rotation. Startup cleanup loại session quá hạn, còn expiry của JWT được kiểm khi parse. <code>isValid</code> trong registry đọc tồn tại JTI, không tự thay thế kiểm expiry JWT.</p>
+<p>JTI quản một session cụ thể; tăng tokenVersion làm các token mang version cũ vô hiệu. Chữ ký bảo vệ token khỏi bị chỉnh sửa, session cho phép revoke/rotation, DB account/version/role phản ánh trạng thái hiện hành. Vì có lookup DB/session mỗi request, hệ thống này không hoàn toàn stateless chỉ vì dùng JWT. Request password-reset request/confirm được skip filter theo path để xử lý auth riêng.</p>
+<p class="note">Độ an toàn phụ thuộc secret/config, transport và authorization callers; không suy ra “token signed thì user vẫn có quyền hiện tại”. Không có request/secret/session thực nào được đưa vào ví dụ này.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtUtils.java</code> — <code>generateToken/parseClaims</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtAuthenticationFilter.java</code> — <code>doFilterInternal/shouldNotFilter</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtSessionRegistry.java</code> — <code>isValid/register/rotate</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/CurrentUserServiceImpl.java</code> — resource authorization.</p>
+</article>
+
+<article class="algorithm" id="lcs-diff">
+<h3>3.10 · LCS word diff — tìm phần thêm/sửa giữa baseline và submitted text</h3>
+<p><b>Input:</b> before/after strings. <b>Output:</b> ops <code>equal/add/delete</code>, <code>truncated</code> và ranges trỏ vào text AFTER. Code tokenize bằng <code>split(/(\s+)/)</code>, <b>giữ cả whitespace tokens</b> để ghép lại đúng spacing; cap 2.000 token ở đây không là 2.000 từ hay model tokens.</p>
+<h4>Dynamic programming: longest common subsequence</h4>
+<pre>D[0][j] = D[i][0] = 0
+if a[i-1] == b[j-1]:
+  D[i][j] = D[i-1][j-1] + 1
+else:
+  D[i][j] = max(D[i-1][j], D[i][j-1])
+
+Backtrack từ (n,m):
+  bằng nhau → equal, đi chéo
+  chọn ô phía trên → delete token a
+  chọn ô trái → add token b
+  tie ưu tiên delete (>=)
+Reverse ops rồi merge các ops cùng type.</pre>
+<p>Subsequence giữ thứ tự nhưng không cần liên tiếp; khác longest common substring. LCS tìm phần chung để giải thích thay đổi văn bản, không chấm ý nghĩa học thuật của revision. “80” đổi “120” có thể là sửa factual claim, nhưng diff chỉ biết token đổi.</p>
+<pre>before: "We use 80 participants."
+after:  "We use 120 participants."
+
+equal: "We use "
+delete: "80"
+add: "120"
+equal: " participants."
+
+range ở AFTER: [7,10), type="modified"
+Sau delete không tăng afterCursor.
+Sau equal/add tăng afterCursor theo text.length.</pre>
+<p>Trong backtrack cụ thể, add/delete có thể đi theo thứ tự ngược ví dụ; range vẫn được xem modified khi addition nằm cạnh deletion ở một trong hai phía. Addition chỉ whitespace không tạo highlight. Deletions-only không có đoạn “mới” trong AFTER nên ranges rỗng là hợp lệ; ops vẫn biểu thị xóa.</p>
+<h4>Giới hạn performance và fallback có chủ ý</h4>
+<p>Nếu một input vượt 2.000 tokens, code bỏ prefix/suffix chung trước khi chạy LCS trên changed window. Nếu window vẫn quá cap: trả toàn before/after dạng delete/add, <code>truncated=true</code>, <b>ranges=[]</b> để UI không tô cả tài liệu như thể đó là diff chính xác.</p>
+<p>Full DP có time/memory O(n×m). Ở trần n=m=2.000, <code>Uint16Array</code> table chứa khoảng 8,0 MB dữ liệu số, chưa tính overhead. Không gọi đây là linear diff. Range overlap cho preview block: <code>range.start &lt; block.end &amp;&amp; range.end &gt; block.start</code>, theo khoảng nửa mở.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/FE/src/utils/instructor/wordDiff.js</code> — <code>wordDiff/lcsOps/rangesFromOps/blockOverlapsRanges</code>; <code>E:/Code/SEP490/EvidencePilot/FE/src/utils/instructor/__tests__/wordDiff.test.js</code> — test utility. Cùng range model phục vụ editor, preview và diff view; không phải feedback anchor persistent.</p>
+</article>
+
+<article class="algorithm" id="feedback-anchor">
+<h3>3.11 · Feedback anchor — giữ đúng vị trí sau sửa, save và reload</h3>
+<p><b>Input:</b> target trong reviewed source, content/version/fingerprint và edit changes nếu có. <b>Output:</b> original target không đổi + current projection có status/range mới. Không lưu mỗi “line 7” vì thêm dòng phía trên làm line number sai.</p>
+<h4>3.11.1 · Canonical representation và tạo anchor</h4>
+<p>FE/BE normalize CRLF/CR thành LF; representation <code>latex-source-lf-v1</code>, offsetUnit <code>utf16</code>. Range <code>[from,to)</code> tính trên source LaTeX, không pixel/PDF/HTML. Java String và JavaScript string dùng UTF-16; một emoji có thể chiếm hai đơn vị. Backend kiểm boundary không cắt giữa surrogate pair.</p>
+<p>Target original gồm source version/hash, from/to, exact text, prefix/suffix tối đa 64 đơn vị mỗi bên (có điều chỉnh surrogate boundary). Backend lấy reviewed source từ submission snapshot; legacy chỉ dùng current text khi version khớp. Anchor request phải khớp representation/unit/version/hash/range; không xác minh được source thì không chấp nhận bừa range.</p>
+<h4>3.11.2 · Có changes đáng tin: remap vị trí</h4>
+<pre>delta = tổng(insert.length - deleted.length) của edits trước vị trí
+position mới = position cũ + delta
+
+Ví dụ before: "abc TARGET xyz", anchor [4,10)
+Insert "NEW " tại 0 (4 ký tự)
+after: "NEW abc TARGET xyz"
+anchor mới [8,14), exact vẫn TARGET → ATTACHED
+
+Sửa TARGET thành FIXED bằng edit trong range:
+range mới vẫn có nội dung nhưng khác original.exact → MODIFIED
+Xóa hết target để from >= to → DETACHED.</pre>
+<p>Ở ranh giới edit, start dùng association +1 và end −1 để chọn đúng phía khi insert. Thay nguyên một vùng bao cả target và surrounding text không có positional correspondence đáng tin → chuyển sang recover, không đoán offset. Original reviewed target được giữ lại dù projection thay đổi.</p>
+<h4>3.11.3 · Không có changes hoặc stale: recover bằng text + context</h4>
+<ol>
+<li>Nếu toàn bộ normalized source có hash bằng original fingerprint (kể cả Undo), phục hồi original range.</li>
+<li>Nếu không, tìm mọi occurrence của exact text; chỉ tính occurrence có prefix/suffix khớp.</li>
+<li>Đúng một contextual match → ATTACHED ở vị trí ấy. Không có hoặc nhiều match → DETACHED, range null.</li>
+</ol>
+<p>Unique exact text nhưng prefix/suffix đã sửa cũng có thể không recover. Không dùng fuzzy similarity hoặc embedding để tự gắn feedback vào một câu “gần giống”, vì gắn sai feedback tệ hơn báo mất vị trí. Các trạng thái khác: SECTION cho feedback cả section; UNLOCATED khi legacy/reference không định vị được; MODIFIED cho range đang đổi nhưng còn vị trí.</p>
+<h4>3.11.4 · Save validation và edit trong lúc Save</h4>
+<p>Backend validate changes sorted/non-overlapping, offsets/boundaries đúng, tối đa 10.000 changes và 5 triệu ký tự insert; rebuild từ before phải bằng normalized after. Chỉ nhận ranges client gửi không đủ. <code>contentChanged</code> chạy cùng transaction save section để persist current anchor.</p>
+<p>FE <code>createChangeTracker</code> lưu base + sequence events. Khi Save, snapshot compose ChangeSets; khi acknowledge, base chuyển tới saved snapshot và chỉ bỏ events tới sequence đó, giữ tail người dùng gõ sau khi Save bắt đầu. Nếu save echo/section swap làm tracker không tương thích, cần rebase; length check trong <code>isCompatibleRecord</code> không tự chứng minh hai text cùng nội dung.</p>
+<p class="note">Recover là exact/context heuristic, có thể detached khi edit lớn. Nó không chứng minh feedback đã được giải quyết về học thuật; đánh giá EFFECTIVE/PARTIAL/INEFFECTIVE thuộc evidence-trace/human review, không thuộc anchor remap.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/FeedbackAnchorService.java</code> — <code>validateChanges:60</code>, <code>remap:85</code>, <code>mapPosition:106</code>, <code>recover:213</code>; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/PaperProcessingServiceImpl.java</code> — save/contentChanged callers; <code>E:/Code/SEP490/EvidencePilot/FE/src/utils/student/feedbackAnchors.js</code> — <code>createChangeTracker/resolveAnchor/remapAnchor/recoverAnchor</code>.</p>
+</article>
+<article class="algorithm" id="standard-detection">
+<h3>3.12 · Nhận diện paper standard — rule ưu tiên trước, AI fallback sau</h3>
+<p><b>Đầu vào:</b> tên file và extracted text. <b>Đầu ra:</b> <code>standard</code>, <code>confidencePercent</code> và danh sách <code>evidence</code>. Kết quả là gợi ý IEEE/ACM/SPRINGER_LNCS/APA/MLA/CUSTOM; không phải chứng nhận paper đã đạt mọi quy định của chuẩn ấy.</p>
+<h4>3.12.1 · Decision list: gặp rule đầu tiên thì trả ngay</h4>
+<div class="table-wrap"><table><thead><tr><th>Ưu tiên</th><th>Điều kiện</th><th>Kết quả / điểm gán</th></tr></thead><tbody>
+<tr><td>1 · Marker template</td><td>Trong 20.000 ký tự đầu, lowercase: lần lượt <code>ieeetran</code> → <code>acmart</code> → <code>llncs/splncs04</code> → <code>{apa7}/{apa6}</code> → <code>\documentclass{mla}</code>.</td><td>IEEE → ACM → LNCS → APA → MLA; điểm 99. Đây là thứ tự kiểm, không phải năm điều kiện cùng bỏ phiếu.</td></tr>
+<tr><td>2 · Publication phrase</td><td>Cùng sample đầu: “ACM Reference Format” → “Lecture Notes in Computer Science” → IEEE publication notice.</td><td>ACM → LNCS → IEEE; điểm 95.</td></tr>
+<tr><td>3 · Filename token</td><td>Tách tên file theo ký tự ngoài <code>a-z0-9</code>; kiểm token <code>ieee</code>, <code>acm</code>, <code>lncs</code>, <code>apa</code>, <code>mla</code>.</td><td>Chuẩn tương ứng, điểm 85. <code>paper-ieee.tex</code> có token; <code>ieeedraft.tex</code> không có token độc lập “ieee”.</td></tr>
+<tr><td>4 · Heading</td><td>Regex nhận heading Works Cited trong detection sample.</td><td>MLA, điểm 75.</td></tr>
+<tr><td>5 · Không khớp</td><td>Chỉ khi cả bốn nhóm trên không return.</td><td>Gọi AI classifier; không dùng AI để “nâng điểm” một rule đã khớp.</td></tr>
+</tbody></table></div>
+<p><code>firstPages</code> là tên helper nhưng đọc ký tự, không phân tích chính xác số trang PDF. <code>detectionSample</code> dùng toàn text nếu dài ≤ 40.000; nếu dài hơn, lấy 20.000 ký tự đầu + newline + 20.000 cuối. Sample này phục vụ Works Cited; marker template vẫn chỉ kiểm 20.000 đầu.</p>
+<pre>Ví dụ 1: first sample có cả "IEEEtran" và "acmart"
+→ IEEE / 99 / ["IEEEtran"], vì IEEE rule đứng trước.
+
+Ví dụ 2: không có marker; filename = "paper-acm.pdf"
+→ ACM / 85; không gọi classifier.
+
+Ví dụ 3: không rule nào khớp
+→ AI trả APA, 68, evidence hợp lệ
+→ CUSTOM / 0 / [], do dưới ngưỡng 70.</pre>
+<h4>3.12.2 · AI fallback vẫn bị kiểm contract</h4>
+<ol>
+<li>Nếu text rỗng → CUSTOM/0, không gọi AI. Text ≤ 12.000 ký tự dùng nguyên; dài hơn dùng 6.000 đầu + newline + 6.000 cuối.</li>
+<li>Gửi JSON chứa filename và documentSample qua <code>generateValidated</code>. Tầng Java parse object và kiểm <code>standard</code> thuộc enum; confidence là integer 0–100; evidence là array, mỗi item text không blank, tối đa 200 ký tự.</li>
+<li>Giữ tối đa 3 evidence, thêm nhãn “AI classifier:”. Nếu CUSTOM, confidence &lt; 70 hoặc không có evidence → CUSTOM/0.</li>
+<li>JSON không hợp lệ, không qua validation hoặc runtime failure → bắt lỗi và trả CUSTOM/0, không biến failure thành một chuẩn được đoán chắc.</li>
+</ol>
+<p>99/95/85/75 là trọng số cố định của rule, không phải accuracy thực nghiệm. Điểm do AI trả cũng chưa được calibration. Một paper nhắc “IEEEtran” khi mô tả template của người khác vẫn có thể khớp <code>contains</code>; marker bị OCR mất hoặc nằm ngoài sample có thể bị bỏ lỡ. Không có majority score, semantic verification hay đọc toàn bộ bibliography để xác nhận chuẩn trong decision list này.</p>
+<h4>3.12.3 · Nhận diện, chuẩn hóa heading và render template là ba việc khác nhau</h4>
+<p><code>normalizeSectionTitle</code> tra dictionary các tên tương đương, rồi mới <code>isReferenceSectionTitle</code> nhận “References”/“Works Cited”. <code>getRequiredSections</code> trả danh sách cấu trúc; <code>renderTemplate</code> đọc resource TeX của chuẩn và thay TITLE/BODY. Gợi ý chuẩn không tự chứng minh section đủ nội dung, citation đúng hay template compile được; self-check/render/compile có trách nhiệm riêng.</p>
+<p class="note">Rule xử lý sample có trần nên chi phí scan giới hạn theo số ký tự lấy mẫu; filename scan tuyến tính theo tên file. Chi phí AI là inference/network/deadline, không phải cùng độ phức tạp với regex. CUSTOM là fallback minh bạch, không đồng nghĩa document vô giá trị.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/PaperStandardService.java</code> — <code>suggestStandard:96</code>, <code>classifyStandard:193</code>, <code>classifierSample:275</code>, <code>detectionSample:287</code>, <code>firstPages:300</code>, <code>normalizeSectionTitle:161</code>, <code>renderTemplate:147</code>. Rules test: <code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/PaperStandardServiceTest.java</code>; chưa chạy lại trong task tài liệu này.</p>
+</article>
+<article class="algorithm" id="generation-validation">
+<h3>3.13 · JSON validation và fallback — đúng format chưa đủ, phải đúng contract</h3>
+<p><b>Đầu vào:</b> system/prompt, schema tùy chọn, model chain được chọn, catalog fingerprint và budget. <b>Đầu ra:</b> JSON đã parse/validate, kèm provider/model/index/attempt; hoặc lỗi có phân loại. Có hai vòng kiểm: FastAPI giữ contract JSON/schema; Java giữ business contract như candidate ID, quote và relation.</p>
+<p class="warning"><b>Snapshot cần nhớ:</b> phần này mô tả source <code>E:/Code/SEP490/EvidencePilot_models/app/generation.py</code> trên disk ngày 03/10/2026, bao gồm sửa đổi chưa commit có sẵn. Thứ tự fallback và xử lý quota bên dưới không được suy ra từ deployment cũ, cũng chưa được xác nhận bằng live provider call trong lượt này.</p>
+<h4>3.13.1 · Kiểm request, chọn provider và khóa selection</h4>
+<ol>
+<li><code>GenerateRequest</code> cấm extra field; system tối đa 8.000 ký tự, prompt 48.000; <code>model_index</code> 0–2, attempt 1–2, budget &gt; 0 và ≤ 300.000 ms, validation feedback ≤ 2.000. Model IDs tối đa 3, distinct, đi cùng fingerprint 64 ký tự hex.</li>
+<li><code>auto</code> chọn remote nếu có generation key, nếu không chọn Ollama. Đây là lựa chọn provider; không có nghĩa remote lỗi sẽ tự chuyển sang Ollama ở cuối chain.</li>
+<li>Remote static chain tối đa 3 model; dynamic OpenRouter lấy catalog/allowed list, người dùng chọn chain tối đa 3. Có tối đa 3 key slot distinct; cấu hình nhiều key chỉ dành cho OpenRouter.</li>
+<li>Fingerprint catalog là SHA-256 của canonical JSON gồm protocol/provider/endpoint chuẩn hóa/allowed-model identity/tham số generation. Dynamic mode hash policy marker <code>openrouter-free-json-v1</code>, không hash toàn bộ live model list; model còn thuộc allowlist được kiểm riêng.</li>
+<li>Fingerprint khác hoặc model dynamic không còn available → config-changed, yêu cầu reload. Không âm thầm chạy bằng selection khác rồi lưu kết quả như selection ban đầu.</li>
+</ol>
+<h4>3.13.2 · Schema bảo vệ cả trước và sau inference</h4>
+<div class="table-wrap"><table><thead><tr><th>Giai đoạn</th><th>Kiểm gì?</th><th>Không được suy ra</th></tr></thead><tbody>
+<tr><td>Schema trước call</td><td>Chọn JSON Schema validator, <code>check_schema</code>, không NaN/Infinity; chỉ local <code>#</code> references. Registry rỗng không tải schema từ web/filesystem; dialect/ref không hỗ trợ bị reject.</td><td>Không phải mọi JSON Schema bất kỳ đều được hỗ trợ.</td></tr>
+<tr><td>Provider request</td><td>System/user messages, temperature 0, max_tokens 8192, stream false. Nếu model hỗ trợ thì gửi schema; model không hỗ trợ có thể nhận json_object hoặc instruction JSON.</td><td>Temperature 0 không bảo đảm byte-identical hay factual accuracy; schema mode không thay thế local validator.</td></tr>
+<tr><td>Provider envelope</td><td>Refusal/content_filter là terminal. Tool calls hoặc finish_reason khác stop là incomplete; content phải nonblank. Header/key không được đưa vào report/log thô.</td><td>HTTP 200 chưa chứng minh response hoàn tất hoặc dùng được.</td></tr>
+<tr><td>Local output</td><td>Chỉ bỏ outer JSON fence khớp toàn text; parse JSON, reject duplicate keys/non-finite constants; validate schema; serialize compact UTF-8 với <code>allow_nan=false</code>.</td><td>JSON hợp lệ không chứng minh câu trích đúng nguồn.</td></tr>
+<tr><td>Business validation</td><td>Java kiểm metadata response/catalog/index/attempt và chạy validator của use case; Citation Review kiểm candidate IDs, evidence IDs, exact quote, verdict/relation.</td><td>Format hợp lệ chưa chứng minh model hiểu đúng điều kiện nghiên cứu hay confidence được calibration.</td></tr>
+</tbody></table></div>
+<p>Không truyền schema thì Python dùng schema object mặc định. Đường Citation Review hiện gọi <code>generateValidated</code> với schema null và strict business validator Java: không nên nói Python một mình đã validate toàn bộ Citation Review response.</p>
+<pre>Ví dụ output:
+{"score":1,"score":2} → reject duplicate key
+{"score":NaN}         → reject non-finite value
+{"score":"high"}      → reject nếu schema yêu cầu number
+{"quote":"120 people"}→ có thể đúng JSON, nhưng Java reject
+                       nếu context chỉ có "80 participants".</pre>
+<h4>3.13.3 · Thứ tự fallback hiện tại: key-major, model-minor</h4>
+<p>Trong <b>một request Python</b>, vòng ngoài duyệt key slot, vòng tiếp theo duyệt model từ <code>model_index</code> được yêu cầu tới cuối chain; vòng trong mới là attempt. Code dùng <code>product(range(key_count), range(model_index, len(models)))</code>.</p>
+<pre>for key in K1, K2, K3:
+  for model in M[requested_index] ... M[last]:
+    first_attempt = requested_attempt nếu là requested_index, ngược lại 1
+    for attempt in first_attempt ... 2:
+      nếu quá deadline → dừng
+      call provider + validate JSON/schema
+      thành công → return ngay
+      invalid/incomplete non-terminal → attempt tiếp của cặp key/model
+      unavailable/rate-limit non-terminal → model tiếp trên cùng key
+      terminal → dừng ngay
+
+Nếu 2 key / 3 model và tất cả đều 429:
+K1:M1 → K1:M2 → K1:M3 → K2:M1 → K2:M2 → K2:M3
+
+Nếu K1:M1 trả JSON sai lần 1 rồi hợp lệ lần 2:
+K1:M1 attempt1 → K1:M1 attempt2 → return
+Không gọi M2 hoặc K2 sau khi thành công.</pre>
+<p><b>Điểm quan trọng:</b> unavailable/rate-limit không chạy lại attempt 2 cùng cặp theo nhánh này; chúng <code>break</code> sang model tiếp. Invalid JSON/schema/incomplete mới giữ vòng attempt để regenerate. Retry-After có thể được đợi ở nhánh unavailable khi còn budget; rate-limit không đi qua cùng nhánh sleep đó. Model được thử tới đâu còn phụ thuộc requested index/attempt, số key, lỗi terminal và deadline.</p>
+<div class="table-wrap"><table><thead><tr><th>Lỗi</th><th>Hành vi source hiện tại</th><th>Câu bảo vệ chính xác</th></tr></thead><tbody>
+<tr><td>429 upstream/model rate limit</td><td>Non-terminal → model tiếp trên cùng key; hết models mới key tiếp.</td><td>Không khẳng định đổi key ngay sau 429 đầu tiên.</td></tr>
+<tr><td>429 daily/quota/account/credits</td><td>Gán code <code>GENERATION_QUOTA_EXCEEDED</code>, nhưng không đặt <code>terminal=True</code> trong mapper hiện tại; vẫn đi tiếp vòng fallback.</td><td>Tên code không đồng nghĩa terminal flag. Đây là điểm khác với mô tả cũ.</td></tr>
+<tr><td>401/402/403, rejected 4xx theo mapper</td><td>Terminal request-rejected; không thử hết key/model.</td><td>Fallback không được bảo đảm cho mọi HTTP error.</td></tr>
+<tr><td>404/408/5xx hoặc transport unavailable</td><td>Non-terminal unavailable; chuyển cặp tiếp nếu còn deadline.</td><td>Không phải retry vô hạn hoặc failover provider tự động.</td></tr>
+<tr><td>Refusal/content filter; selection đổi; hết budget</td><td>Terminal tương ứng.</td><td>Hết budget dừng toàn request, không “cố đủ 6 lần”.</td></tr>
+</tbody></table></div>
+<h4>3.13.4 · Vòng Java sau khi Python đã trả JSON</h4>
+<ol>
+<li>Java gửi model IDs/catalog fingerprint và remaining budget; kiểm response <code>done</code>, provider/model/index/attempt/next index. POST generation là one-shot cho mỗi vòng orchestration, không dùng generic HTTP retry để nhân bản cùng call âm thầm.</li>
+<li>Chạy business validator. Thành công mới return cho use case.</li>
+<li>Nếu validation lỗi và returned attempt = 1 → request lại returned model, attempt 2. Nếu đã attempt 2 mà có next model → request model tiếp, attempt 1. Hết chain → lỗi invalid-response.</li>
+<li>Feedback gửi lại là nhãn <code>BUSINESS_VALIDATION_FAILED</code> được kiểm soát, không copy raw exception/model text thành system instruction mới.</li>
+</ol>
+<p>Vì còn vòng business-validation Java, không nói “toàn flow tối đa 6 provider calls”. Trong một request Python có trần số cặp key × model × attempt, nhưng Java có thể request tiếp trong deadline dùng chung. Returned metadata không có key index cho Java resume; một request mới có thể duyệt key từ đầu. 300.000 ms là budget của call/batch đã yêu cầu, không phải tổng thời gian của mọi batch trong section review.</p>
+<h4>3.13.5 · Deadline, capacity và điều chưa được xác minh</h4>
+<p>Remote attempt timeout 60 giây, outer deadline bao queue/capacity/pacing/body và validation; hết thời gian trả <code>GENERATION_DEADLINE_EXCEEDED</code>. Call gate hạn chế concurrency nhưng không tăng quota provider. Health/catalog readiness chưa là inference success; JSON success chưa là học thuật đúng. Embedding có route/model/gate riêng, không bị chuyển provider chỉ vì generation được đổi remote.</p>
+<p class="source-ref"><b>File/hàm:</b> <code>E:/Code/SEP490/EvidencePilot_models/app/generation.py</code> — <code>OpenAICompatibleGenerationProvider.generate:171</code>, <code>_provider_error:263</code>, <code>_output_validator:311</code>, <code>_validated_output:353</code>, <code>generation_catalog:396</code>, <code>resolve_model_chain:435</code>, <code>generate_text:454</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/models.py</code> — <code>GenerateRequest</code>; <code>E:/Code/SEP490/EvidencePilot_models/app/openrouter_catalog.py</code> — allowed/capability catalog; <code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java:177</code> — outer <code>generateValidated</code>.</p>
+</article>
+<div class="algorithm" id="sources">
+<h3>3.14 · Bản đồ file và hàm — mở đúng chỗ khi hội đồng hỏi “code ở đâu?”</h3>
+<p>Đường dẫn tuyệt đối bên dưới thuộc checkout đang đọc; tên hàm là điểm bắt đầu trace, không phải toàn bộ business flow. Java base package <code>com.evidencepilot</code>; FastAPI ở <code>EvidencePilot_models/app</code>; utilities frontend ở <code>EvidencePilot/FE/src/utils</code>. Số dòng trong từng mục là snapshot 03/10/2026 và có thể đổi sau khi code thay đổi.</p>
+<details class="study"><summary>Mở bảng tra cứu đầy đủ · 33 file implementation</summary>
+<div class="source-list">
+<div><b>3.1 · Chunking</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentChunker.java</code><br><span class="source-ref">chunk · headingPrefix/compose · slices/findBoundary · splitTable/splitOversizedTableRow</span></div>
+<div><b>Ingestion / normalize / 3.2</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java</code><br><span class="source-ref">processDocument · extraction/checkpoint · normalize blocks · embed/embedBatch · markReady</span></div>
+<div><b>Dense & generation adapter</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java</code><br><span class="source-ref">generateEmbeddings · generateValidated · response metadata / HTTP boundary</span></div>
+<div><b>3.3 · Hashed sparse</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SparseVectorGenerator.java</code><br><span class="source-ref">generate · ASCII/stop words · Murmur3 · term counts</span></div>
+<div><b>3.4 · Corpus / hydrate</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SourceMatchingService.java</code><br><span class="source-ref">search · searchChunks · retrievableReferenceSources · fetchChunks/toSourceMatch</span></div>
+<div><b>3.4 · Qdrant requests</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/QdrantClientImpl.java</code><br><span class="source-ref">findClosestChunks · prefetch/filter/RRF · ensureCollection · deleteByDocumentId</span></div>
+<div><b>Vector index writes</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/QdrantServiceImpl.java</code><br><span class="source-ref">upsertVectors · stageVectors · point ID / named vectors / payload</span></div>
+<div><b>Text source of truth</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/DocumentChunk.java</code><br><span class="source-ref">text · document · chunkIndex · isActive</span></div>
+<div><b>Extraction persistence</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentPersistenceService.java</code><br><span class="source-ref">saveExtraction · chunk mapping / SQL persistence</span></div>
+<div><b>3.5 / 3.6 / 3.7 · Review engine</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java</code><br><span class="source-ref">sectionCandidates · candidateClaims · retrieveEvidence · generate · validateReview/validateEvidence · reviewInputFingerprint/corpusRevision</span></div>
+<div><b>Review prompt</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/prompt/SectionCitationReviewPrompt.java</code><br><span class="source-ref">review system contract / rule definitions; active prompt can come from PromptTemplateService</span></div>
+<div><b>3.6 / 3.7 · Snapshot</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/ReviewPersistenceService.java</code><br><span class="source-ref">saveBatchSnapshot · saveFinalSnapshot · loadBatchSnapshots · short transactions</span></div>
+<div><b>Prompt identity</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/PromptTemplateService.java</code><br><span class="source-ref">resolved active prompt / fingerprint · activation checks</span></div>
+<div><b>Model selection identity</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/AiGenerationConfigService.java</code><br><span class="source-ref">current selection · catalog fingerprint · expected-config conflict</span></div>
+<div><b>Review pacing</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiReviewPacer.java</code><br><span class="source-ref">wait before review batch / capacity pacing; separate from retrieval fanout</span></div>
+<div><b>3.8 · State transition map</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/enums/ProjectStatus.java</code><br><span class="source-ref">canTransitionTo · isReadOnly</span></div>
+<div><b>3.8 / 3.9 · Resource authorization</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/CurrentUserServiceImpl.java</code><br><span class="source-ref">requireProjectMutationAllowed · membership/role/write guards</span></div>
+<div><b>Project endpoint transitions</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/ProjectServiceImpl.java</code><br><span class="source-ref">submit/review/return/approve/archive workflow preconditions beyond enum</span></div>
+<div><b>3.9 · JWT creation</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtUtils.java</code><br><span class="source-ref">generateToken · validateToken · extract claims</span></div>
+<div><b>3.9 · Request authentication</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtAuthenticationFilter.java</code><br><span class="source-ref">doFilterInternal · signature/expiry/session/account/version · DB authority</span></div>
+<div><b>3.9 · Session registry</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/security/JwtSessionRegistry.java</code><br><span class="source-ref">register · isValid · rotate · cleanup / persisted sessions</span></div>
+<div><b>3.10 · LCS diff</b><br><code>E:/Code/SEP490/EvidencePilot/FE/src/utils/instructor/wordDiff.js</code><br><span class="source-ref">wordDiff · tokenize · LCS/backtrack · AFTER ranges · truncated fallback</span></div>
+<div><b>3.11 · Backend anchor</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/FeedbackAnchorService.java</code><br><span class="source-ref">initialize/resolve · validateChanges · remap/mapPosition · recover · normalize/fingerprint</span></div>
+<div><b>3.11 · Save callers</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/PaperProcessingServiceImpl.java</code><br><span class="source-ref">section save/submit · validateChanges/contentChanged</span></div>
+<div><b>3.11 · Frontend anchor</b><br><code>E:/Code/SEP490/EvidencePilot/FE/src/utils/student/feedbackAnchors.js</code><br><span class="source-ref">createChangeTracker · recoverAnchor/resolveAnchor/remapAnchor · normalized-source offsets</span></div>
+<div><b>3.12 · Standard detection</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/PaperStandardService.java</code><br><span class="source-ref">suggestStandard · classifyStandard · sample helpers · normalizeSectionTitle · renderTemplate</span></div>
+<div><b>Python routes / boundary</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/main.py</code><br><span class="source-ref">/extract · /ai/embeddings/batch · /ai/generate · API-key boundary</span></div>
+<div><b>File extraction</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/extraction.py</code><br><span class="source-ref">PDF/MinerU · DOCX/Markdown parsing · bundle/media · block/reference normalization</span></div>
+<div><b>Python request contracts</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/models.py</code><br><span class="source-ref">GenerateRequest · BatchEmbeddingRequest · response objects</span></div>
+<div><b>3.2 · Ollama embedding</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/ollama_client.py</code><br><span class="source-ref">generate_embeddings · input list/model · local gate · count/float conversion</span></div>
+<div><b>Defaults / provider settings</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/settings.py</code><br><span class="source-ref">OLLAMA_EMBEDDING_MODEL · generation keys/model chain · limits; read source, not secret values</span></div>
+<div><b>3.13 · JSON & fallback</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/generation.py</code><br><span class="source-ref">generate_text · _output_validator/_validated_output · _provider_error · generation_catalog/resolve_model_chain</span></div>
+<div><b>3.13 · Dynamic model catalog</b><br><code>E:/Code/SEP490/EvidencePilot_models/app/openrouter_catalog.py</code><br><span class="source-ref">allowed/default models · JSON/schema capability snapshots</span></div>
+</div>
+</details>
+<details class="study"><summary>File test để đối chiếu rule, không phải kết quả test vừa chạy</summary>
+<div class="source-list">
+<div><b>Chunking / sparse / retrieval</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/DocumentChunkerTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/SparseVectorGeneratorTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/SourceMatchingServiceTest.java</code></div>
+<div><b>Qdrant / review / snapshot</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/contract/com/evidencepilot/service/impl/QdrantClientImplTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/impl/SectionCitationReviewServiceTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/contract/com/evidencepilot/service/impl/ReviewPersistenceServiceTest.java</code></div>
+<div><b>State / JWT</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/model/enums/ProjectStatusTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/contract/com/evidencepilot/config/security/JwtAuthenticationFilterTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/contract/com/evidencepilot/config/security/JwtSessionRegistryPersistenceTest.java</code></div>
+<div><b>Anchor / standard</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/FeedbackAnchorServiceTest.java</code><br><code>E:/Code/SEP490/EvidencePilot/BE/src/test/java/mainflow/com/evidencepilot/service/PaperStandardServiceTest.java</code></div>
+<div><b>Python generation / API</b><br><code>E:/Code/SEP490/EvidencePilot_models/tests/test_generation.py</code><br><code>E:/Code/SEP490/EvidencePilot_models/tests/test_api.py</code><br><code>E:/Code/SEP490/EvidencePilot_models/tests/test_openrouter_catalog.py</code></div>
+</div>
+</details>
+<details class="study"><summary>Nguồn architecture/main flow và frontend của các chương khác</summary>
+<div class="source-list">
+<div><b>Kiến trúc / AS-IS</b><br><code>E:/Code/SEP490/EvidencePilot/System-Architecture.md</code><br><code>E:/Code/SEP490/docs/internal/EvidencePilot-AS-IS.md</code></div>
+<div><b>Demo và rule history</b><br><code>E:/Code/SEP490/docs/demo/Demo-Script.md</code><br><code>E:/Code/SEP490/docs/internal/AI-Review-Citation-Rules.md</code><br>Mô tả 8.000/400 trong demo cũ không thay thế sentence candidates/batch hiện tại.</div>
+<div><b>Frontend routes / workspace / API</b><br><code>E:/Code/SEP490/EvidencePilot/FE/src/App.jsx</code><br><code>E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx</code><br><code>E:/Code/SEP490/EvidencePilot/FE/src/services/api.js</code></div>
+<div><b>Review / feedback business flow</b><br><code>E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/FeedbackServiceImpl.java</code><br>Publication, reviewed snapshot và human decision là flow riêng, không được suy ra chỉ từ anchor utility.</div>
+</div>
+</details>
+<p class="note">Các source references được đọc để giải thích implementation; lượt này chỉ kiểm bản HTML offline, không chạy lại product suite, provider inference hay retrieval benchmark. Graph <code>Transport closed</code> nên không có fresh index coverage/exhaustive caller proof; các nhánh được mô tả dựa trên source và caller đã trace trong phạm vi từng thuật toán.</p>
+</div>
+</section>
+
+<section id="questions">
+<h2>4 · Bộ câu hỏi luyện bảo vệ</h2>
+<p class="intro">Gõ từ khóa hoặc lọc theo nhóm. Mỗi câu có câu trả lời ngắn, điểm cần nhấn và file/symbol để mở lại khi cần.</p>
+<div class="toolbar" role="group" aria-label="Bộ lọc câu hỏi">
+<input id="search" type="search" aria-label="Tìm câu hỏi và câu trả lời" placeholder="Tìm: chunking, embedding, fingerprint, Qdrant...">
+<select id="category" aria-label="Nhóm câu hỏi"><option value="all">Tất cả nhóm</option></select>
+<button data-level="all" aria-pressed="true" type="button">Tất cả</button>
+<button data-level="must" aria-pressed="false" type="button">Phải thuộc</button>
+<button data-level="deep" aria-pressed="false" type="button">Đào sâu</button>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<div id="qa-list" class="qa-list"></div>
+</section>
+
+<section id="limits">
+<h2>5 · Giới hạn và câu không nên nói quá</h2>
+<div class="warning"><h3>Những câu trả lời an toàn</h3><p><b>Không nói:</b> “Qdrant similarity là độ chính xác AI”, “mọi Citation Review request đều full hybrid search”, “100% progress nghĩa là findings đúng”, “APPROVED có seal flag riêng”, “hệ thống lưu vô hạn mọi version”, hoặc “HTTP 200 model nghĩa output hợp lệ”.</p><p><b>Nên nói:</b> similarity là dense/Cosine hoặc hybrid fused score tùy nhánh; current SourceMatchingService gửi dense+sparse và Qdrant RRF khi sparse có token, dense-only chỉ là fallback; progress là batch đã thử; APPROVED là project status/read-only; section có current/previous còn checkpoint theo review; backend validate schema/grounding sau model.</p></div>
+<div class="grid" style="margin-top:15px">
+<article class="card"><span class="tag caveat">RUNTIME</span><h3>Chưa được suy ra từ unit test</h3><p>Live seeded E2E/UAT, Railway/Vercel acceptance, ngrok/AI provider inference và dữ liệu production phải kiểm riêng. Đừng lấy test pass để claim deployment pass.</p></article>
+<article class="card"><span class="tag limit">LIMITATION</span><h3>Boundary file</h3><p>Java có thể nhận multipart lớn và paper <code>.tex</code>, nhưng FastAPI extraction chỉ PDF/DOCX/Markdown và download mặc định 52 MiB; đây là giới hạn liên tầng.</p></article>
+<article class="card"><span class="tag limit">LIMITATION</span><h3>Heuristic ≠ model truth</h3><p>Candidate sentence, standard marker, content coverage và source similarity là heuristic/rule/metric hỗ trợ. Human review mới là quyết định học thuật.</p></article>
+</div>
+</section>
+
+
+<footer class="footer">EvidencePilot Defense Preparation · Offline HTML · Cream & Forest · Snapshot gốc 26/09/2026; chương 3 và Q&A liên quan mở rộng ngày 03/10/2026. Tài liệu ôn bảo vệ, không thay thế runtime evidence. File/hàm nguồn tập trung ở mục 3.14.</footer>
+</main>
+</div>
+<script>
+const qa = [
+{c:"Kiến trúc",l:"must",q:"Hãy mô tả một request từ browser đến dữ liệu.",a:"React route gọi Axios kèm JWT tới Spring Boot. JWT filter xác thực trước controller; controller gọi service, service kiểm CurrentUser/resource rồi repository hoặc store. Nếu là AI/job dài, backend ghi job và publish RabbitMQ; listener gọi FastAPI/Qdrant/MinIO rồi cập nhật MySQL. Frontend đọc trạng thái qua REST polling và một số sự kiện qua STOMP.",s:"System-Architecture.md; App.jsx; api.js"},
+{c:"Kiến trúc",l:"must",q:"Vì sao không để FastAPI truy cập trực tiếp MySQL và Qdrant?",a:"Để giữ boundary: FastAPI stateless chỉ xử lý extraction/generation/embedding. Spring Boot giữ authorization, business status, persistence và hợp nhất kết quả. Điều này tránh việc model service tự bypass quyền hoặc tạo trạng thái ngoài source of truth.",s:"System-Architecture.md §2, §4"},
+{c:"Kiến trúc",l:"must",q:"MySQL, MinIO, RabbitMQ, Qdrant khác nhau ở điểm nào?",a:"MySQL giữ entity/trạng thái/job/review; MinIO giữ raw bytes, bundle, media và export; RabbitMQ giữ delivery của work đang chờ; Qdrant giữ vector index. Queue không phải audit/result store và Qdrant không phải nguồn text/permission.",s:"System-Architecture.md §4"},
+{c:"Kiến trúc",l:"deep",q:"Nếu Qdrant trả một chunk của project khác thì sao?",a:"Query đã filter theo document IDs được phép; backend lại fetch DocumentChunk bằng ID rồi map với allowedDocuments. Hit không map được hoặc ID sai bị bỏ. Quyền không được suy ra từ similarity score.",s:"SourceMatchingService.java; QdrantClientImpl.java"},
+{c:"Kiến trúc",l:"deep",q:"RabbitMQ listener có phải microservice riêng không?",a:"Không. Ba listener extraction/AI evaluation/export chạy trong Spring Boot process và dùng queue để tách thời gian xử lý, không phải ba deployment độc lập.",s:"System-Architecture.md §3"},
+{c:"Auth & quyền",l:"must",q:"JWT chứa gì và filter kiểm gì?",a:"Token có JTI, subject user UUID, email, role, tokenVersion, issuedAt và expiry. Filter kiểm chữ ký/expiry, JTI còn hợp lệ trong session registry, user ACTIVE và tokenVersion trùng DB rồi mới tạo Authentication.",s:"JwtUtils.java; JwtAuthenticationFilter.java"},
+{c:"Auth & quyền",l:"must",q:"Frontend ProtectedRoute có đủ bảo mật không?",a:"Không. Nó chỉ chặn UX ở client. Backend CurrentUserService mới kiểm membership, project role, assigned section, project lock/read-only và trả 401/403/409.",s:"App.jsx; CurrentUserServiceImpl.java"},
+{c:"Auth & quyền",l:"deep",q:"Tại sao cần tokenVersion ngoài expiry?",a:"Expiry chỉ giới hạn thời gian. tokenVersion cho phép vô hiệu hóa mọi token cũ sau đổi role/status hoặc security event mà không chờ hết 24 giờ.",s:"JwtAuthenticationFilter.java; User/JWT flow"},
+{c:"Auth & quyền",l:"must",q:"Student có thể sửa section nào?",a:"Phải là user ACTIVE, có quyền project write, project chưa read-only/chưa SUBMITTED_FOR_REVIEW, section active và được assign đúng cho Student. Shared References có policy riêng cho member/leader.",s:"CurrentUserServiceImpl.java"},
+{c:"Auth & quyền",l:"deep",q:"Instructor có thể sửa nội dung Student không?",a:"Content-write path không cho Instructor sửa section Student sở hữu; Instructor quản structure/assignment và thêm feedback/review decision. Đây là tách quyền authoring và supervision.",s:"EvidencePilot-AS-IS.md §3, §5.2"},
+{c:"Auth & quyền",l:"deep",q:"Vì sao Instructor vẫn review được khi project SUBMITTED_FOR_REVIEW?",a:"Project write bị khóa để bảo vệ snapshot, nhưng evidence-trace review là hành động review riêng. CurrentUserService có method riêng cho instructor trace access trong review phase.",s:"CurrentUserServiceImpl.java"},
+{c:"Ingestion",l:"must",q:"Upload document đi qua những trạng thái nào?",a:"Luồng chính: PENDING_UPLOAD → UPLOADED → QUEUED → PROCESSING → RAW_EXTRACTED → READY; lỗi là FAILED. READY chỉ ghi sau khi text/chunks/vector đã được xử lý theo worker.",s:"System-Architecture.md §5.1; ProcessingStatus"},
+{c:"Ingestion",l:"must",q:"Tại sao mark READY phải ở cuối?",a:"Nếu mark READY trước khi persist chunks/upsert vector, retrieval có thể nhìn thấy document nhưng không có evidence đầy đủ. Mark cuối tạo invariant: trạng thái sẵn sàng gắn với dữ liệu đã materialize.",s:"DocumentExtractionWorkerImpl.java"},
+{c:"Ingestion",l:"must",q:"FastAPI xử lý PDF, DOCX, Markdown thế nào?",a:"PDF dùng MinerU và content_list; DOCX dùng python-docx; Markdown dùng parser UTF-8. Bundle gồm extraction.json, document.md và images. Java normalize block tree, lưu markdown/chunks/media.",s:"EvidencePilot_models/app/extraction.py"},
+{c:"Ingestion",l:"deep",q:"Model service chống SSRF khi download URL ra sao?",a:"Nếu cấu hình EXTRACTION_ALLOWED_HOSTS, hostname của download_url phải nằm trong allowlist; filename lấy basename và extension phải thuộc PDF/DOCX/Markdown; stream download có max bytes.",s:"extraction.py; settings.py"},
+{c:"Ingestion",l:"deep",q:"Checkpoint MinIO dùng để làm gì?",a:"Extraction checkpoint keyed theo document/file hash cho phép re-extract hoặc retry reuse output hợp lệ, tránh chạy MinerU lại. Checkpoint hỏng bị bỏ qua; activation và cleanup được xử lý riêng.",s:"DocumentExtractionWorkerImpl.java"},
+{c:"Ingestion",l:"must",q:"Vì sao bỏ References khỏi retrieval chunk nhưng không xóa?",a:"Bibliography dài làm nhiễu semantic search, nhưng full extracted markdown vẫn là dữ liệu gốc trong MySQL. Block reference chỉ bị loại khỏi index.",s:"DocumentChunker.java; extraction.py"},
+{c:"Ingestion",l:"deep",q:"Vì sao lặp heading vào đầu chunk?",a:"Embedding của câu như “tăng 12%” cần biết nó thuộc Results hay Methodology. Heading prefix giữ ngữ cảnh cấu trúc trong cùng chuỗi embedding.",s:"DocumentChunker.java"},
+{c:"Ingestion",l:"deep",q:"Điểm cắt long block được chọn thế nào?",a:"Tìm boundary ở nửa sau cửa sổ để tránh chunk quá ngắn; ưu tiên newline, sau đó .?! theo sau whitespace, rồi whitespace, cuối cùng hard cut. Các slice overlap 150 ký tự.",s:"DocumentChunker.java"},
+{c:"Ingestion",l:"must",q:"Tại sao embedding chia batch 32 và dimension 768?",a:"Batch 32 giới hạn kích thước request; worker chạy tối đa 2 batch in-flight nhưng gather theo submission order để chunk index không lệch. Mỗi vector phải đúng 768 chiều, count phải khớp chunk count.",s:"DocumentExtractionWorkerImpl.java"},
+{c:"Ingestion",l:"deep",q:"Sparse vector hiện được tạo như thế nào?",a:"SparseVectorGenerator lower-case, bỏ punctuation/stop words, hash token bằng Murmur3 vào index và cộng trọng số. Đây là hashed sparse representation, không phải BM25 đầy đủ.",s:"SparseVectorGenerator.java"},
+{c:"References & DOI",l:"must",q:"OpenAlex có phải AI model không?",a:"Không. OpenAlex là nguồn metadata DOI, author/reference/cited-by và OA URL. Backend quyết định lưu metadata và queue PDF; nó không sinh nội dung.",s:"OpenAlexClient; EvidencePilot-AS-IS.md"},
+{c:"References & DOI",l:"must",q:"References của paper khác Source Library thế nào?",a:"Source Library là scope project; Paper References là danh sách source được chọn cho paper. Citation Review chỉ retrieve references active và READY/COMPLETED; source map/library có scope rộng hơn.",s:"PaperReferenceService; SourceMatchingService.java"},
+{c:"References & DOI",l:"deep",q:"Xóa Reference có xóa Source không?",a:"Không. Remove unlinks paper reference. Nếu source đang được cite hoặc evidence dùng, backend trả REFERENCE_IN_USE/409; Source Library vẫn giữ tài liệu.",s:"PaperReferenceService; PaperController.java"},
+{c:"Citation Review",l:"must",q:"Citation Review bắt đầu từ dữ liệu nào?",a:"Từ saved section, không phải text chưa save trên editor. Controller kiểm quyền rồi prepare review input fingerprint, AiEvaluationService tạo/deduplicate job và publish queue.",s:"PaperController.java; WorkspaceLayout.jsx"},
+{c:"Citation Review",l:"must",q:"Current code chọn candidate claim ra sao?",a:"Section dùng BreakIterator theo Locale.ENGLISH để lấy từng sentence span, bỏ khoảng trắng và dấu kết thúc; mọi span không rỗng trở thành ClaimCandidate, sau đó chia batch tối đa 10. Bộ lọc 30–1.000 ký tự thuộc helper retrieveEvidence riêng, không áp dụng nguyên xi cho section review hiện tại. Đây là heuristic, không phải claim classifier riêng.",s:"SectionCitationReviewService.java sectionCandidates/addCandidate"},
+{c:"Citation Review",l:"caveat",q:"Có đúng là Citation Review chia 8.000 ký tự overlap 400 không?",a:"Đó là mô tả lịch sử trong Demo-Script cũ. Source hiện tại không dùng hai hằng số đó; nó tách sentence toàn section, batch tối đa 10 candidate. Khi bảo vệ hãy lấy current source làm authority và nói rõ doc stale.",s:"SectionCitationReviewService.java; docs/demo/Demo-Script.md"},
+{c:"Citation Review",l:"must",q:"Top-K và evidence cap hiện tại là bao nhiêu?",a:"Section review gọi source search với top-K=5 cho mỗi candidate và cắt text context mỗi chunk tối đa 600 ký tự. Helper retrieveEvidence riêng dùng evidence text 1.200 ký tự, round-robin dedup tối đa 12 chunk. Source match UI lấy tối đa 3 source theo finding; đừng trộn các cap này.",s:"SectionCitationReviewService.java; SourceMatchingService.java"},
+{c:"Citation Review",l:"deep",q:"Tại sao helper dùng round-robin theo rank?",a:"Nếu nối toàn bộ top-5 của candidate đầu, prompt helper bị một claim chiếm hết. Lấy rank 0 của từng candidate rồi rank 1... giúp context đa dạng hơn trước khi chạm cap 12. Đây không phải cách assemble context của batch section review hiện tại.",s:"SectionCitationReviewService.java retrieveEvidence"},
+{c:"Citation Review",l:"must",q:"Backend kiểm model output thế nào?",a:"Strict mapper reject field lạ/null primitive; envelope phải đúng sectionId, batchIndex và đủ một verdict/candidate. Evidence source/chunk phải nằm trong retrieved context; quote phải xuất hiện verbatim; rationale có giới hạn.",s:"SectionCitationReviewService.java validateReview/validateEvidence"},
+{c:"Citation Review",l:"deep",q:"Vì sao SOURCE_DISCREPANCY cần CONTRADICTS?",a:"Nếu không có quote mâu thuẫn thì nhãn discrepancy không có grounding tối thiểu. Rule deterministic buộc verdict phải có ít nhất một evidence relation CONTRADICTS.",s:"SectionCitationReviewService.java"},
+{c:"Citation Review",l:"deep",q:"Vì sao UNSUBSTANTIATED_CLAIM không được SUPPORTS?",a:"Hai trạng thái mâu thuẫn ngữ nghĩa. Backend chặn để model không vừa nói claim không được hỗ trợ vừa đưa evidence SUPPORTS.",s:"SectionCitationReviewService.java"},
+{c:"Citation Review",l:"must",q:"Model lỗi một batch thì toàn review có FAILED không?",a:"Không luôn luôn. Batch lỗi ghi limitation và progress vẫn tăng. Nếu có ít nhất một batch thành công, response có thể SUCCESS nhưng complete=false; chỉ khi không batch nào thành công và có failure mới ném lỗi cuối.",s:"SectionCitationReviewService.java generate"},
+{c:"Citation Review",l:"must",q:"100% progress có nghĩa gì?",a:"Progress callback chạy trong finally sau mỗi batch dù success hay failure. 100% nghĩa tất cả batch đã được thử; phải đọc thêm result.complete và limitations để biết review có đầy đủ không.",s:"WorkspaceLayout.jsx; SectionCitationReviewService.java"},
+{c:"Citation Review",l:"deep",q:"Double-click Citation Review có tạo hai job không?",a:"AiEvaluationService tìm PENDING/PROCESSING cùng project/document/section và review fingerprint; nếu trùng thì trả job đang chạy. Fingerprint khác do content/config/corpus đổi thì mới là input mới.",s:"AiEvaluationServiceImpl.java"},
+{c:"Citation Review",l:"deep",q:"Section đổi khi AI đang chạy thì sao?",a:"Request mang expected review fingerprint; backend đối chiếu với input hiện tại trước run/sourceMatches. Trong loop, requireCurrent tiếp tục kiểm prompt/generation. Không nên nói toàn content/corpus đều được re-hash sau mọi network call; khi input đổi cần save và review lại theo snapshot mới.",s:"SectionCitationReviewService.java; PaperController.java"},
+{c:"Citation Review",l:"must",q:"Abstract và References có bị critique không?",a:"Không theo policy hiện tại. Abstract và References/Works Cited tạo response complete, không findings và không gọi generation cho citation critique.",s:"SectionCitationReviewService.java isPolicyExempt"},
+{c:"Citation Review",l:"deep",q:"Finding đã có citation thì có bị báo thiếu evidence không?",a:"Rule alreadyCited bỏ UNSUBSTANTIATED_CLAIM nếu excerpt chứa \\cite hoặc trong 80 ký tự sau excerpt bắt đầu bằng \\cite. Đây là rule deterministic sau model.",s:"SectionCitationReviewService.java alreadyCited"},
+{c:"Citation Review",l:"must",q:"Similarity score có phải accuracy không?",a:"Không. Nó là score proximity từ Qdrant (dense cosine hoặc fused score tùy query). Frontend có thể nhân 100 để hiển thị phần trăm nhưng không nên gọi là probability hay factual accuracy.",s:"QdrantClientImpl.java; frontend source-match UI"},
+{c:"Citation Review",l:"deep",q:"Hiện Citation Review có thật sự hybrid search không?",a:"SourceMatchingService tạo dense embedding và SparseVectorGenerator tạo sparse query cho từng excerpt, rồi truyền cả hai vào QdrantClient.findClosestChunks. Qdrant dùng prefetch dense+sparse và RRF khi sparse có token; nếu sparse rỗng thì body là dense-only. Vì vậy implementation có nhánh hybrid, nhưng khi bảo vệ vẫn nên nói theo payload/runtime cụ thể thay vì claim mọi request đều fusion.",s:"QdrantClientImpl.java; SourceMatchingService.java; SparseVectorGenerator.java"},
+{c:"Fingerprint & cache",l:"must",q:"Fingerprint giải quyết lỗi gì?",a:"Fingerprint gắn version/rule/prompt/generation/standard/section/content/corpus metadata đã hash với kết quả. Những thành phần đó đổi tạo input mới; dependency không nằm trong hash như embedding digest hay prompt-output thực tế không tự được bảo đảm chỉ bằng cache key.",s:"SectionCitationReviewService.java"},
+{c:"Fingerprint & cache",l:"deep",q:"Corpus revision gồm gì?",a:"Mỗi paper reference góp id, title/filename, processing status, file hash, processedAt và chunkCount; các phần nối lại rồi đưa vào SHA-256 input.",s:"SectionCitationReviewService.java corpusRevision"},
+{c:"Fingerprint & cache",l:"deep",q:"Prompt/model config đổi giữa job thì sao?",a:"requireCurrent so prompt fingerprint và generation fingerprint hiện tại còn khớp. Nếu đổi, job dừng conflict thay vì dùng kết quả tạo bằng config cũ.",s:"SectionCitationReviewService.java requireCurrent"},
+{c:"Review & feedback",l:"must",q:"Project state machine có những nhánh nào?",a:"CREATED→ASSIGNED→IN_PROGRESS→SUBMITTED_FOR_REVIEW→APPROVED→ARCHIVED. RETURNED là nhánh revision quay lại SUBMITTED_FOR_REVIEW. PENDING_DELETE là trạng thái soft-delete và có restore pre-delete state.",s:"ProjectStatus.java"},
+{c:"Review & feedback",l:"must",q:"Approve khác Return for Revision thế nào?",a:"Return yêu cầu request PENDING, publish feedback và đưa project RETURNED để sửa. Approve yêu cầu latest request, snapshot submission còn khớp; request REVIEWED và project APPROVED/read-only.",s:"FeedbackServiceImpl.java"},
+{c:"Review & feedback",l:"deep",q:"Vì sao Approve phải verify snapshot?",a:"Nếu current papers/sections đã đổi sau submit, instructor đang approve không đúng phiên bản đã review. Snapshot validation so id/status/version/content trước khi transition.",s:"FeedbackServiceImpl.java validateCurrentSubmissionSnapshot"},
+{c:"Review & feedback",l:"must",q:"Có lưu lịch sử vô hạn mỗi lần gõ không?",a:"Không. Section có current/previousContentTex và version/optimistic revision; rollback là undo slot một bước. Review checkpoints/snapshots lưu theo mốc submit/return, không phải event sourcing toàn bộ keystroke.",s:"PaperController.java; PaperProcessingServiceImpl; AS-IS §5.2"},
+{c:"Review & feedback",l:"deep",q:"Feedback anchor sống sót sau chỉnh sửa ra sao?",a:"Anchor giữ exact, prefix, suffix, source fingerprint/version và UTF-16 offsets. Nếu current fingerprint giống thì attach; nếu khác, map theo TextChange hoặc tìm đúng một lần match có context; nhiều match/không match → DETACHED.",s:"FeedbackAnchorService.java; feedbackAnchors.js"},
+{c:"Review & feedback",l:"deep",q:"409 SECTION_CONTENT_CHANGED bảo vệ điều gì?",a:"Nó ngăn Student quyết định trên finding/anchor tạo từ content khác. Client phải save hoặc re-run review; backend không đoán silently.",s:"EvidenceTraceService; PaperController.java"},
+{c:"Review & feedback",l:"must",q:"EvidenceRevisionTrace lưu gì?",a:"Finding identity/excerpt/offset, source/chunk/quote/relation, student action/explanation, after passage, section version và outcome. Instructor judgment là flow sau, không bị trộn với student action.",s:"EvidencePilot-AS-IS.md §5.4"},
+{c:"Review & feedback",l:"deep",q:"Recheck trace chạy trên queue nào?",a:"Dùng lại ai.evaluation.queue với job kind hiện có; không tạo queue/endpoint mới. Edited passage được AI re-judge thành EFFECTIVE/PARTIAL/INEFFECTIVE.",s:"System-Architecture.md §5.5"},
+{c:"Review & feedback",l:"must",q:"Student và Instructor quyết định ở đâu?",a:"AI chỉ đề xuất finding/suggestion. Student chọn action và sửa nội dung; Instructor review mapping/trace và approve/return project. Không có auto-approve hoặc auto-grade.",s:"Capstone Register; AS-IS"},
+{c:"Review & feedback",l:"deep",q:"Feedback draft khi nào publish?",a:"Root feedback là draft khi request PENDING. Khi Return, draft được publish; visibility server-side lọc theo actor/review state.",s:"FeedbackServiceImpl.java"},
+{c:"Metrics",l:"must",q:"Project readiness hiện đo cái gì?",a:"Content coverage: số active non-reference sections có wordCount > 0 chia tổng active sections, làm tròn phần trăm. Nó không đo citation quality, word target, standard compliance hay instructor approval.",s:"ProgressReportServiceImpl.java"},
+{c:"Metrics",l:"deep",q:"Progress contribution aggregate vì sao dùng GROUP BY?",a:"Service lấy section panel rồi aggregate audit log theo actor/date ở DB, tránh vòng lặp parse JSON per row và tránh scan feedback cho từng section.",s:"ProgressReportServiceImpl.java"},
+{c:"Metrics",l:"must",q:"Paper-standard confidence là xác suất model?",a:"Không. Các giá trị 99/95/85/75 là deterministic marker confidence do rule đặt; AI classifier chỉ là fallback có ngưỡng tối thiểu 70 và evidence.",s:"PaperStandardService.java"},
+{c:"Frontend",l:"must",q:"Frontend theo dõi job Citation Review thế nào?",a:"Lưu jobId theo section vào localStorage để reload có thể reattach; poll GET /api/jobs; render checkpoint findings khi job còn chạy; cuối cùng đọc result.complete/limitations và gọi source-matches riêng.",s:"WorkspaceLayout.jsx"},
+{c:"Frontend",l:"deep",q:"Vì sao save section phải tuần tự?",a:"Workspace giữ map saveInFlight theo paper/section và xếp promise để request sau không overwrite request trước. Batch update backend là một transaction và 409 giữ draft/highlight thay vì reload mất edit.",s:"WorkspaceLayout.jsx; PaperController.java"},
+{c:"Frontend",l:"must",q:"Axios xử lý 401/403 thế nào?",a:"Interceptor retry một lần khi 401 bằng refresh token, có single refreshPromise để tránh nhiều refresh song song. 403 không retry; revoked/expired phát event để AuthContext xử lý.",s:"FE/src/services/api.js"},
+{c:"Frontend",l:"deep",q:"LCS word diff có giới hạn gì?",a:"Tokenize theo whitespace và full LCS table trong cửa sổ 2.000 token. Nếu changed window vẫn vượt cap, trả whole before/after với truncated=true và không tô range sai.",s:"FE/src/utils/instructor/wordDiff.js"},
+{c:"Frontend",l:"deep",q:"Preview scroll sync có dùng phần trăm scroll không?",a:"Không chỉ dùng phần trăm. mapScrollPosition tạo anchor points source→target, sort và nội suy tuyến tính từng đoạn; vậy block height drift vẫn được map tốt hơn whole-document ratio.",s:"FE/src/utils/student/scrollSync.js"},
+{c:"Frontend",l:"deep",q:"LaTeX selection nào không map được?",a:"Cross-block, display math, table/media, KaTeX output hoặc renderer count mismatch trả unmappable thay vì tạo anchor sai. Mapper scan inline constructs theo vị trí và ghép 1:1 với DOM elements.",s:"FE/src/utils/formatters/latexSourceMap.js"},
+{c:"Admin & vận hành",l:"must",q:"Model service public endpoint nào?",a:"/health public; POST /extract, /ai/generate, /ai/embeddings, /ai/embeddings/batch và /ai/generation-config cần X-API-Key. Error mapping phân biệt 422, 429, 409, 502, 503.",s:"EvidencePilot_models/app/main.py"},
+{c:"Admin & vận hành",l:"deep",q:"Generation fallback chain hoạt động ra sao?",a:"Source ngày 03/10/2026 duyệt key-major/model-minor: thử các model trên K1 rồi mới K2. Invalid JSON/incomplete có thể thử attempt 2 cùng cặp; unavailable/429 chuyển model tiếp. Nhãn quota hiện không tự đặt terminal=True; refusal/request-rejected/config-changed/deadline có thể dừng ngay. Java còn vòng business validation, nên không nói toàn workflow luôn tối đa 6 call. Xem mục 3.13; chưa kiểm live provider ở lượt này.",s:"EvidencePilot_models/app/generation.py"},
+{c:"Admin & vận hành",l:"deep",q:"JSON schema validator chặn nguy cơ nào?",a:"Chặn schema invalid/external references, duplicate JSON keys, non-finite numbers và output không match schema. Provider HTTP 200 vẫn chưa đủ; Java validator còn kiểm domain grounding.",s:"generation.py; SectionCitationReviewService.java"},
+{c:"Admin & vận hành",l:"must",q:"Health status degraded nghĩa gì?",a:"FastAPI kiểm provider/catalog và Ollama embedding. Nếu generation hoặc embedding dependency không OK, status degraded; catalog health không chứng minh inference end-to-end hoặc quota còn đủ.",s:"main.py /health; AS-IS §8"},
+{c:"Admin & vận hành",l:"deep",q:"Notification vì sao ghi DB trước WebSocket?",a:"WebSocket có thể mất khi reconnect. Ghi system_notifications trước, sau đó publish STOMP; client có REST inbox/unread-count để đọc lại event.",s:"System-Architecture.md §5.6"},
+{c:"Admin & vận hành",l:"must",q:"Export ZIP tạo ở đâu?",a:"Backend worker lấy active sections theo order, tạo sections/NN-title.tex, main.tex, bibliography và media TeX filenames, đóng ZIP và lưu MinIO; frontend chỉ request/download.",s:"TexArchiveBuilder.java; ExportListener.java"},
+{c:"Tests & limits",l:"must",q:"Test nào bảo vệ các thuật toán chính?",a:"DocumentChunkerTest, DocumentExtractionWorkerTest, SectionCitationReviewServiceTest, AiEvaluationServiceImplTest, QdrantClientImplTest, feedback/wordDiff/source-map frontend tests và Python test_api/test_generation.",s:"Demo-Script §Test files; test directories"},
+{c:"Tests & limits",l:"must",q:"Có thể claim toàn hệ thống PASS từ test không?",a:"Không. Snapshot AS-IS ghi model pytest và frontend tests/build pass ở thời điểm đó, còn backend có migration/context/Qdrant failures; live seeded E2E/UAT/deployment chưa được chứng minh. Báo PASS/PARTIAL từng lớp.",s:"docs/internal/EvidencePilot-AS-IS.md §9"},
+{c:"Tests & limits",l:"deep",q:"Giới hạn upload có thống nhất không?",a:"Không hoàn toàn: Java multipart default lớn hơn, model download mặc định 52 MiB; Java nhận .tex cho paper nhưng FastAPI extraction không nhận .tex. Đây là limitation liên tầng cần nói thẳng.",s:"AS-IS §4.2; extraction.py; application config"},
+{c:"Tests & limits",l:"must",q:"Nếu được hỏi cải tiến tiếp theo?",a:"Ưu tiên evidence live cho deployment/provider, đồng bộ file-size/type contract, hoàn thiện observability/cost persistence và chạy seeded E2E cho async recovery. Không gọi đó là tính năng đã có.",s:"AS-IS §8; acceptance evidence"},
+{c:"Tests & limits",l:"deep",q:"MCP graph có chứng minh mọi caller không?",a:"Graph từng reconnect ở snapshot trước, nhưng lượt đối chiếu ngày 03/10/2026 list_projects/index_status lại trả Transport closed. Các thuật toán cập nhật dùng source trên disk; không có fresh graph coverage hay exhaustive caller proof. Một kết quả graph rỗng hoặc index cũ không chứng minh không còn caller.",s:"Task checkpoint; codebase-memory index_status/check_index_coverage"},
+{c:"Chunking",l:"must",q:"Chunk, model token và embedding batch khác nhau thế nào?",a:"Chunk là chuỗi văn bản được Java chọn để index. Model tokenizer chia chuỗi ấy thành token bên trong encoder. Batch là nhiều chuỗi gửi chung một HTTP request; mỗi chuỗi vẫn nhận vector riêng. 2.000 ký tự, 32 texts/batch và 768 chiều là ba đại lượng khác nhau.",s:"DocumentChunker.java; DocumentExtractionWorkerImpl.java; app/ollama_client.py"},
+{c:"Chunking",l:"must",q:"Body có được dùng đủ 2.000 ký tự không?",a:"Không nếu có heading. MAX_CHARS tính cả prefix và separator. Với '# Methods' dài 9 cộng hai newline, body capacity còn 1.989. String.length của Java đếm UTF-16 code units; một emoji có thể dùng hai đơn vị.",s:"DocumentChunker.java composedLength/splitLongBlock"},
+{c:"Chunking",l:"must",q:"MAX_BLOCKS=3 có nghĩa mọi chunk có đúng ba paragraph không?",a:"Không. 3 là giới hạn trên cho block được render. Heading change hoặc vượt 2.000 ký tự có thể flush khi chỉ có 1–2 block. Table/image caption cũng có thể là nội dung render; block dài được split thành slice riêng.",s:"DocumentChunker.java chunk/render"},
+{c:"Chunking",l:"must",q:"Overlap 150 áp dụng cho mọi chunk hay chỉ một số nhánh?",a:"Chỉ slices của một block dài, kể cả hàng table quá dài. Chunk được gộp từ block bình thường hoặc bị flush do heading không tự overlap. Heading prefix có thể lặp ở nhiều chunk, nhưng đó là structural context, không phải overlap body.",s:"DocumentChunker.java slices/flush/splitOversizedTableRow"},
+{c:"Chunking",l:"deep",q:"Heading mới ảnh hưởng chuỗi embedding ra sao?",a:"Worker normalize block tree trước. Chunker flush body cũ, cập nhật heading cấp L và xóa các cấp sâu hơn; chunk mới mang prefix mới. Nhờ vậy câu tương tự có thể nhận ngữ cảnh Methods/Results khác nhau khi được embed.",s:"DocumentExtractionWorkerImpl.java normalizeExtraction; DocumentChunker.java updateHeadings"},
+{c:"Chunking",l:"deep",q:"Vì sao table lặp header và caption khi chia hàng?",a:"Giá trị 0.81 đứng riêng mất tên cột và nghĩa. SplitTable giữ caption và hai dòng header trong từng phần, sau đó thêm các hàng còn vừa capacity. Hàng thường không overlap; hàng tự nó quá dài mới tách có overlap.",s:"DocumentChunker.java splitTable/splitOversizedTableRow"},
+{c:"Chunking",l:"must",q:"Ảnh trong PDF có được embed bằng pixels không?",a:"Không ở pipeline đã đọc. Chunker render image bằng caption text; caption rỗng bị bỏ khỏi chunks. Pixels/path vẫn phục vụ media/extraction, nhưng dense vector của pipeline này là text embedding.",s:"DocumentChunker.java render; DocumentExtractionWorkerImpl.java"},
+{c:"Embedding",l:"must",q:"Upload source có đang train hoặc fine-tune model không?",a:"Không trong đường chạy này. Backend đưa từng chunk vào model embedding đã có và lưu vector nhận lại. Việc lập chỉ mục thay đổi corpus/index, không thay trọng số model. Query sau đó phải dùng không gian embedding tương thích.",s:"DocumentExtractionWorkerImpl.java embed; app/ollama_client.py generate_embeddings"},
+{c:"Embedding",l:"must",q:"LLM generation chuyển remote thì embedding có chuyển remote theo không?",a:"Không theo implementation hiện tại. Generate route có provider config riêng, còn generate_embeddings luôn gọi ollama_base_url/api/embed với ollama_embedding_model. Settings mặc định là nomic-embed-text và cho override bằng OLLAMA_EMBEDDING_MODEL.",s:"EvidencePilot_models/app/ollama_client.py:92; app/settings.py:20"},
+{c:"Embedding",l:"must",q:"768 chiều có phải 768 từ hay 768 ý nghĩa đặt tên trước không?",a:"Không. Đó là độ dài vector đặc trưng. Một chunk gồm nhiều câu vẫn tạo một vector 768 số trong contract worker; từng tọa độ không được app gán nhãn học thuật. Chỉ số chiều cũng không bảo đảm factual accuracy.",s:"DocumentExtractionWorkerImpl.java EMBEDDING_DIMENSION/embedBatch"},
+{c:"Embedding",l:"deep",q:"Model nhận body hay cả heading khi embed?",a:"Nhận cả chuỗi DocumentChunker đã compose: heading prefix, separators, text/caption/table. Heading có thể làm thay đổi vector dù body giống nhau. SourceMatchingService lại embed excerpt/claim làm query, chứ không ghép nó với heading của source.",s:"DocumentChunker.java compose; SourceMatchingService.java search"},
+{c:"Embedding",l:"deep",q:"App đã thêm search_document/search_query prefix chưa?",a:"Chưa trong các đường gọi đã kiểm: worker/client truyền chunks hoặc excerpts, Python gửi input:texts trực tiếp. Prefix là hướng dẫn từ model card được dẫn trong chương; cần kiểm model version và thực nghiệm retrieval trước khi coi đó là một thay đổi nên triển khai.",s:"AiModelClientImpl.java generateEmbeddings; EvidencePilot_models/app/ollama_client.py:92"},
+{c:"Embedding",l:"deep",q:"Một batch hoàn thành sớm hơn có làm sai mapping chunk-vector không?",a:"Code giữ futures theo thứ tự submit và gather theo thứ tự đó. Với 65 chunks chia 32/32/1, dù batch thứ hai trả trước, vector của C0 vẫn ở index 0. Đổi sang append theo thời gian hoàn thành sẽ phá mapping nếu không mang theo index.",s:"DocumentExtractionWorkerImpl.java embed:426"},
+{c:"Embedding",l:"must",q:"Vì sao batch Java 32 nhưng API cho phép 64?",a:"API giới hạn batch request tối đa 64 texts, còn worker chọn 32 cho mỗi request và pool tối đa hai batch trong lượt embed. Hai số là giới hạn ở hai tầng; pool còn chịu call gate và provider capacity, nên không bảo đảm luôn có đúng hai request chạy cùng lúc.",s:"DocumentExtractionWorkerImpl.java EMBEDDING_BATCH_SIZE/EMBEDDING_IN_FLIGHT; app/models.py BatchEmbeddingRequest"},
+{c:"Embedding",l:"must",q:"Nếu model trả sai count hoặc sai dimension thì sao?",a:"Python/Java client kiểm số vector khớp số text và danh sách vector không rỗng. Worker kiểm từng vector đúng 768 chiều; sai thì ném lỗi trước bước đánh dấu READY. Đây là kiểm contract, không phải kiểm chất lượng ý nghĩa.",s:"app/ollama_client.py generate_embeddings; AiModelClientImpl.java floatVector; DocumentExtractionWorkerImpl.java embedBatch"},
+{c:"Embedding",l:"deep",q:"Có kiểm mọi giá trị embedding hữu hạn chưa?",a:"Các hàm đã đọc convert giá trị sang float và kiểm count/list/dimension, nhưng chưa có isfinite tường minh. Vì vậy chỉ nên nói những kiểm tra đã thấy; không dùng đúng 768 chiều làm chứng cứ rằng toàn vector luôn hữu hạn hoặc có chất lượng tốt.",s:"AiModelClientImpl.java floatVector:572; DocumentExtractionWorkerImpl.java embedBatch; app/ollama_client.py:92"},
+{c:"Embedding",l:"deep",q:"Đổi sang model khác cùng 768 chiều có dùng lại vector cũ được không?",a:"Không được suy ra tương thích từ số chiều. Hai encoder có thể tạo hai không gian khác nhau; query mới so với corpus cũ có thể sai nghĩa. Cần re-embed và kiểm retrieval; đổi dimension còn phải cập nhật worker contract và collection.",s:"DocumentExtractionWorkerImpl.java EMBEDDING_DIMENSION; app/settings.py; QdrantClientImpl.java ensureCollection"},
+{c:"Hybrid RAG",l:"deep",q:"Text gốc có bị mất sau khi chuyển thành vector không?",a:"Không. MySQL document_chunks giữ text và chunk metadata. Qdrant cũng có text trong payload, nhưng search request đặt with_payload=false và backend đọc text authoritative từ MySQL. Vector phục vụ tìm kiếm, không thay thế bằng chứng văn bản.",s:"DocumentChunk.java; QdrantServiceImpl.java upsert; SourceMatchingService.java fetchChunks"},
+{c:"Hybrid RAG",l:"must",q:"Sparse hiện tại có phải BM25 chuẩn không?",a:"Java đếm token sau lowercase/ASCII filter/stop words rồi Murmur3 hash, sort indices và trả tần suất. Collection bootstrap cấu hình modifier idf cho sparse phía Qdrant. Đây là hashed term-frequency kết hợp IDF nếu collection đúng cấu hình; không có đầy đủ term/document-length normalization BM25 trong generator.",s:"SparseVectorGenerator.java:44; QdrantClientImpl.java:321"},
+{c:"Hybrid RAG",l:"deep",q:"Vì sao sparse có thể kém với tiếng Việt hoặc phủ định?",a:"Regex chỉ giữ a-z0-9 và whitespace nên ký tự có dấu bị loại, không được transliterate nguyên vẹn. English stop words có not/no; hash cũng có thể collision. Vì vậy không dùng sparse match để kết luận hai câu hỗ trợ nhau hay mâu thuẫn.",s:"SparseVectorGenerator.java PUNCTUATION/STOP_WORDS/generate"},
+{c:"Hybrid RAG",l:"must",q:"Cosine và RRF có phải cùng một điểm số không?",a:"Không. Dense collection dùng Cosine để xếp kết quả theo vector. Hybrid query dùng RRF hợp nhất thứ hạng từ dense và sparse; nó không cộng trực tiếp hai score khác thang đo. Similarity trả về cần đọc theo nhánh query, không đổi thành xác suất đúng.",s:"QdrantClientImpl.java findClosestChunks/ensureCollection; mục 3.3/3.4"},
+{c:"Chunking",l:"deep",q:"Đổi chunking hoặc source text thì phải làm lại những gì?",a:"Chuỗi input đã khác nên cần rebuild chunks, dense vectors, sparse vectors và mapping ID/context. Source READY còn phải ở Paper References, active và đúng quyền mới retrievable. Nếu chunks đã lưu nhưng Qdrant lỗi, flow thường chưa mark READY; cần retry/khôi phục index, không suy ra SQL và vector store commit nguyên tử.",s:"DocumentExtractionWorkerImpl.java processDocument; DocumentPersistenceService.java saveExtraction; SourceMatchingService.java retrievableReferenceSources"}
+];
+document.querySelector('#qa-total').textContent=qa.length;
+const category = document.querySelector('#category');
+const search = document.querySelector('#search');
+const list = document.querySelector('#qa-list');
+const count = document.querySelector('#count');
+const levels = document.querySelectorAll('[data-level]');
+[...new Set(qa.map(x => x.c))].forEach(c => { const o=document.createElement('option'); o.value=c; o.textContent=c; category.appendChild(o); });
+let level='all';
+function escapeHtml(value){return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function render(){
+  const text=(search.value||'').toLowerCase().trim(), cat=category.value;
+  const rows=qa.filter(x => (level==='all'||x.l===level) && (cat==='all'||x.c===cat) && (!text || (x.c+' '+x.q+' '+x.a+' '+x.s).toLowerCase().includes(text)));
+  list.innerHTML=rows.map((x,i)=>'<details class="qa"><summary><span class="tag '+(x.l==='must'?'confirmed':x.l==='caveat'?'caveat':'history')+'">'+(x.l==='must'?'PHẢI THUỘC':x.l==='caveat'?'CAVEAT':'ĐÀO SÂU')+'</span> '+(i+1)+'. '+escapeHtml(x.q)+'</summary><div class="answer"><p>'+escapeHtml(x.a)+'</p><div class="source">Mở lại: <code>'+escapeHtml(x.s)+'</code></div></div></details>').join('');
+  count.textContent=rows.length+' / '+qa.length+' câu';
+}
+levels.forEach(btn=>btn.addEventListener('click',()=>{level=btn.dataset.level;levels.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render();}));
+search.addEventListener('input',render);category.addEventListener('change',render);
+document.querySelector('#print').addEventListener('click',()=>window.print());
+let printDetails=[];
+window.addEventListener('beforeprint',()=>{printDetails=[...document.querySelectorAll('details')].map(el=>({el,open:el.open}));printDetails.forEach(({el})=>el.open=true);});
+window.addEventListener('afterprint',()=>{printDetails.forEach(({el,open})=>el.open=open);printDetails=[];});
+const vectorExamples={
+  near:{vector:[0.9,0.4,0],text:'Evidence retrieval raises prediction quality.',meaning:'Vector minh họa gần hướng query. Độ gần giúp xếp hạng context liên quan, chưa chứng minh câu đúng.'},
+  different:{vector:[0,1,0],text:'The database backup runs daily.',meaning:'Hai vector minh họa vuông góc nên cosine bằng 0. Đây là phép tính với số gán tay, không phải ngưỡng relevance của hệ thống.'},
+  contradiction:{vector:[0.95,0.2,0],text:'Retrieval reduces accuracy.',meaning:'Cosine minh họa vẫn cao vì cùng chủ đề, dù kết luận ngược. Cần đọc text/điều kiện/quote và verdict, không dùng similarity để suy ra SUPPORTS.'}
+};
+function renderVector(){
+  const q=[1,0,0],example=vectorExamples[document.querySelector('#vector-case').value],v=example.vector;
+  const dot=q.reduce((sum,value,i)=>sum+value*v[i],0);
+  const qNorm=Math.hypot(...q),vNorm=Math.hypot(...v),score=dot/(qNorm*vNorm);
+  document.querySelector('#vector-calculation').textContent='Claim: Retrieval improves accuracy.\nCandidate: '+example.text+'\n\nq = ['+q.join(', ')+']\nv = ['+v.join(', ')+']\n\nq·v = '+dot+'\n||q|| = '+qNorm+'\n||v|| = '+vNorm.toFixed(6)+'\ncos = '+dot+' / ('+qNorm+' × '+vNorm.toFixed(6)+')';
+  document.querySelector('#vector-score').textContent='Cosine minh họa: '+score.toFixed(4);
+  document.querySelector('#vector-meaning').textContent=example.meaning;
+}
+document.querySelector('#vector-case').addEventListener('change',renderVector);
+renderVector();
+render();
+</script>
+</body>
+</html>

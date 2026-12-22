@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/letter-k.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio of Doan Minh Kien: full-stack projects, certifications and weekly learning updates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@900&family=Merriweather:wght@300;400;700;900&display=swap" />
+  <title>Doan Minh Kien — Full-stack Developer</title>
+  <link rel="preload" as="image" href="/assets/general/profile/Kien.png" fetchpriority="high" />
+  <style>
+    html.splash-pending,
+    html.splash-pending body {
+      background-color: #0f172a;
+      background-image: none;
+    }
+  </style>
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem("portfolio.lang");
+        if (lang === "en" || lang === "vi") {
+          document.documentElement.lang = lang;
+        } else if (navigator.language.toLowerCase().startsWith("vi")) {
+          document.documentElement.lang = "vi";
+        }
+      } catch {
+        /* storage unavailable: keep the default lang attribute */
+      }
+
+      try {
+        if (
+          window.location.pathname === "/" &&
+          !sessionStorage.getItem("splashSeen")
+        ) {
+          document.documentElement.classList.add("splash-pending");
+        }
+      } catch {
+        /* storage unavailable: skip pre-paint splash lock */
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

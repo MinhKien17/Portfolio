@@ -1,0 +1,72 @@
+package com.example.pe_semizaloapp.utils;
+
+public class Constants {
+    // Database Specs
+    public static final String DATABASE_NAME = "GroupManager.db";
+    public static final int DATABASE_VERSION = 3;
+
+    // Tables
+    public static final String TABLE_USERS = "users";
+    public static final String TABLE_GROUPS = "groups";
+    public static final String TABLE_GROUP_MEMBERS = "group_members";
+    public static final String TABLE_EVENT_LOGS = "event_logs";
+
+    // Columns
+    public static final String COL_ID = "id";
+    public static final String COL_USER_ID = "user_id";
+    public static final String COL_GROUP_ID = "group_id";
+
+    // User Table Columns
+    public static final String COL_USER_NAME = "name";
+    public static final String COL_USER_STATUS = "status";
+    public static final String COL_USER_IMAGE_URI = "image_uri";
+    public static final String COL_USER_PHONE = "phone";
+
+    // Group Table Columns
+    public static final String COL_GROUP_NAME = "name";
+    public static final String COL_GROUP_CREATED_AT = "created_at";
+    public static final String COL_GROUP_IMAGE_URI = "image_uri";
+
+    // Group Member Columns
+    public static final String COL_MEMBER_ROLE = "role";
+
+    // Event Log Columns
+    public static final String COL_LOG_ACTION_TYPE = "action_type";
+    public static final String COL_LOG_TIMESTAMP = "timestamp";
+
+    // SQL Query
+    public static final String CREATE_TABLE_USERS =
+            "CREATE TABLE " + TABLE_USERS + " (" +
+                    COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_USER_NAME + " TEXT NOT NULL, " +
+                    COL_USER_PHONE + " TEXT, " + 
+                    COL_USER_STATUS + " TEXT, " +
+                    COL_USER_IMAGE_URI + " TEXT)";
+
+    public static final String CREATE_TABLE_GROUPS =
+            "CREATE TABLE " + TABLE_GROUPS + " (" +
+                    COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_GROUP_NAME + " TEXT NOT NULL, " +
+                    COL_GROUP_IMAGE_URI + " TEXT, " + 
+                    COL_GROUP_CREATED_AT + " INTEGER)";
+
+    // CRITICAL: FOREIGN KEY ... ON DELETE CASCADE
+    public static final String CREATE_TABLE_GROUP_MEMBERS =
+            "CREATE TABLE " + TABLE_GROUP_MEMBERS + " (" +
+                    COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_GROUP_ID + " INTEGER, " +
+                    COL_USER_ID + " INTEGER, " +
+                    COL_MEMBER_ROLE + " TEXT, " +
+                    "FOREIGN KEY(" + COL_GROUP_ID + ") REFERENCES " + TABLE_GROUPS + "(" + COL_ID + ") ON DELETE CASCADE, " +
+                    "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " + TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
+
+    public static final String CREATE_TABLE_EVENT_LOGS =
+            "CREATE TABLE " + TABLE_EVENT_LOGS + " (" +
+                    COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_GROUP_ID + " INTEGER, " +
+                    COL_USER_ID + " INTEGER, " +
+                    COL_LOG_ACTION_TYPE + " TEXT, " +
+                    COL_LOG_TIMESTAMP + " INTEGER, " +
+                    "FOREIGN KEY(" + COL_GROUP_ID + ") REFERENCES " + TABLE_GROUPS + "(" + COL_ID + ") ON DELETE CASCADE, " +
+                    "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " + TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
+}

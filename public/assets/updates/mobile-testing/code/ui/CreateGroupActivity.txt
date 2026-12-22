@@ -1,0 +1,245 @@
+package com.example.pe_semizaloapp.ui;
+
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.pe_semizaloapp.R;
+import com.example.pe_semizaloapp.adapters.SelectUserAdapter;
+import com.example.pe_semizaloapp.database.ManagerDAO;
+import com.example.pe_semizaloapp.dtos.UserSelection;
+import com.example.pe_semizaloapp.models.User;
+import com.example.pe_semizaloapp.utils.AppExecutors;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CreateGroupActivity extends AppCompatActivity {
+    private ManagerDAO managerDao;
+    private EditText editGroupName;
+    private SelectUserAdapter userAdapter;
+    private ImageView dialogProfileImageView; // Holds the UI reference
+    private String pendingUserImageUri = null; // Holds the permanent path
+    private String pendingGroupImageUri = null;
+    private final long CURRENT_USER_ID = 1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_create_group);
+
+        editGroupName = findViewById(R.id.edit_group_name);
+        Button btnCreateGroup = findViewById(R.id.btn_create_group);
+        RecyclerView recyclerView = findViewById(R.id.recycler_view_select_users);
+
+        ImageView imageGroupIcon = findViewById(R.id.image_group_icon);
+        Button btnAddNewContact = findViewById(R.id.btn_add_new_contact);
+
+        managerDao = new ManagerDAO(this);
+        managerDao.open();
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        userAdapter = new SelectUserAdapter();
+        recyclerView.setAdapter(userAdapter);
+
+        loadUsers();
+        
+        // 1. Make the Image Icon open the gallery
+        imageGroupIcon.setOnClickListener(v -> {
+            pickGroupMedia.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+
+        // 2. Make the + ADD button trigger the dialog
+        btnAddNewContact.setOnClickListener(v -> showAddUserDialog());
+
+        // 3. The Create Button
+        btnCreateGroup.setOnClickListener(v -> attemptGroupCreation());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (managerDao != null) managerDao.close();
+    }
+
+    private void loadUsers() {
+        AppExecutors.getInstance().diskIO().execute(new Runnable() {
+            @Override
+            public void run() {
+                List<User> allUsers = managerDao.getAllUsers();
+
+                // Transform DB Entity -> UI State DTO
+                List<UserSelection> selections = new ArrayList<>();
+                for (User user : allUsers) {
+                    // Do not allow the current user to select themselves; they are auto-added as ADMIN
+                    if (user.getId() != CURRENT_USER_ID) {
+                        selections.add(new UserSelection(user, false));
+                    }
+                }
+
+                AppExecutors.getInstance().mainThread().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        userAdapter.setUsers(selections);
+                    }
+                });
+            }
+        });
+    }
+
+    private void attemptGroupCreation() {
+        String groupName = editGroupName.getText().toString().trim();
+        List<Long> selectedIds = userAdapter.getSelectedUserIds();
+
+        // 1. Validation Logic
+        if (groupName.isEmpty()) {
+            Toast.makeText(this, "Group name cannot be empty", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (selectedIds.isEmpty()) {
+            Toast.makeText(this, "Select at least one member", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 2. Execution Logic
+        AppExecutors.getInstance().diskIO().execute(new Runnable() {
+            @Override
+            public void run() {
+                long newGroupId = managerDao.createNewGroup(groupName, pendingGroupImageUri, CURRENT_USER_ID, selectedIds);
+
+                AppExecutors.getInstance().mainThread().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (newGroupId != -1) {
+                            Toast.makeText(CreateGroupActivity.this, "Group Created!", Toast.LENGTH_SHORT).show();
+                            finish();
+                        } else {
+                            Toast.makeText(CreateGroupActivity.this, "Failed to create group.", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    private void showAddUserDialog() {
+        // Reset the pending image path every time the dialog opens
+        pendingUserImageUri = null;
+
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this);
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_user, null);
+        builder.setView(dialogView);
+
+        EditText editName = dialogView.findViewById(R.id.edit_new_user_name);
+        EditText editPhone = dialogView.findViewById(R.id.edit_new_user_phone);
+        dialogProfileImageView = dialogView.findViewById(R.id.image_new_user_avatar);
+
+        // When they tap the image, launch the photo picker
+        dialogProfileImageView.setOnClickListener(v -> {
+            pickMedia.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+
+        builder.setPositiveButton("Save", (dialog, which) -> {
+            String name = editName.getText().toString().trim();
+            String phone = editPhone.getText().toString().trim();
+
+            if (name.isEmpty()) {
+                Toast.makeText(this, "Name is required", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Fallback to the default pic
+            String finalImageUri = (pendingUserImageUri != null) ? pendingUserImageUri :
+                    android.content.ContentResolver.SCHEME_ANDROID_RESOURCE + "://" +
+                            getResources().getResourcePackageName(R.drawable.profile_pic) + '/' +
+                            getResources().getResourceTypeName(R.drawable.profile_pic) + '/' +
+                            getResources().getResourceEntryName(R.drawable.profile_pic);
+
+            AppExecutors.getInstance().diskIO().execute(() -> {
+                long newUserId = managerDao.insertUser(name, phone, finalImageUri);
+                if (newUserId != -1) {
+                    loadUsers(); // Refresh the list
+                }
+            });
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+
+    private String copyImageToInternalStorage(Uri temporaryUri) {
+        try {
+            InputStream inputStream = getContentResolver().openInputStream(temporaryUri);
+            if (inputStream == null) return null;
+
+            // Create a unique file name so images don't overwrite each other
+            String fileName = "user_avatar_" + System.currentTimeMillis() + ".jpg";
+            File outputFile = new File(getFilesDir(), fileName);
+            FileOutputStream outputStream = new FileOutputStream(outputFile);
+
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = inputStream.read(buffer)) > 0) {
+                outputStream.write(buffer, 0, length);
+            }
+
+            outputStream.close();
+            inputStream.close();
+
+            // Return the permanent, safe file path
+            return Uri.fromFile(outputFile).toString();
+        } catch (Exception e) {
+            android.util.Log.e("IMAGE_COPY", "Failed to save image", e);
+            return null;
+        }
+    }
+
+    // The modern Android Photo Picker
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickMedia =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    // 1. Copy the image to permanent storage immediately
+                    pendingUserImageUri = copyImageToInternalStorage(uri);
+
+                    // 2. Update the little ImageView inside the dialog
+                    if (dialogProfileImageView != null && pendingUserImageUri != null) {
+                        dialogProfileImageView.setImageURI(Uri.parse(pendingUserImageUri));
+                        dialogProfileImageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    }
+                }
+            });
+
+    // --- THE LAUNCHER SPECIFICALLY FOR THE GROUP AVATAR ---
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickGroupMedia =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    // Copy to internal storage
+                    pendingGroupImageUri = copyImageToInternalStorage(uri);
+
+                    // Update the UI on the main screen
+                    ImageView groupIcon = findViewById(R.id.image_group_icon);
+                    if (pendingGroupImageUri != null) {
+                        groupIcon.setImageURI(Uri.parse(pendingGroupImageUri));
+                        groupIcon.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    }
+                }
+            });
+}

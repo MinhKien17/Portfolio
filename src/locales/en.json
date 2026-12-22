@@ -1,0 +1,1677 @@
+{
+  "meta": {
+    "title": "Doan Minh Kien — Full-stack Developer",
+    "description": "Portfolio of Doan Minh Kien: full-stack projects, certifications and learning updates."
+  },
+  "loading": {
+    "ariaLabel": "Opening the portfolio",
+    "eyebrow": "Portfolio / 2026",
+    "title": "Welcome to my portfolio",
+    "subtitle": "Doan Minh Kien · Full-stack Developer",
+    "status": "Preparing"
+  },
+  "nav": {
+    "home": "Home",
+    "general": "General",
+    "projects": "Projects",
+    "updates": "Updates",
+    "primary": "Primary",
+    "skipToContent": "Skip to content",
+    "language": "Change language"
+  },
+  "actions": {
+    "close": "Close",
+    "backToTop": "Back to top",
+    "scrollDown": "Scroll down"
+  },
+  "profile": {
+    "name": "Doan Minh Kien",
+    "role": "Full-stack Developer",
+    "status": "Open to internship & junior roles",
+    "headline": "Java Backend Developer with a strong database foundation.",
+    "bio": "I build reliable web applications from database schema to the last pixel. Currently focused on Java/Spring Boot backends and React frontends, with a habit of turning messy processes into clear, documented systems.",
+    "snapshot": {
+      "eyebrow": "Developer snapshot",
+      "stack": "Core stack",
+      "cta": "View featured project",
+      "portraitAlt": "Portrait of {name}"
+    },
+    "resume": "Download CV",
+    "socials": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "facts": {
+      "location": {
+        "label": "Prefer working location",
+        "value": "Ho Chi Minh City or Nha Trang"
+      },
+      "focus": {
+        "label": "Focus",
+        "value": "Backend & full-stack web"
+      },
+      "availability": {
+        "label": "Availability",
+        "value": "Open to internship & junior roles"
+      }
+    }
+  },
+  "home": {
+    "roles": "Full-stack / Backend / React",
+    "headline": "Build, grow, and keep moving forward.",
+    "intro": "Full-stack developer working across Java/Spring Boot and React. I care about clean data models, readable interfaces and systems that are easy to hand over.",
+    "portraitAlt": "Portrait of {name}",
+    "socialLabel": "Social profiles",
+    "socials": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "latestProjects": {
+      "label": "Latest projects",
+      "all": "View all projects"
+    },
+    "latestUpdate": {
+      "eyebrow": "Latest Update",
+      "stamp": "Read\nupdate",
+      "counter": "Update {current} / {total}"
+    }
+  },
+  "certifications": {
+    "title": "Certifications",
+    "subtitle": "Completed credentials, verified and used in practice.",
+    "prev": "Previous certificate",
+    "next": "Next certificate",
+    "infoLabel": "More about {title}",
+    "desc": "What it covers",
+    "usage": "Practical use & experience",
+    "score": "Overall score: {score}",
+    "viewCredential": "View credential",
+    "zoomLabel": "Enlarge {title}",
+    "items": {
+      "ojt-fpt-software-2025": {
+        "title": "On-the-Job Training (OJT) 2025",
+        "issuer": "FPT Software Ho Chi Minh · FPT University",
+        "desc": "Completed the On-the-Job Training program at FPT Software Ho Chi Minh (Jan–May 2025) with an overall score of 9.2/10.",
+        "usage": "Applied software engineering fundamentals in a real enterprise environment, collaborating within team workflows, code reviews and delivery schedules."
+      },
+      "computer-communications": {
+        "title": "Computer Communications",
+        "issuer": "University of Colorado Colorado Springs · Coursera",
+        "desc": "Four courses on network architecture, LAN and peer-to-peer protocols, packet switching and TCP/IP.",
+        "usage": "Picking HTTP or HTTPS, following protocol rules, and debugging CORS or certificate mismatches across frontend and backend. CORS errors usually come from security config; HTTPS errors usually mean both sides' certificates disagree."
+      },
+      "software-development-lifecycle": {
+        "title": "Software Development Lifecycle",
+        "issuer": "University of Minnesota · Coursera",
+        "desc": "Four courses on Agile, Lean and waterfall delivery, plus requirements, design, testing and documentation.",
+        "usage": "Planning work from requirements to tests, and choosing Agile or a documented waterfall plan per project. With clear written requirements, a waterfall plan is often simpler than forcing an Agile process."
+      },
+      "web-design-for-everybody": {
+        "title": "Web Design for Everybody: Basics of Web Development & Coding",
+        "issuer": "University of Michigan · Coursera",
+        "desc": "Five courses on HTML5, CSS3, JavaScript, responsive design and an accessible portfolio capstone.",
+        "usage": "Fixing layout and behaviour at element level while keeping interfaces responsive and accessible. Clear hierarchy helps: users know what each button does, and extra detail stays in tooltips."
+      },
+      "project-management-principles-practices": {
+        "title": "Project Management Principles and Practices",
+        "issuer": "University of California, Irvine · Coursera",
+        "desc": "Four courses on project initiation, planning, budgets, schedules, risk, change management and a final project.",
+        "usage": "Scoping work, estimating schedules and budgets, tracking risk and keeping change requests visible. A request that looks unreasonable usually has a reason; patience finds a neutral solution."
+      },
+      "certnexus-ethical-emerging-technologist": {
+        "title": "CertNexus Certified Ethical Emerging Technologist",
+        "issuer": "CertNexus · Coursera",
+        "desc": "Six courses on applied tech ethics: responsible data use, ethical risk, and leading an ethical data-driven organization. Not the CET-110 exam.",
+        "usage": "Constraining AI assistance, checking its output, and keeping a human accountable for what ships. An AGENTS.md with explicit project rules reduces misleading AI output; I check results against it before accepting."
+      },
+      "user-experience-research-design": {
+        "title": "User Experience Research and Design",
+        "issuer": "University of Michigan · Coursera",
+        "desc": "Six courses on UX principles, user needs, design evaluation, prototyping and research at scale, plus a capstone.",
+        "usage": "Reviewing interaction paths and keyboard order, keeping controls predictable and building accessibility in early. Small details show care: a clear focus order or reliable arrow keys cost little and help a lot."
+      }
+    },
+    "selectLabel": "Show {title}"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Tools I reach for most often.",
+    "cta": "See how my skills are applied",
+    "items": {
+      "java": "Java",
+      "spring-boot": "Spring Boot",
+      "csharp": "C#",
+      "mysql": "MySQL",
+      "react": "React",
+      "nodejs": "Node.js",
+      "docker": "Docker",
+      "git": "Git",
+      "figma": "Figma",
+      "postgresql": "PostgreSQL",
+      "tailwind-css": "Tailwind CSS"
+    }
+  },
+  "sections": {
+    "projects": {
+      "title": "Projects",
+      "subtitle": "Projects built throughout my learning journey and personal growth."
+    },
+    "updates": {
+      "title": "Updates",
+      "subtitle": "Learning notes, study labs, and cross-domain experiments."
+    }
+  },
+  "projects": {
+    "viewDetails": "View project details",
+    "pagination": {
+      "label": "Projects pagination",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {n}"
+    },
+    "comparison": {
+      "label": "Project evolution: Beginning to Final",
+      "beginning": "Beginning",
+      "final": "Final",
+      "play": "Play preview",
+      "pause": "Pause preview",
+      "expand": "Open {label} in full view",
+      "modalLabel": "{title} — {label}"
+    },
+    "toc": {
+      "label": "On this page",
+      "overview": "Overview & Tech Stack",
+      "requirements": "Requirements",
+      "architecture": "Architecture & Diagram",
+      "documents": "Project Documents",
+      "timeline": "Project Process Timeline",
+      "conclusion": "Conclusion",
+      "note": "Note"
+    },
+    "architecture": {
+      "prev": "Previous diagram",
+      "next": "Next diagram",
+      "infoLabel": "More about {title}",
+      "desc": "Description",
+      "zoomLabel": "Enlarge {title}",
+      "zoomControls": "Zoom controls",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom",
+      "recap": "Quick recap",
+      "zoomHint": "Scroll or double-click to zoom",
+      "panHint": "Drag to pan · Double-click to reset"
+    },
+    "back": "Back to projects",
+    "role": "Role",
+    "timeframe": "Timeframe",
+    "stack": "Tech stack",
+    "repository": "Repository",
+    "live": "Live demo",
+    "figma": "Figma Design",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "week": "Week {n}",
+    "openDocument": "Open {title}",
+    "documentViewer": {
+      "count": "{n} files",
+      "openNewTab": "Open in new tab",
+      "download": "Download",
+      "loading": "Loading document…",
+      "previewError": "Unable to preview this document."
+    },
+    "tasksCompleted": "Tasks completed",
+    "problem": "Problem",
+    "decision": "Decision",
+    "evidence": {
+      "label": "Relevant File",
+      "docs": "Docs",
+      "video": "Video",
+      "image": "Image",
+      "inWeek": "In this week",
+      "inStage": "In this stage",
+      "file": "Relevant file"
+    },
+    "items": {
+      "evidence-pilot": {
+        "title": "Evidence Pilot",
+        "subtitle": "AI-Assisted Research Evidence Platform",
+        "summary": "Unites collaborative paper authoring, multi-format source ingestion, hybrid citation review, instructor feedback, and TeX export for students, instructors, and administrators.",
+        "roleValue": "Full-stack developer · team of 2 (original scope: 4)",
+        "timeframeValue": "13 weeks · Spring 2026",
+        "overview": "Evidence Pilot is an AI-assisted research evidence-traceability platform for students, instructors, and administrators.\n\nBuilt as an internal system for a specific educational institution, it helps students author academic research papers, manage multi-format reference sources, and perform hybrid citation search and review alongside instructor feedback.\n\nWith humans kept as the final checkpoint, every AI-assisted evaluation records students' revision traces across working versions and surfaces instructor criteria and feedback together with real-time STOMP WebSocket notifications. It also provides audited AI model administration and scheduled safe project deletion with a 30-day recovery window.",
+        "requirements": [
+          "Role-based workspaces for Students, Instructors, and Administrators.",
+          "Paper templates, section assignment, editing history, checkpoints, and review workflows.",
+          "Upload PDF, DOCX, and Markdown documents, plus DOI lookup through OpenAlex.",
+          "Hybrid evidence search combining AI evaluation with explicit human decisions.",
+          "Track student claim revisions per finding, with before/after passage snapshots, AI rechecks, and instructor evaluation.",
+          "Display instructor feedback, track project progress, trace evidence, and export to TeX.",
+          "Real-time notifications through authenticated STOMP WebSocket connections.",
+          "Admin-configured generation models with catalog fingerprints, revision checks, and audit logs.",
+          "Scheduled project deletion with a 30-day recovery window and retryable MinIO/Qdrant cleanup."
+        ],
+        "diagrams": {
+          "system-architecture": {
+            "title": "System Architecture",
+            "caption": "Client, Spring Boot server, AI service & third-party integrations",
+            "desc": "High-level system architecture connecting the React Router + Axios/STOMP.js web client to the layered Spring Boot server (Controllers, Service, Repository), Database, Job Queues, Vector Index, and Object Storage, alongside the dedicated AI Model Service (embeddings, generation, document extraction) and external OpenAlex and LLM providers."
+          },
+          "system-context": {
+            "title": "System Context Diagram",
+            "caption": "Actors, external APIs & core infrastructure",
+            "desc": "Maps how Students, Instructors, and Administrators interact with the Evidence Pilot System alongside external services: OpenAlex API for DOI metadata ingestion, RabbitMQ for async extraction, export, and AI evaluation jobs, Qdrant Vector DB for claim-matching candidates, MinIO for raw files and presigned URLs, and the AI/LLM Worker (MinerU + Ollama + LLM)."
+          },
+          "runtime-flow": {
+            "title": "Service & Data Flow Architecture",
+            "caption": "End-to-end request and async worker pipeline",
+            "desc": "Illustrates the runtime request path from web users through the React + Vite SPA over REST and WebSocket into the Spring Boot application, which coordinates relational storage in MySQL, object storage in MinIO, vector search in Qdrant, and RabbitMQ queues consumed by Extraction, AI, and Export listeners calling the FastAPI model service."
+          },
+          "student-flow": {
+            "title": "Student Workflow: Writing, Review & Export",
+            "caption": "Section authoring, citation check, instructor loop & TeX export",
+            "desc": "End-to-end student workflow: opening the workspace and assigned sections, saving versions and optionally adding sources (processed via RabbitMQ, MinIO, and Qdrant), reviewing citation check output, iterating on instructor feedback, and exporting the sealed approved project as a ZIP bundle with sections, images, and main.tex."
+          },
+          "instructor-flow": {
+            "title": "Instructor Workflow: Setup, Assignment & Approval",
+            "caption": "Project setup, student enrollment, review & project sealing",
+            "desc": "Walks through the instructor lifecycle: creating and configuring a project, enrolling students and assigning paper sections, reviewing submitted versions with AI-generated suggestions, version diffs, and traceability checks, then either returning for revision with feedback or approving and sealing the project to export-only mode."
+          },
+          "section-review-flow": {
+            "title": "Section Citation Review Process",
+            "caption": "Fingerprinted async retrieval, claim evaluation & human decision",
+            "desc": "Details the citation review pipeline: saving the section and creating a content fingerprint with a queued job, retrieving relevant evidence chunks from Qdrant, analyzing claims with the AI model, validating and aggregating findings on the server, and letting the student either revise the passage or accept and insert the citation."
+          },
+          "admin-flow": {
+            "title": "Administration & System Monitoring",
+            "caption": "Invitations, infrastructure health, queue recovery & audit logs",
+            "desc": "Covers administrator operations: checking documents and restoring archived projects, sending invitation emails to students and instructors, monitoring system health, database status, and extraction queues, and inspecting documents, errors, re-extraction triggers, and audit logs."
+          }
+        },
+        "documents": {
+          "spec": "Project Requirement",
+          "architecture": "Project Reports",
+          "weekly-report": "Weekly Records"
+        },
+        "documentFiles": {
+          "project-requirement": {
+            "title": "Project Requirement",
+            "desc": "Original capstone problem statement, scope, and baseline requirements."
+          },
+          "report-1": {
+            "title": "Report 1 · Project Proposal",
+            "desc": "Initial project introduction, objectives, and proposed solution."
+          },
+          "report-2": {
+            "title": "Report 2 · Project Management Plan",
+            "desc": "Milestones, schedule, team roles, and risk management plan."
+          },
+          "report-3": {
+            "title": "Report 3 · Software Requirement Specification",
+            "desc": "Detailed functional, non-functional requirements, and use cases."
+          },
+          "report-4": {
+            "title": "Report 4 · Software Design Document",
+            "desc": "System architecture, database schema, component and sequence designs."
+          },
+          "report-5": {
+            "title": "Report 5 · Test Documentation",
+            "desc": "Test plan, test cases, execution results, and quality summary."
+          },
+          "report-6": {
+            "title": "Report 6 · Software User Guides",
+            "desc": "End-user manuals for Students, Instructors, and Administrators."
+          },
+          "report-7": {
+            "title": "Report 7 · Final Project Report",
+            "desc": "Complete capstone documentation compiling all phases and final outcomes."
+          },
+          "record-week-02": {
+            "title": "Week 2 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-04": {
+            "title": "Week 4 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-05": {
+            "title": "Week 5 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-06": {
+            "title": "Week 6 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-07": {
+            "title": "Week 7 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-08": {
+            "title": "Week 8 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-10": {
+            "title": "Week 10 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-week-12": {
+            "title": "Week 12 · Meeting Record",
+            "desc": "Capstone weekly team meeting minutes and action items."
+          },
+          "record-final": {
+            "title": "Final Record · Evidence Pilot",
+            "desc": "Final team progress record and closing review notes."
+          },
+          "process-week-01": {
+            "title": "Week 1 · Scope & Discovery Notes",
+            "desc": "Topic selection, product scope, actor breakdown, and market research."
+          },
+          "process-week-02": {
+            "title": "Week 2 · Business Rules, Main Flows & Use Cases",
+            "desc": "50+ business rules, use-case tables, primary Review 1 flows, and project constraints."
+          },
+          "process-week-03": {
+            "title": "Week 3 · Review 1 Presentation & Feedback",
+            "desc": "Review 1 deliverable summary, initial UI demo notes, and committee feedback."
+          },
+          "process-week-06-review2": {
+            "title": "Week 6 · Review 2 Feedback Notes",
+            "desc": "Advisory committee evaluation notes and follow-up directives from Review 2."
+          },
+          "process-week-08-ai-report": {
+            "title": "Week 8 · AI Workflow & Metrics Summary",
+            "desc": "Interactive HTML report detailing the AI evaluation pipeline, retrieval strategy, and metric definitions."
+          },
+          "process-week-09-review3": {
+            "title": "Week 9 · Review 3 Feedback Notes",
+            "desc": "Advisory committee notes and final gate evaluation from Review 3."
+          },
+          "process-week-09-audit": {
+            "title": "Week 9 · Technical Audit Report",
+            "desc": "Preliminary engineering audit of citation review, RAG grounding, concurrency bottlenecks, and HITL metrics."
+          },
+          "process-week-09-checklist": {
+            "title": "Week 9 · Council Improvement Checklist",
+            "desc": "Prioritized P0/P1 improvement checklist covering instructor criteria, citation review, feedback lifecycle, and test coverage."
+          },
+          "process-week-09-transcript": {
+            "title": "Week 9 · Advisor Review Transcript",
+            "desc": "Transcript of the pre-council alignment meeting with our supervising instructor."
+          },
+          "process-week-13-defense-prep": {
+            "title": "Week 13 · Final Defense Preparation Guide",
+            "desc": "Interactive HTML defense briefing covering Q&A preparation, demo script, and architecture highlights."
+          }
+        },
+        "weeks": {
+          "week-01": {
+            "title": "Topic selection & scope definition",
+            "summary": "Studied the project brief, mapped the core actors and suitable capabilities, and researched the market to clearly separate Must-have, Nice-to-have, and Out-of-scope features.",
+            "tasks": [
+              "Analyzed current pain points and gaps in academic research workflows.",
+              "Defined the product vision, problem statement, and core project description.",
+              "Identified system actors and scoped the core feature set.",
+              "Conducted market research across comparable research and citation platforms."
+            ],
+            "problem": "The team had limited firsthand experience with academic research workflows, making initial project framing challenging and requiring substantial time to study existing tools and domain conventions.",
+            "decision": "Consulted our supervising instructor to clarify each actor's role in an academic research paper, understand the hurdles first-time student researchers face, and benchmark comparable platforms recommended by the advisor to lock down a realistic scope."
+          },
+          "week-02": {
+            "title": "Business rules, core flows & constraints",
+            "summary": "Compiled a concrete set of project business rules alongside the primary end-to-end flows planned for the Review 1 demo, and authored detailed use-case tables clarifying what each actor can and cannot do.",
+            "tasks": [
+              "Defined 50+ concrete business rules governing system behavior.",
+              "Documented detailed use-case tables and primary interaction flows.",
+              "Clarified explicit system boundaries and scope constraints.",
+              "Reviewed and refined requirement gaps against real-world operating conditions."
+            ],
+            "problem": "Team members had not yet aligned on a shared mental model of how the product would look and behave, surfacing conflicting assumptions around project scope and system behavior.",
+            "decision": "Established regular sync meetings every 3–4 days to build a shared understanding across the team and agree on concrete resolutions whenever inconsistencies surfaced."
+          },
+          "week-03": {
+            "title": "Review 1: First faculty advisory demo",
+            "summary": "Prepared Report 1, Report 2, and a frontend UI/UX prototype (without backend integration) for the first advisory review so the faculty panel could critique the concept and guide the next phase.",
+            "tasks": [
+              "Completed and submitted Report 1 and Report 2.",
+              "Built the initial frontend UI prototype covering the core user screens.",
+              "Clarified core domain workflows for each actor role.",
+              "Outlined an initial processing direction for the core AI Engine.",
+              "Logged newly surfaced gaps, inconsistencies, and follow-up revisions."
+            ],
+            "problem": "The early prototype was still rough, drawing heavy critique on both UI/UX quality and demo flow.\nAt the same time, several core system capabilities remained ambiguous or internally inconsistent.",
+            "decision": "For every piece of panel feedback, the team brainstormed multiple solutions and narrowed them down to 2–3 strongest candidates to validate and review with our supervising instructor before committing.",
+            "media": {
+              "homepage-screen": {
+                "title": "Review 1 UI · Homepage",
+                "desc": "Early Review 1 landing page prototype introducing Evidence Pilot's positioning and entry navigation."
+              },
+              "student-screen": {
+                "title": "Review 1 UI · Student Workspace",
+                "desc": "Review 1 frontend mockup of the Student workspace covering project view, paper sections, and citation review UI."
+              },
+              "instructor-screen": {
+                "title": "Review 1 UI · Instructor Workspace",
+                "desc": "Review 1 frontend mockup of the Instructor workspace for creating projects, assigning sections, and reviewing work."
+              },
+              "admin-screen": {
+                "title": "Review 1 UI · Admin Dashboard",
+                "desc": "Review 1 frontend mockup of the Admin dashboard for user management and system monitoring."
+              },
+              "review1-note": {
+                "title": "Review 1 · Advisory Feedback Notes"
+              }
+            }
+          },
+          "week-04": {
+            "title": "Addressing Review 1 findings & backend foundation",
+            "summary": "Prototyped and applied the solutions discussed with our advisor after Review 1, validating what worked in practice so ineffective approaches could be adjusted or replaced early.",
+            "tasks": [
+              "Built core UI screens and business flows for Students and Instructors.",
+              "Implemented the initial backend codebase for Student workflows.",
+              "Implemented the initial backend codebase for Instructor and Admin workflows.",
+              "Reviewed and refined the relational database schema to fit updated rules.",
+              "Added edge-case handling and exception paths flagged during Review 1."
+            ],
+            "problem": "The early backend codebase was still fragile, causing bugs and tangled logic across Student and Instructor flows.\nAdditional issues surfaced as well: document scanning risked dropped jobs or overload, project creation lacked alternatives beyond uploading a template paper, and sharing a single source across multiple projects triggered database persistence errors.",
+            "decision": "Paired developers 1-on-1 (one backend engineer synced directly with one frontend engineer) in parallel to accelerate delivery and tighten API alignment, iterating continuously against our supervising instructor's feedback.",
+            "media": {
+              "student-screen": {
+                "title": "Week 4 · Student Workflow Demo",
+                "desc": "Walkthrough of the updated Student UI and initial backend-connected flows after applying Review 1 feedback."
+              }
+            }
+          },
+          "week-05": {
+            "title": "Document processing & AI context prototyping",
+            "summary": "Upgraded the core document-processing pipeline so the AI engine receives richer context for more accurate suggestions, while polishing Student and Instructor UI/UX ahead of the upcoming Review 2 demo.",
+            "tasks": [
+              "Built the initial skeleton of the AI processing pipeline.",
+              "Refined Student and Instructor UI/UX flows.",
+              "Resolved backend and workflow bugs logged in Week 4.",
+              "Researched document-parsing, claim-matching, and criteria-evaluation techniques."
+            ],
+            "problem": "Our early document-parsing code and context-building algorithms suffered from accuracy gaps due to limited prior experience and shallow testing.\nWorse, parsing documents consumed excessive CPU and time, severely degrading overall system performance.",
+            "decision": "Split the bottleneck into parsing vs. retrieval: integrated a dedicated third-party parser (MinerU) for cleaner, more detailed extraction.\nIn parallel, the backend team began experimenting with chunking, semantic search, and recursive search to tune retrieval quality step by step.",
+            "media": {
+              "prototype-overview": {
+                "title": "Week 5 · Overall Prototype Walkthrough",
+                "desc": "Full walkthrough of the Week 5 prototype covering refined Student/Instructor flows and early AI document-processing integration."
+              }
+            }
+          },
+          "week-06": {
+            "title": "Review 2: Milestone evaluation & architectural refinement",
+            "summary": "Presented at Review 2 to verify whether the team had resolved Review 1's blockers well enough to proceed, while gathering advisory panel feedback on our technical direction since the first milestone.",
+            "tasks": [
+              "Delivered a complete working prototype covering the core workflows.",
+              "Resolved the gaps and issues carried over from Review 1.",
+              "Completed and submitted Report 3 (SRS) and Report 4 (SDD).",
+              "Reviewed and adjusted the relational Database Schema.",
+              "Re-examined the ERD and overall System Concept.",
+              "Drafted the initial scoring formulas and document/AI processing pipeline."
+            ],
+            "problem": "Our scoring formulas and AI algorithm lacked rigorous justification—we could not convincingly defend the thresholds, rationale, or origin of weights under panel questioning.\nEven with core workflows defined, the boundary between Student and Instructor authority around AI-assisted evaluation remained unclear.\nIn addition, the system needed stricter object state lifecycles and closer alignment with real academic paper standards.",
+            "decision": "Rebuilt the Database Schema and ERD from the ground up to clarify data flow, class relationships, and explicit object state transitions.\nFrom that foundation, we recalibrated the AI context and scoring formulas using grounded data and published references, and incorporated standard academic research paper formats so the platform reflects real-world scholarly workflows.",
+            "media": {
+              "review2-demo": {
+                "title": "Review 2 · Prototype Demo Walkthrough",
+                "desc": "Review 2 demo walkthrough showcasing the working prototype across core roles, returned instructor feedback, and progress tracking."
+              }
+            }
+          },
+          "week-07": {
+            "title": "Scope refinement & AI retrieval architecture",
+            "summary": "Prioritized making the AI workflow and document-processing pipeline clear and efficient, while detailing Admin, Instructor, and Student interactions so each role's concrete impact inside Evidence Pilot stood out.",
+            "tasks": [
+              "Delivered Prototype v2 with clearer end-to-end flows (identifying remaining rough edges).",
+              "Significantly improved UI/UX with distinct, role-tailored views for each actor.",
+              "Refined the Database Schema and rebuilt the ERD and System Concept.",
+              "Applied algorithmic adjustments to document parsing and citation evaluation.",
+              "Evaluated Nougat for academic PDF parsing based on advisory panel suggestions."
+            ],
+            "problem": "The AI pipeline remained slow and inefficient, while vague context assembly and uncalibrated scoring produced inaccurate or unexpected outputs.\nA caching bug also caused unchanged student sections to be re-reviewed redundantly.\nThe resulting spike in backend workload created a delivery imbalance and coordination friction between backend and frontend.",
+            "decision": "Introduced RabbitMQ as a message broker to process multiple documents asynchronously and in parallel without blocking requests.\nPaired it with Qdrant Vector DB for faster, sharper context retrieval using chunking and embeddings on the Python service alongside hybrid sparse-dense search on the Java server.",
+            "media": {
+              "prototype-v2": {
+                "title": "Week 7 · Prototype v2 Walkthrough",
+                "desc": "Prototype v2 walkthrough demonstrating clearer role-separated UI/UX, refined workflows, and updated AI retrieval processing."
+              }
+            }
+          },
+          "week-08": {
+            "title": "Team restructuring (4 → 2) & full frontend rebuild",
+            "summary": "After unresolved alignment issues from the previous week, our supervising instructor removed the two frontend members and I stepped in to take over frontend ownership alongside backend work. The week focused on rebuilding the web interface, reworking onboarding into an internal invite-only flow, adding test coverage, and preparing for next week's pre-council demo approval.",
+            "tasks": [
+              "Rebuilt the entire Evidence Pilot web frontend from scratch.",
+              "Reworked public account registration into an admin-managed Invite Account flow tailored for an internal educational institution.",
+              "Added test cases to validate core end-to-end flows.",
+              "Completed administrative restructuring down to a 2-member team.",
+              "Reviewed and updated Report 5 (Test Documentation) and Report 6 (User Guides).",
+              "Published the AI Workflow and Metrics Summary report."
+            ],
+            "problem": "Running the updated codebase and tests revealed excessive token consumption and latency during document processing, requiring stricter token budgets and caching across both servers.\nThe extraction pipeline also needed stronger fault tolerance—such as a test harness and retry mechanisms—for failed document parses.\nIn addition, several object state names remained confusing to follow in code, and open self-registration did not fit an internal institutional deployment.",
+            "decision": "Removed the mandatory written-justification prompt whenever a student acts on an AI suggestion, as it added unnecessary friction—students now inspect grounded AI findings directly against source passages as the final human checkpoint.\nReplaced open sign-up with an admin-controlled Invite Account workflow so only authorized students and instructors inside the institution can join.",
+            "media": {
+              "ui-rework": {
+                "title": "Week 8 · Rebuilt Web UI Overview",
+                "desc": "Walkthrough of the rebuilt Evidence Pilot frontend interface after taking over full-stack ownership for the 2-member team."
+              },
+              "citation-review": {
+                "title": "Week 8 · Streamlined Citation Review Flow",
+                "desc": "Demo of the simplified human-in-the-loop Citation Review flow showing grounded AI findings linked directly to source passages."
+              },
+              "invite-account": {
+                "title": "Week 8 · Invite-Only Account Flow",
+                "desc": "Demo of replacing open self-registration with an admin-issued Invite Account flow designed for internal educational institutions."
+              }
+            }
+          },
+          "week-09": {
+            "title": "Review 3: Go / no-go gate for thesis defense",
+            "summary": "Review 3 served as the decisive gate determining whether the team could advance to the final defense council. To back up the demo after downsizing to two members, we strengthened automated test coverage, ran a preliminary technical audit, and finalized core project documentation.",
+            "tasks": [
+              "Upgraded the Instructor paper-review interface and student contribution visibility.",
+              "Redesigned the Instructor feedback authoring UI and review workflow.",
+              "Expanded automated test cases across both Frontend and Backend.",
+              "Applied refinements from the final pre-review alignment session with our supervising instructor.",
+              "Produced a preliminary technical audit and council improvement checklist.",
+              "Compiled and updated Report 7 (Final Project Report)."
+            ],
+            "problem": "Instructor-facing capabilities still lacked depth—specifically customizable review criteria/filters for students to follow and clear per-member contribution tracking across managed projects.\nThe existing Instructor feedback interface was also overly bare-bones and cumbersome for real review sessions.\nOur preliminary technical audit further highlighted the need to clarify AI advisory boundaries and prevent unverified, off-track student drafts from reaching instructors.",
+            "decision": "Enabled project-level instructor review criteria and added an explicit student self-confirmation step before submission, reducing noisy or ungrounded drafts.\nAdded AI Citation Review support for instructors inside the shared workspace and redesigned the end-to-end feedback authoring flow backed by cross-role test checklists.",
+            "media": {
+              "feedback-guide": {
+                "title": "Week 9 · Instructor Review & Feedback Guide",
+                "desc": "Silent walkthrough of the redesigned instructor review workspace, configurable review criteria, and guided feedback workflow."
+              }
+            }
+          },
+          "week-10": {
+            "title": "Role-by-role refinement: Administrator",
+            "summary": "Following Review 3 approval, the team systematically polished the platform by role from simplest to most complex—starting with Administrator, then Student, and finally Instructor—clearing technical debt and advisor feedback from the prior week.",
+            "tasks": [
+              "Completed Gmail-based user invitation flow (Invite User) replacing open account creation.",
+              "Built an Admin Data Seeding importer (Excel/ZIP bundle with pre-commit validation and live progress log) to generate stress-test datasets.",
+              "Added test cases verified against the seeded dataset.",
+              "Integrated real-time updates over authenticated STOMP WebSocket connections."
+            ],
+            "problem": "The Administrator UI/UX previously had minimal tangible operational impact on the system.\nIn addition, earlier tests used only 5–10 documents, whereas our supervising instructor required simulating production scale with at least 100 document sets to stress-test the platform realistically.",
+            "decision": "Overhauled the entire Administrator UI/UX—from Gmail-based user invitations to an Excel/ZIP bundle data seeder with pre-commit preview and live import logs.\nAlso added admin controls for AI model selection and request harness configuration before dispatching jobs to the Python server, backed by STOMP WebSocket real-time updates.",
+            "media": {
+              "invite-user": {
+                "title": "Week 10 · Admin Gmail User Invitation",
+                "desc": "Demo of the Administrator sending institutional onboarding invitations via Gmail instead of public self-registration."
+              },
+              "websocket-test": {
+                "title": "Week 10 · Real-Time STOMP WebSocket Test",
+                "desc": "Verification demo of real-time notifications and live status updates pushed over STOMP WebSocket."
+              },
+              "seeding-data-admin": {
+                "title": "Week 10 · Admin Bulk Data Seeding UI"
+              }
+            }
+          },
+          "week-11": {
+            "title": "Role-by-role refinement: Student (Project Workspace)",
+            "summary": "Continuing the role-by-role overhaul, this week focused on hardening the Student Project Workspace—solving refresh state loss during active AI jobs, upgrading inline Citation Review and Source Map navigation, scoping media per paper, and polishing responsive UI/UX.",
+            "tasks": [
+              "Built refresh-resilient state recovery scoped per user, project, paper, and section for active selections, uploads, and AI jobs (self-check, citation review, source matching), with unified polling and 429/5xx retries.",
+              "Completed Student Citation Review: results panel, inline editor highlights, stale-finding badges on text edits, and clean separation from Instructor review records.",
+              "Upgraded References & Source Map: source detail modals, click-to-locate reference checks highlighting editor passages, citation link mapping, internal vs. external source indicators, and full-tab search.",
+              "Scoped workspace media strictly per paper so uploads, fetches, and incoming real-time events only affect the active paper.",
+              "Polished core workspace panels (context panel, section requirements, source library, header, and notification bell), fixed sticky/mobile layout issues, and streamlined the Projects list with visible-item counters.",
+              "Finalized workspace project exports (JSON/CSV/TeX) with clear labels and descriptive filenames."
+            ],
+            "problem": "Refreshing the page while an AI job or upload was running wiped Frontend progress even though the server job continued, forcing students to restart.\nWorkspace media was not scoped per paper, causing assets from other papers to leak into the active view.\nOffset-based AI finding highlights could drift when section text changed or async responses arrived late, throwing decoration errors in CodeMirror.",
+            "decision": "Persisted active task state in browser session storage scoped per user, project, paper, and section, automatically reattaching running AI jobs by content signature and retrying transient 429/5xx errors without triggering duplicate requests.\nScoped media end-to-end per paper from API to UI, reloading on paper switch and validating the active paper before applying real-time updates to prevent race conditions.\nClamped and rebased highlight offsets against the current document length before rendering CodeMirror highlights so stale responses never crash the editor."
+          },
+          "week-12": {
+            "title": "Role-by-role refinement: Instructor (Project Detail, Review & Collections)",
+            "summary": "Completed the final and most complex role—Instructor—across Project Detail, Review Workspace, and Collection Detail, introducing section-level edit locks, separating Student vs. Instructor review data, upgrading team progress reporting, and unifying shared UI components.",
+            "tasks": [
+              "Upgraded the paper editor modal to section-level locking (locking title, standard, and deletion only on assigned sections), added assignee and standard badges, and saved assignments via batch API with HTTP 409 conflict handling and inline toasts.",
+              "Enhanced Project Progress Report with a 'Needs Attention' quick-jump summary, filterable/sortable member contribution table, daily edit chart, member detail drawer, and error/retry states.",
+              "Redesigned Review Requests & Review Workspace with filters, tabs, and pagination; added Instructor Citation Review on pending requests (with cooldown and progress indicator), inline Reference Check, attachment viewer modal, and upgraded feedback thread and evidence tabs.",
+              "Refined Collection Detail with multi-select bulk removal and confirmation, visible-item counters, project filter dropdowns, and updated source detail views.",
+              "Added backend-guarded paper deletion (restricted to newly created or assigned states), fixed student reassignment bugs, and removed the redundant evidence-trace review screen.",
+              "Standardized shared UI controls (dropdowns, date pickers, modals, and layouts) and improved accessibility (screen-reader labels, focus states, and keyboard navigation)."
+            ],
+            "problem": "Legacy paper-wide locking prevented instructors from editing unassigned sections even when safe to modify.\nStudent and Instructor citation review results were mixed together, creating confusion during evidence audits.\nThe initial progress report scaled poorly with multiple members and lacked clear load/error feedback, while dropdowns, date inputs, and pagination drifted across pages.",
+            "decision": "Enforced section-level locking across both Frontend and Backend, persisting student assignments through a batch endpoint returning per-item conflict statuses for immediate modal feedback.\nSeparated citation review datasets by role—maintaining an instructor archive alongside submitted student finding snapshots with safe fallbacks when traces are absent.\nConsolidated shared UI controls (dropdowns, date pickers, modals) and standardized ARIA/focus accessibility across all redesigned pages."
+          },
+          "week-13": {
+            "title": "Capstone defense",
+            "summary": "Presented and defended the finished Evidence Pilot platform before the university thesis council—closing out a demanding 13-week journey through technical hurdles and team changes.",
+            "tasks": [],
+            "problem": "",
+            "decision": "",
+            "media": {
+              "final-review": {
+                "title": "Week 13 · Final Defense Demo Walkthrough",
+                "desc": "Complete end-to-end Evidence Pilot walkthrough recorded for the final capstone defense presentation."
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "The defense council highlighted three pivotal takeaways that define Evidence Pilot's real value:"
+        ],
+        "conclusionPoints": [
+          "Product positioning: the platform should be framed primarily as an academic evidence map rather than an instructor-led paper management system under administrative oversight.",
+          "Active source integrity: OpenAlex metadata is currently captured passively at import time, lacking scheduled or event-driven re-verification to detect retracted, removed, or unavailable papers.",
+          "Differentiating AI Citation Review: while the AI review capability impressed the panel, it faces crowded competition on its own—its true differentiator comes from being tightly coupled with the evidence map."
+        ],
+        "note": [
+          "My biggest takeaway from this capstone is that an academic tool is only truly convincing when users can verify every source themselves and understand why the system surfaced a given finding.",
+          "Given more time, I would prioritize scheduled and event-driven source re-verification alongside deeper integration between AI Citation Review and the evidence map—the two pillars the defense council identified as the key to setting Evidence Pilot apart."
+        ]
+      },
+      "service-sphere": {
+        "title": "Service Sphere",
+        "subtitle": "On-Demand Home Repair Marketplace",
+        "repositoryLabel": "Frontend Repository",
+        "summary": "Connects urban households with verified local service shops—taken from startup discovery and Figma validation (EXE101) to a Spring Boot, React, and DigitalOcean MVP (EXE201).",
+        "roleValue": "Team Leader & Backend Developer · Team SerStack (6 members)",
+        "timeframeValue": "2 semesters · Summer–Fall 2025 (EXE101 & EXE201)",
+        "overview": "Service Sphere (\"All Services in One App\") is an on-demand home repair and maintenance marketplace built by Team SerStack across FPT University's two-semester Experiential Entrepreneurship sequence (EXE101 & EXE201).\n\nHouseholds often face opaque pricing, unreliable technicians, and fragmented contacts across electricity, plumbing, AC, and appliance repairs. Service Sphere unifies booking in one platform with verified local shops, upfront pricing tables, live technician status updates, before/after photo proof, and a 30-day service warranty.\n\nAcross EXE101, we validated the concept through market research, a 100-respondent survey, a Business Model Canvas, an interactive Figma prototype, and a final investor-style pitch deck. In EXE201, we moved into execution—building the Spring Boot + MySQL backend and React frontend, launching Facebook and Instagram acquisition channels, and deploying the live MVP to DigitalOcean (the cloud server was later spun down after course completion; the backend repository remains private, while the frontend repo, Figma prototype, social pages, and full reports remain available).",
+        "requirements": [
+          "Unified multi-category booking for home repair & maintenance (electricity, plumbing, AC, appliances, and general indoor services).",
+          "Role-based workflows for Customers, Shop Owners, Technicians, and Administrators.",
+          "Transparent upfront price tables, photo/video issue attachments, and map-based local shop discovery.",
+          "End-to-end order lifecycle tracking with two-party confirmation, live status updates, before/after photo verification, and post-job reviews.",
+          "Service warranty and provider protection model (10% booking commission, 3-month trial deposit, optional monthly/annual Protection Plan).",
+          "JWT-authenticated REST APIs (Spring Boot + MySQL) covering user auth, service catalog CRUD/filtering, booking slot validation, and order management.",
+          "DigitalOcean cloud deployment paired with Facebook & Instagram customer-acquisition channels for EXE201."
+        ],
+        "diagrams": {
+          "database-erd": {
+            "title": "Database Schema (ERD · 16 Tables)",
+            "caption": "Users, Shops, Technicians, Skills, Orders, Payments & polymorphic Media/Files",
+            "desc": "Relational database schema designed in dbdiagram.io (refined at EXE201 Review 1 on Sep 23, 2025) supporting multi-role operations across Customers, Shop Owners, Technicians, and Administrators.",
+            "recap": [
+              "Identity & Supply: Users (role & status enums), Shop (owned by Shop Owner), Technician (shop assignment, certification & availability), plus Skill / TechnicianSkill matching.",
+              "Catalog & Per-Shop Pricing: Self-referencing Category hierarchy, master Service catalog, and ShopService overrides so each shop manages its own pricing and availability.",
+              "Order Lifecycle & Audit: Orders linked to itemized OrderService line-items, OrderHistory status audit trail, order-scoped Messages chat, Payment transactions, and customer Review records.",
+              "Polymorphic Attachments: Generic File and Media tables linked via EntityType + EntityId with SHA-256 FileHash integrity—serving shop policies, before/after repair proof, and media without join-table explosion.",
+              "Scope Discipline (Review 1): Deliberately dropped multi-day technician hourly-rate tables to keep MVP billing clear and added Skill + Category for cleaner filtering."
+            ]
+          },
+          "business-model-canvas": {
+            "title": "Business Model Canvas (v2.1)",
+            "caption": "Value proposition, key partners, revenue streams & cost structure",
+            "desc": "Maps Service Sphere's two-sided marketplace model: verified technicians, 1-month guaranteed coverage, transparent pricing, and a provider Protection Plan—monetized through a 10% booking commission (40%), 3-month trial deposits (30%), provider subscriptions (20%), and partner add-ons (10%).",
+            "recap": [
+              "Customer Segments: Urban middle-class households (homeowners/renters) on the demand side; local repair shops and independent technicians on the supply side; SME offices as a secondary segment.",
+              "Core Value Propositions: Verified technicians, upfront transparent pricing, 1-month Guaranteed Coverage for customers, and an optional Protection Plan for providers.",
+              "Revenue Mix: 10% commission per completed booking (40%), 3-month trial deposits reserved for protection (30%), provider subscriptions at 100k/mo or 999k/yr (20%), and featured add-ons/partner APIs (10%).",
+              "Channels & Key Partners: Responsive Web + mobile-first booking paired with Facebook/Instagram acquisition, backed by cloud hosting, payment gateways (VNPay/MoMo/MasterCard), and marketing partners."
+            ]
+          }
+        },
+        "documents": {
+          "research": "Research, Brainstorm & Financials",
+          "decks": "Checkpoint Decks & Prototype QA",
+          "engineering": "EXE201 Specs, ERD & Engineering"
+        },
+        "documentFiles": {
+          "cp1-ideation": {
+            "title": "Checkpoint 1 · Startup Ideation & Concept Selection",
+            "desc": "Readable summary of all 17 brainstormed ideas, 7 shortlisted concepts, and the selection of Service Sphere."
+          },
+          "cp1-brainstorm-vi": {
+            "title": "Checkpoint 1 · Early System Brainstorm (VI)",
+            "desc": "Original Vietnamese brainstorm framing the single-contact indoor service concept, repair history records for follow-up technicians, GPS tracking, and transparency risks."
+          },
+          "cp1-concept-brief": {
+            "title": "Checkpoint 1 · Product Concept Brief (EN)",
+            "desc": "Early 1-page English brief naming Service Sphere (\"Your 360 Service, in one click\") and outlining core problem, shop onboarding flow, and expansion potential."
+          },
+          "cp2-research-report": {
+            "title": "Checkpoint 2 · Market Research Report Paper",
+            "desc": "21-page formal research paper covering Vietnam & SEA home-services market sizing, buyer personas, Porter's Five Forces, and competitor analysis."
+          },
+          "business-model-canvas": {
+            "title": "Business Model Canvas (v2.1)",
+            "desc": "Full 9-block Business Model Canvas dated July 1, 2025 detailing partnerships, value propositions, channels, and revenue streams."
+          },
+          "cp4-financial-model": {
+            "title": "Checkpoint 4 · Financial Model & P&L Statement (2026–2028)",
+            "desc": "Readable monthly (2026) and 3-year annual (2026–2028) Profit & Loss statement converted from Excel—reaching Month 4 break-even and 102.06M → 177.92M VND net earnings."
+          },
+          "cp2-presentation": {
+            "title": "Checkpoint 2 · Market & Business Model Deck",
+            "desc": "19-slide presentation defending the problem statement, buyer personas, competitive matrix, and initial business model."
+          },
+          "cp3-mvp-presentation": {
+            "title": "Checkpoint 3 · MVP Prototype & Testing Deck",
+            "desc": "13-slide deck presenting the Figma mobile prototype, MVP specs, pricing strategy, and user testing validation."
+          },
+          "cp3-ui-feedback-notes": {
+            "title": "Checkpoint 3 · Figma Prototype QA & Feedback Log",
+            "desc": "Annotated 11-page UI/UX review log (June 30 – July 3, 2025) tracking broken prototype links, navigation fixes, and order-status state transitions."
+          },
+          "cp3-technician-workflow": {
+            "title": "Checkpoint 3 · Technician Screen & On-Site Workflow",
+            "desc": "Detailed Technician-side module breakdown (Home, Schedule, Income, Chat, History) and 8-step on-site job execution flow with customer fee approval."
+          },
+          "cp4-pitch-deck": {
+            "title": "Checkpoint 4 · Final Startup Pitch Deck",
+            "desc": "18-slide investor-style pitch deck covering market pain, solution, 100-user survey results, MVP demo, monetization, and 2025–2028 financial model."
+          },
+          "exe201-requirements": {
+            "title": "EXE201 · System Requirements & DB Review Notes",
+            "desc": "4-role functional workflows (Admin, Shop Owner, Technician, Customer) plus Sep 23, 2025 Review 1 database design decisions and polymorphic File/Media DTO pattern."
+          },
+          "database-erd": {
+            "title": "EXE201 · Relational Database Schema (16-Table ERD)",
+            "desc": "Full dbdiagram.io schema covering Users, Shops, Technicians, Skills, hierarchical Categories, Services, Orders, OrderHistory, Messages, Payments, Reviews, and generic File/Media."
+          },
+          "exe201-execution-report": {
+            "title": "EXE201 · Execution Roadmap & Sprint Tracker",
+            "desc": "Cleaned 8-page EXE201 plan documenting the 10-week launch roadmap, tech stack, role feature specs, deployment target, and sprint tasks."
+          },
+          "exe201-engineering-plan": {
+            "title": "EXE201 · Engineering WBS & Milestone Plan",
+            "desc": "Readable breakdown of all 94 Backend & Frontend tasks across Milestones M1–M3 (Oct 15 – Nov 7, 2025), highlighting my 34 backend tasks."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Checkpoint 1 · EXE101",
+            "title": "Ideation & startup topic selection",
+            "summary": "Formed Team SerStack (6 members across Backend, Frontend, and Media/Design), brainstormed 17 startup ideas, shortlisted 7 strongest candidates, and converged on my proposal: an on-demand \"Grab for indoor repair services\" that evolved into Service Sphere.",
+            "tasks": [
+              "Compiled 17 team startup proposals across e-commerce, edtech, productivity, and local services.",
+              "Evaluated feasibility, local market demand, and technical fit to narrow down 7 shortlisted concepts.",
+              "Drafted early Vietnamese & English brainstorm briefs naming Service Sphere (\"Your 360 Service, in one click\"), mapping persistent repair-history records and technician verification challenges.",
+              "Selected the indoor home-repair marketplace idea and aligned team roles (2 BE, 2 FE, 2 Media/GD)."
+            ],
+            "problem": "Early ideas ranged from niche social tools to government-dependent legal trackers, making it hard to pick a concept that was both commercially realistic for a student team and technically substantive.",
+            "decision": "Chose the home-repair marketplace because every teammate could immediately validate the pain point with urban households and local repair shops while giving the engineering sub-team a clear two-sided booking domain."
+          },
+          "stage-02": {
+            "label": "Checkpoint 2 · EXE101",
+            "title": "Market research, validation & Business Model Canvas",
+            "summary": "Produced a 21-page formal research report, a 19-slide presentation, and Business Model Canvas v2.1 (July 1, 2025)—backing the startup thesis with Vietnam & Southeast Asia home-services data, buyer personas, Porter's Five Forces, and a competitor matrix.",
+            "tasks": [
+              "Researched Vietnam home-improvement and SEA on-demand home-services market sizing and growth trends.",
+              "Defined primary buyer personas (urban middle-class households and SME office managers) alongside repair-shop pain points.",
+              "Completed Porter's Five Forces and competitive positioning analysis against informal technicians and existing booking apps.",
+              "Designed Business Model Canvas v2.1 featuring a 10% commission, 3-month trial deposit, and optional Provider Protection Plan."
+            ],
+            "problem": "Competing solely on convenience against informal word-of-mouth technicians is fragile—customers worried about hidden post-job fees and poor accountability, while small repair shops feared losing direct customer relationships.",
+            "decision": "Differentiated Service Sphere around trust mechanisms rather than discounts alone: mandatory upfront price tables, verified technician profiles, a 30-day warranty for customers, and an optional Protection Plan covering providers on the job.",
+            "media": {
+              "bmc": {
+                "title": "Checkpoint 2 · Business Model Canvas (v2.1)"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Checkpoint 3 · EXE101",
+            "title": "Interactive Figma MVP prototype & user validation",
+            "summary": "Translated the validated concept into a complete mobile-first Figma prototype (EXE101-CP3) spanning discovery, map selection, transparent pricing, photo/video booking, live job tracking, and reviews—then validated demand through a 100-person survey and usability tests.",
+            "tasks": [
+              "Designed end-to-end Customer and Provider screens in Figma covering category browse, map picker, company pricing tables, booking form, live order tracking, completion proof, and reviews.",
+              "Documented the 8-step Technician on-site workflow (arrival chat, itemized service pricing, customer confirmation, extra-fee approval, and completion) and ran an annotated 11-page Figma UI QA pass (June 30 – July 3, 2025).",
+              "Recorded a full interactive walkthrough of the customer booking and tracking journey.",
+              "Ran a 100-respondent market survey and MVP usability testing to measure feature priority and willingness to book."
+            ],
+            "problem": "Survey expectations emphasized Guaranteed Coverage, while hands-on prototype testers struggled if the booking and order-tracking flows had too many steps or unclear status transitions.",
+            "decision": "Streamlined the prototype around the two highest-rated utility flows—Booking Service and Booking History/Live Tracking—embedding transparent pricing and before/after photo proof directly into the order timeline.",
+            "media": {
+              "figma-walkthrough": {
+                "title": "Checkpoint 3 · Interactive Figma Prototype Walkthrough",
+                "desc": "End-to-end walkthrough of the Customer mobile prototype: service discovery, map-based shop selection, upfront price table, photo/video booking, live technician tracking, before/after completion proof, and review flow."
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Checkpoint 4 · EXE101",
+            "title": "Final startup pitch deck & financial model",
+            "summary": "Delivered an 18-slide investor-style Pitch Deck (July 22, 2025) uniting market pain, personas, competitive advantage, 100-user validation findings, MVP demo, pricing/bundling strategy, BMC, and a 3-year financial projection (2025–2028) to close EXE101.",
+            "tasks": [
+              "Synthesized all CP1–CP3 research, survey metrics, and MVP feedback into a cohesive 18-slide startup narrative.",
+              "Built a detailed 2026 monthly and 2026–2028 annual Profit & Loss (P&L) statement modeling Month 4 break-even and revenue growth from 417M to 598M VND.",
+              "Defined the go-to-market acquisition plan across SEO, Facebook/Instagram/TikTok content, referral incentives, and local partnerships."
+            ],
+            "problem": "Early slide iterations leaned too heavily on theoretical market numbers and lacked a clear link between MVP testing results, unit economics, and what the team could realistically execute in EXE201.",
+            "decision": "Tightened the final pitch around concrete 100-person survey takeaways, transparent pricing tiers, and a focused phased rollout plan ready to hand directly into EXE201 implementation."
+          },
+          "stage-05": {
+            "label": "Stage 5 · EXE201",
+            "title": "Full-stack engineering, DigitalOcean deployment & social launch",
+            "summary": "Shifted from startup pitch to live software delivery (Sep–Nov 2025): split into 94 tracked Backend & Frontend tasks across Milestones M1–M3, built the Spring Boot + MySQL + React MVP, deployed the backend on DigitalOcean, and launched live Facebook and Instagram channels for Customer Acquisition.",
+            "tasks": [
+              "Authored the 4-role system requirements and designed the 16-table relational ERD covering users, shops, technicians, skills, hierarchical service categories, shop pricing, orders, status history, messaging, payments, reviews, and shared polymorphic file/media attachments.",
+              "Built Spring Boot JWT authentication (registration, login, and token validation middleware) alongside service CRUD/filtering, booking availability validation, and order lifecycle REST APIs.",
+              "Configured and deployed the backend server on DigitalOcean to connect with the React frontend during EXE201 demos.",
+              "Executed backend unit & integration tests, query optimization, caching, and baseline security reviews across Milestone M3.",
+              "Coordinated with the Media sub-team to launch and run the Service Sphere Facebook and Instagram channels for Outcome 2 (Customer Acquisition Plan)."
+            ],
+            "problem": "Moving a 6-person student team from Figma mockups to a live multi-role system (Customer, Shop Owner, Technician) plus concurrent social-media execution within a single semester created tight integration, schema complexity, and hosting constraints.",
+            "decision": "Broke engineering into three strict milestones (M1 Core Schema/Auth/Services/Bookings, M2 Orders & Mock Payment Webhook, M3 Testing/Optimization/Docs), simplified the schema at Review 1 (Sep 23, 2025) by cutting multi-day hourly-rate tables in favor of polymorphic File/Media DTOs, and prioritized deploying a stable Spring Boot API on DigitalOcean.",
+            "media": {
+              "database-erd": {
+                "title": "Stage 5 · Relational Database Schema (16-Table ERD)"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Taking Service Sphere across both EXE101 and EXE201 bridged two sides of software engineering that rarely meet in standard coursework:"
+        ],
+        "conclusionPoints": [
+          "Validate before coding: 100-person survey data and Figma usability testing reshaped our priorities around transparent pricing, booking simplicity, and live order visibility before a single Spring Boot endpoint was written.",
+          "Domain clarity drives clean backends: translating real marketplace rules (shop ownership checks, technician assignment, two-party order confirmation, and warranty triggers) into relational schema and REST contracts made Milestone execution predictable.",
+          "Shipping goes beyond code: running DigitalOcean deployment alongside Facebook/Instagram customer-acquisition campaigns highlighted the operational gap between \"working on localhost\" and putting a product in front of real users."
+        ],
+        "note": [
+          "The DigitalOcean server used during EXE201 was spun down after the course ended, and the backend repository remains private—so there is no longer a live deployed demo URL.",
+          "Everything that survives from the journey is preserved right here: the interactive Figma prototype and walkthrough video, the public Frontend repository, the live Facebook and Instagram channels, and the complete trail from Checkpoint 1 ideation through EXE201 engineering execution."
+        ]
+      },
+      "flms": {
+        "title": "FLMS",
+        "subtitle": "FPT Learning Management System",
+        "heroImageLabel": "OJT 2025 Certificate",
+        "summary": "Built on Java / Spring Boot during my 4-month OJT at FPT Software Academy Ho Chi Minh (Group 03 · 9.2/10 Grade A)—owning Quiz & Assessment workflows, resilient Excel/PDF/DOCX pipelines, and DeepSeek/Ollama AI generation & grading.",
+        "roleValue": "Java / Spring Boot Developer · OJT Group 03 (HCM25_CPL_JAVA_03)",
+        "timeframeValue": "4 months · Jan–Apr 2025 (FPT Software OJT)",
+        "overview": "FLMS (FPT Learning Management System / LMS2025) is an enterprise web application built during my On-the-Job Training (OJT) program at FPT Software Academy Ho Chi Minh (Batch FU_Spring · HCM25_CPL_JAVA_03, Group 03).\n\nBuilt on Java, Spring Boot, Spring Data JPA, Thymeleaf, PostgreSQL, and Nginx, the platform serves Students, Instructors, and SuperAdmins across course delivery, quizzes, mixed theory/coding assessments, grading, and academic reporting.\n\nOver four months, I owned core end-to-end features across the Quiz & Question Bank, resilient Excel import/export pipelines, Student & Instructor Assessment lifecycles, weighted Course Marks, multi-format reports (PDF/DOCX/TXT/HTML), and swappable DeepSeek/Ollama AI generation for quizzes, grading feedback, and coding exercises. Along the way, I climbed from a rough Month 1 ramp-up (GPA 64 / C) to consecutive 100/100 (A+ with +1.0 bonus) months and a 9.2/10 final OJT grade.",
+        "requirements": [
+          "Full Quiz & Question Bank management: CRUD with dynamic answer options, cross-quiz question import, batch multi-question addition, and course section mapping.",
+          "Resilient Excel import/export & print pipelines: template downloads, auto-creation or fallback handling for missing courses and assessment types, multi-sheet Assessment export (exercises + questions), and bulk imports stress-tested past 2,000 questions.",
+          "Student Quiz & Assessment runner: timed attempts, incomplete-submission guards, instant scoring & error highlights, dual theory questions + coding exercises (online code runner with custom input), and file/Google Docs link submission.",
+          "Instructor review & grading workspace: submission previews, auto-scored MCQ/TF and passed test-case summaries, live weighted score recalculation, and per-submission AI feedback with suggested marks.",
+          "Weighted Course Mark management: multi-student weighted mark editor plus Excel grade export/import with missing-submission handling and automatic course grade recalculation.",
+          "Multi-format Student Assessment reporting filtered by Assessment Type and Course with exports to PDF, Word (DOCX), TXT, and HTML (including summary charts).",
+          "Swappable AI generation engine (DeepSeek Free / Ollama): batch Quiz & Question generation (MCQ, True/False, text, random) and AI Coding Exercise generation with structured public/hidden JSON test cases."
+        ],
+        "documents": {
+          "personal-reports": "Personal Progress Reports (HTML)",
+          "evaluations": "Official FPT Software OJT Evaluations"
+        },
+        "documentFiles": {
+          "report-01": {
+            "title": "Report 1 · Jan 9 – Jan 21, 2025",
+            "desc": "Initial Assessment module setup, template blockers on Jan 18, and intensive Java & Spring Boot fundamentals review."
+          },
+          "report-02": {
+            "title": "Report 2 · Feb 10 – Feb 17, 2025",
+            "desc": "Question CRUD, Import/Export/Print prototypes, Quiz redesign, and initial GitHub merges."
+          },
+          "report-03": {
+            "title": "Report 3 · Feb 18 – Feb 28, 2025",
+            "desc": "Complete Quiz Detail & Question/Answer management, cross-quiz copy, template Excel import/export, and 2,000+ question load test."
+          },
+          "report-04": {
+            "title": "Report 4 · Feb 28 – Mar 10, 2025",
+            "desc": "Resilient Quiz/Assessment Excel validation, multi-sheet Assessment export, AI Quiz/Question generator, and Ollama → DeepSeek migration."
+          },
+          "report-05": {
+            "title": "Report 5 · Mar 14 – Mar 28, 2025",
+            "desc": "End-to-end Student Quiz & Assessment submission (online code runner, file/Google Docs), Instructor grading UI, per-submission AI Feedback, and Course Mark input."
+          },
+          "report-06": {
+            "title": "Report 6 · Mar 28 – Apr 4, 2025",
+            "desc": "Multi-student weighted Course Mark editor, bulk Assessment Grade Excel import, 4-format Assessment Reports (PDF/DOCX/TXT/HTML), and AI Coding Exercise Generator."
+          },
+          "eval-jan": {
+            "title": "January 2025 Evaluation · GPA 64 (C)",
+            "desc": "Official FPT Software Academy evaluation — Academic 4.9, Disciplinary 10.0, 0 absences."
+          },
+          "eval-feb": {
+            "title": "February 2025 Evaluation · GPA 95 (A+)",
+            "desc": "Official FPT Software Academy evaluation — Academic 9.3, Disciplinary 10.0, Quiz delivery & independent execution feedback."
+          },
+          "eval-mar": {
+            "title": "March 2025 Evaluation · GPA 100 (A+)",
+            "desc": "Official FPT Software Academy evaluation — Academic 10.0, Disciplinary 10.0, +1.0 Bonus for responsibility and strong technical ideas."
+          },
+          "eval-apr": {
+            "title": "April 2025 Evaluation · GPA 100 (A+)",
+            "desc": "Official FPT Software Academy evaluation — Academic 10.0, Disciplinary 10.0, +1.0 Bonus for enthusiasm and cross-module versatility."
+          },
+          "eval-final": {
+            "title": "Final OJT 2025 Evaluation · 9.2 / 10 (A)",
+            "desc": "Official FPT Software Academy final result — Technical 8.8 (40%), Soft Skills 8.8 (30%), Attitude 10.0 (30%)."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Stage 1 · Jan 2025 (GPA 64 · C)",
+            "title": "OJT onboarding, Spring Boot ramp-up & early Assessment hurdles",
+            "summary": "Joined FPT Software Academy Ho Chi Minh (Batch FU_Spring · HCM25_CPL_JAVA_03, Group 03) on the LMS2025 codebase. My first attempt at implementing the Assessment module failed to run due to missing layout templates and Spring Boot gaps, earning an honest Month 1 wake-up call (GPA 64 / C).",
+            "tasks": [
+              "Onboarded onto the enterprise Group 03 Spring Boot + Thymeleaf + PostgreSQL + Nginx repository.",
+              "Started implementing the Assessment controller, service layer, and paginated list queries.",
+              "Drilled core Java and Spring Boot fundamentals to close the early technical gap."
+            ],
+            "problem": "On Jan 18, the Assessment module failed to run because shared Thymeleaf layout templates were still incomplete and my Spring Boot MVC confidence was not yet at class pace—resulting in a 4.9 academic mark (GPA 64, Level C).",
+            "decision": "Treated the trainer's feedback as a concrete reset: systematically reviewed Java/Spring Boot fundamentals, aligned with teammates on shared layout templates, and committed to shipping smaller, verified increments every week.",
+            "media": {
+              "eval-jan": {
+                "title": "January 2025 · Official Trainer Evaluation (GPA 64 · C)"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Stage 2 · Feb 2025 (GPA 95 · A+)",
+            "title": "Turnaround: Quiz & Question Bank redesign and bulk Excel pipelines",
+            "summary": "Bounced back from C to A+ (GPA 95, Academic 9.3) by taking full ownership of the Quiz & Question Bank module—shipping dynamic answer-option management, cross-quiz question import, and template-based Excel import/export/print flows.",
+            "tasks": [
+              "Redesigned Quiz Detail and Question CRUD with live add/update/remove answer options and bulk question removal.",
+              "Built cross-quiz reuse flows: import a single question or all questions from another quiz, plus batch multi-question add.",
+              "Implemented downloadable Excel templates, Question Import, Question+Options Export, and Print views, merged cleanly to GitHub."
+            ],
+            "problem": "Importing 2,000+ questions in a single batch succeeded functionally, but rendering all rows at once caused severe page-load slowdowns; mid-month trainer feedback also urged faster delivery to finish the Quiz feature set.",
+            "decision": "Prioritized completing core CRUD and answer-option stability first, tightened delivery cadence into focused commits, and flagged large-dataset rendering for pagination and cleaner query scoping—earning A+ and recognition for independent work by month-end.",
+            "media": {
+              "eval-feb": {
+                "title": "February 2025 · Official Trainer Evaluation (GPA 95 · A+)"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Stage 3 · Mar 2025 (GPA 100 · A+)",
+            "title": "AI Quiz generation, resilient Excel validation & full Assessment grading",
+            "summary": "Hit a perfect 100/100 GPA (Academic 10.0 + 1.0 Bonus) by delivering high-impact backend and AI features: defensive Excel imports, a swappable DeepSeek/Ollama AI Quiz Generator, and the complete Student-to-Instructor Assessment submission and AI-assisted grading workflow.",
+            "tasks": [
+              "Added defensive Excel import validation for Quiz and Assessment: auto-creating missing courses or assessment types, assigning fallback defaults on blank fields, and exporting 2-worksheet Assessment details (exercises + questions).",
+              "Built AI Quiz & Question Bank generation supporting MCQ, True/False, text, and random mixes with selective or bulk addition and multi-quiz batch generation.",
+              "Switched the primary LLM provider from slow local Ollama to DeepSeek (Free) while keeping Ollama swappable as a fallback.",
+              "Shipped Student Quiz/Assessment test-taking (incomplete-answer guards, online code-runner tab with custom input, file & Google Docs link submission) and Instructor grading with passed test-case views, live total-question-mark recalculation, per-submission AI Feedback, and score-entry views."
+            ],
+            "problem": "Dirty Excel files with missing courses or assessment types broke imports; local Ollama inference made multi-question AI generation painfully slow; and Student Assessment submission required careful client-side JavaScript validation across mixed MCQ, coding, and file inputs.",
+            "decision": "Made imports self-healing with automatic entity creation and fallback defaults, migrated primary generation to DeepSeek (Free) with an Ollama toggle, and separated Student preview/submission from Instructor grading with live score recalculation and unique AI feedback per attempt.",
+            "media": {
+              "eval-mar": {
+                "title": "March 2025 · Official Trainer Evaluation (GPA 100 · A+)"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Stage 4 · Apr 2025 (GPA 100 · A+)",
+            "title": "Bulk weighted Course Marks, 4-format Reports & AI Exercise Generator",
+            "summary": "Sustained 100/100 GPA (Academic 10.0 + 1.0 Bonus) in the final build sprint by shipping cross-module academic tooling: weighted Course Mark management, Excel grade re-import, 4-format Assessment Reports with charts, and an AI Coding Exercise Generator with hidden/public test cases.",
+            "tasks": [
+              "Built multi-student Course Mark editing with automatic weighted calculation (Assessment × Percentage) reflected live across course views.",
+              "Implemented Assessment Grade Excel template export and bulk re-import with validation for students lacking submissions and automatic course grade recalculation.",
+              "Created filterable Student Assessment Reports (by Assessment Type and Course) downloadable in 4 formats: PDF, Word (DOCX), TXT, and HTML (complete with submission charts).",
+              "Built the AI Coding Exercise Generator specifying exercise count, course, programming language, difficulty level, and hidden/public JSON test cases—followed by a review/filter screen before saving to the Exercise Bank."
+            ],
+            "problem": "Instructors needed to grade dozens of students across multiple weighted assessments offline without breaking grades for students who had not submitted yet, and needed to author coding exercises with structured public/hidden test cases rapidly.",
+            "decision": "Paired downloadable pre-filled Excel grade sheets with row-level missing-submission handling on re-import, unified multi-format reporting (PDF/DOCX/TXT/HTML) on filtered datasets, and structured AI Exercise generation around validated JSON test-case parsing with human selection before persistence.",
+            "media": {
+              "eval-apr": {
+                "title": "April 2025 · Official Trainer Evaluation (GPA 100 · A+)"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Stage 5 · Final Result (9.2 / 10 · A)",
+            "title": "Final OJT evaluation & Group 03 wrap-up",
+            "summary": "Completed the 4-month OJT program at FPT Software Academy Ho Chi Minh on April 15, 2025 with an official overall grade of 9.2/10 (Level A)—combining 8.8 in Technical Skills, 8.8 in Soft Skills, and 10.0 in Attitude with zero absences or late arrivals.",
+            "tasks": [
+              "Finalized and documented all 6 personal progress reports with 112+ UI, code, and test screenshots.",
+              "Contributed to Group 03's final OJT summary and project handover.",
+              "Received official FPT Software Academy HCMC OJT completion certification (9.2/10 · Grade A)."
+            ],
+            "problem": "",
+            "decision": "",
+            "media": {
+              "eval-final": {
+                "title": "April 15, 2025 · Final OJT Evaluation (9.2 / 10 · Grade A)"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Four months inside FPT Software Academy's Java track transformed how I approach enterprise Spring Boot engineering:"
+        ],
+        "conclusionPoints": [
+          "Resilience compounds quickly: starting at GPA 64 (C) in January forced disciplined daily debugging, fundamentals review, and smaller verifiable commits—turning into back-to-back 100/100 (A+ with bonus) months.",
+          "Defensive data pipelines matter: building self-healing Excel imports (auto-creating missing references, handling missing submissions cleanly) and multi-format exports (PDF/DOCX/TXT/HTML) taught me to design for messy real-world inputs.",
+          "Practical AI integration requires human checkpoints: migrating from slow Ollama to DeepSeek and keeping Instructors in control—filtering AI-generated exercises/questions and overriding AI-suggested marks—made AI genuinely useful inside an academic workflow."
+        ],
+        "note": [
+          "FLMS (LMS2025) was built inside FPT Software Academy Ho Chi Minh's internal OJT environment (HCM25_CPL_JAVA_03, Group 03), so the source code repository is not public.",
+          "Every milestone of my personal contribution is preserved directly here instead: all 6 self-contained HTML progress reports (with 112+ real UI and IntelliJ screenshots), the official monthly and final trainer evaluations (64 → 95 → 100 → 100 → Final 9.2/10), and my OJT 2025 completion certificate."
+        ]
+      },
+      "linkify": {
+        "title": "Linkify",
+        "subtitle": "Job-Search Social Network",
+        "repositoryLabel": "Backend Repository",
+        "secondaryRepositoryLabel": "Frontend Repository",
+        "summary": "My second team project (SWD392 · Team T1MU), connecting job seekers, hiring managers, and businesses through a career news feed, CV profiles, application tracking, and real-time chat with Java Spring Boot, React, MySQL, JWT/OAuth2, and WebSocket.",
+        "roleValue": "Backend Developer (Java / Spring Boot) · Team T1MU (5 members)",
+        "timeframeValue": "10 weeks · May–July 2025 (SWD392)",
+        "overview": "Linkify (\"Where opportunities meet talent\") is my second team software project—a mini professional social network focused on job searching and recruitment, built by Team T1MU (5 members) during FPT University's Software Architecture & Design course (SWD392 · Summer 2025).\n\nJob seekers often juggle disconnected job boards, separate CV tools, and generic social media, while recruiters lack a unified social workspace for publishing roles, interacting with candidates, and tracking applications. Linkify brings both sides into a single platform combining a professional news feed, structured job postings, role-based profiles, application lifecycle tracking, and real-time interaction.\n\nAs a Backend Developer on the Java Spring Boot + MySQL track, I contributed to scoping core social and recruitment modules (authentication, personal & hiring posts, profiles with CV export/import, groups, chat, and feed prioritization), co-authored the SWD392 architecture and UML specification covering 5 actors, 69 use cases, and 40 business rules, and built backend REST APIs supporting the React frontend across 10 weeks of iterative reviews.",
+        "requirements": [
+          "Five-actor role-based access control spanning Guest, Job Seeker, Hiring Manager, Business, and Administrator.",
+          "Authentication & Profile Management (FE-01): email/password login, duplicate-email registration validation, password recovery, Google OAuth2 sign-in, JWT session handling, and role-specific profiles with CV PDF export/import.",
+          "Job & Company Browsing (FE-02): keyword job search, multi-criteria filtering (industry, location, salary), company profiles, saved jobs, and guest registration prompts on interaction.",
+          "Post Management (FE-03): regular social posts and structured job postings with location, salary range sliders, required skill tags, open/closed status controls, edit/delete flows, and applicant view tracking.",
+          "Social Interaction & Messaging (FE-04): likes, comments, reposts/shares, group management, and WebSocket-based real-time messaging & notifications.",
+          "Application & Hiring Workflow (FE-05 & FE-06): candidate resume submission, application status lifecycle (Draft → Submitted → Viewed → Shortlisted → Interview Scheduled → Accepted/Rejected/Withdrawn), interview scheduling, and two-way ratings.",
+          "Moderation & Governance: administrator role management, verified company badges, content moderation/reporting, audit logs, and platform analytics."
+        ],
+        "diagrams": {
+          "system-high-level": {
+            "title": "System High-Level Architecture",
+            "caption": "Frontend client, Spring Boot REST/WebSocket services, MySQL & external integrations",
+            "desc": "High-level subsystem architecture mapping the React client to modular Spring Boot services (Auth, User, Job, Application, Chat, Notification, Analytics, Admin) backed by MySQL and external messaging/storage adapters.",
+            "recap": [
+              "Client Layer: Web UI handling login/registration, profiles, job search & filter, job detail & apply modals, chat box, notification panel, and admin views.",
+              "Service Decomposition: 8 cohesive backend service domains inside the Spring Boot REST/WebSocket API server separating auth, user profiles, job recommendations, applications, real-time chat, notifications, analytics, and moderation.",
+              "Persistence & Integrations: MySQL relational store for core entities (User, JobPost, Application, ChatMessage, Comment, Notification, Log & Report) paired with planned external hooks for SMTP email, cloud file storage, and Zoom/Google Meet interview links."
+            ]
+          },
+          "context-diagram": {
+            "title": "System Context Diagram",
+            "caption": "Black-box boundary across 5 actors and primary data flows",
+            "desc": "Defines the system boundary of Linkify and all incoming/outgoing information flows between Guest, Job Seeker, Hiring Manager, Business, and Administrator.",
+            "recap": [
+              "Guest: Accesses public homepage, job listings, and career articles before registering.",
+              "Job Seeker: Manages personal profile/CV and submits job applications; receives tailored listings, suggestions, and status notifications.",
+              "Hiring Manager & Business: Manage recruitment workflows, company branding, and recruiter oversight; receive applicant data, job stats, and performance reports.",
+              "Administrator: Oversees platform governance, moderation, and role permissions while monitoring system analytics and alerts."
+            ]
+          },
+          "use-case-diagram": {
+            "title": "Use Case Diagram (5 Actors · 69 Use Cases)",
+            "caption": "Actor interactions across auth, job posts, profiles, chat & administration",
+            "desc": "Consolidates all 5 actors and core functional clusters—highlighting include/extend relationships such as email validation during registration, Google OAuth login, CV import, and application withdrawal.",
+            "recap": [
+              "Shared Entry Flows: Central Login hub extending to Forgot Password and Gmail OAuth, plus Register including Gmail/email duplicate validation.",
+              "Job Seeker Capabilities: Browse/filter jobs & blogs, save jobs, manage personal posts, build/export/import CV profiles, apply, and track or withdraw applications.",
+              "Employer & Admin Capabilities: Business and Hiring Manager manage job postings (CRUD, close, applicant tracking, status confirmation) and messaging; Administrator handles role permissions, reported content, statistics, and system logs."
+            ]
+          },
+          "database-erd": {
+            "title": "Relational Database Schema (ERD · 17 Tables)",
+            "caption": "Users, Roles, Profile Credentials, Posts, Applications, Groups, Chat & Logs",
+            "desc": "Entity-Relationship Diagram designed in dbdiagram.io capturing Linkify's user profile graph, job posting & application tables, group/private messaging, and moderation/audit logging.",
+            "recap": [
+              "Identity & Credentials: User linked to Role, Education, Experience, Certification, Skill, and Major tables for structured profile building and CV export.",
+              "Recruitment Core: Post (title, industry, location, salary range, views, status, skill/tag links) joined to Application (resume file, status, target type, timestamps).",
+              "Social & Real-Time Communication: Group, GroupMember, GroupRole, GroupMessage, and 1-on-1 ChatMessage supporting file attachments.",
+              "Governance & Safety: Notification, Report (reporter, target type/id, status), SystemLog audit trail, and career Tip resources."
+            ]
+          },
+          "package-diagram": {
+            "title": "Spring Boot Package Diagram (9 Packages)",
+            "caption": "Modular Java backend layering across domain services, repositories & common utilities",
+            "desc": "Illustrates how the Java Spring Boot backend is partitioned into 9 packages (auth, user, job, application, chat, notification, admin, repository, common) with clean dependency flow toward shared JPA repositories and base utilities.",
+            "recap": [
+              "Domain Packages: auth (JWT & Google OAuth2), user (profiles & resume parser), job (post CRUD & recommendation engine), application (submission & status tracking), chat (WebSocket handler & messages), notification (alerts & email scheduler), and admin (moderation, roles, reports).",
+              "Shared Infrastructure: repository centralizes Spring Data JPA interfaces over MySQL; common provides ApiResponse, BaseEntity, and global ExceptionHandler."
+            ]
+          },
+          "class-diagram": {
+            "title": "Core Backend Class Diagram",
+            "caption": "Controllers, DAOs, Domain Beans, RequestFilter & Validation utilities",
+            "desc": "Object-oriented design view of the core Post and Application modules showing controller-to-DAO delegation, inheritance from BaseController/BaseDao/BaseBean, and cross-cutting validation and request filtering.",
+            "recap": [
+              "Layered Inheritance: PostController and ApplicationController extend BaseController; PostDao and ApplicationDao extend BaseDao; PostBean, ApplicationBean, and UserBean extend BaseBean.",
+              "Cross-Cutting Utilities: RequestFilter authenticates incoming requests into UserBean context while ValidationUtil and DateTimeUtil standardize input checks and timestamps."
+            ]
+          },
+          "application-state": {
+            "title": "Application Lifecycle State Diagram",
+            "caption": "Full state machine from Draft through Interview Scheduled to final outcomes",
+            "desc": "Models every valid state transition for a job application—ensuring strict control over HR progression, candidate withdrawal, and terminal hiring outcomes.",
+            "recap": [
+              "Active Pipeline: Draft → Submitted → Viewed (by HR) → Shortlisted → Interview Scheduled.",
+              "Flexible Transitions: Applications can move directly from Submitted to Shortlisted, or be rejected by HR / withdrawn by the candidate from any active stage.",
+              "Terminal States: Accepted, Rejected, and Withdrawn cleanly close the application lifecycle and trigger real-time status notifications."
+            ]
+          }
+        },
+        "documents": {
+          "specification": "Architecture Report & Functional Specs",
+          "tracking": "Course Schedule & Review Log (T1MU)"
+        },
+        "documentFiles": {
+          "course-project-report": {
+            "title": "SWD392 Course Project Report (Team T1MU · HTML)",
+            "desc": "Complete SWD392 deliverable (~199 pages): overview, 69 use cases, 60 detailed specs with activity diagrams, 40 business rules, UML/ERD design diagrams, and 13 implemented Linkify UI screenshots."
+          },
+          "functional-requirements": {
+            "title": "Team Functional Requirements & 5 Core Workflows (PDF)",
+            "desc": "36-page requirements archive covering initial FE-01–FE-06 drafts, per-member feature proposals (including my 39-function backend scope), 71-function checklists, and 5 end-to-end role workflows."
+          },
+          "course-tracking": {
+            "title": "SWD392 Team T1MU Project Tracking & Timeline (HTML)",
+            "desc": "Filtered SWD392 course tracking workbook focusing solely on Team T1MU: roster, repo links, weekly instructor feedback (May 17 – July 2, 2025), 10-week PBL schedule, and final presentation checklist."
+          },
+          "report-phase-01": {
+            "title": "Report Part 1 · Overview, Actors, Context & Use Cases (HTML)",
+            "desc": "Extracted Sections I & II.1–II.5.2: project scope, 6 major features, Context Diagram, nonfunctional requirements, 5 actors, Use Case Diagram, and 69-use-case index."
+          },
+          "report-phase-02": {
+            "title": "Report Part 2 · ERD, UML Analysis, 40 Business Rules & DB Design (HTML)",
+            "desc": "Extracted Sections II.6, III.1–III.3 & IV.5: 17-table ERD, JWT Login Sequence Diagram, Application State Diagram, all 40 Business Rules (BR-01–BR-40), and 16-table Database Design."
+          },
+          "report-phase-03": {
+            "title": "Report Part 3 · Auth & Profile Specs + FE-01 UI Screens (HTML)",
+            "desc": "Extracted Sections II.5.3.01–05 & V (FE-01): detailed specifications and activity diagrams for Login, Register, and Profile CRUD/Export alongside implemented Auth & Profile screens."
+          },
+          "report-phase-04": {
+            "title": "Report Part 4 · Job Posting & Social Specs + Feed/CRUD UI (HTML)",
+            "desc": "Extracted Sections II.5.3.06–24 & V (FE-02/FE-03): detailed specifications for job management, social interactions, and search/apply alongside implemented Linkify Feed & Job CRUD screens."
+          },
+          "report-phase-05": {
+            "title": "Report Part 5 · High-Level Architecture, Packages, Classes & Change Log (HTML)",
+            "desc": "Extracted Record of Changes & Sections IV.1–IV.4: May–July revision log, Integrated Communication Diagram, System High-Level Design, 9-package Spring Boot structure, and Class Diagram."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Weeks 1–2 · May 15–21",
+            "title": "Team formation, scope pitch & functional specification",
+            "summary": "Formed Team T1MU (5 members) for SWD392, selected Topic #12 (Mini Social Network Related to Job Searching), pitched initial scope on May 17, and consolidated individual member proposals into a 71-function checklist and 5-actor context & use case models.",
+            "tasks": [
+              "Established Team T1MU structure and initialized the SWD392 Course Project Report on May 15, 2025.",
+              "Drafted my 39-function backend feature proposal covering Authentication, Personal & Business/Hiring Posts, Groups, Personal & Group Chat, User Profile with CV PDF export/import, and a feed priority algorithm.",
+              "Merged all 5 teammates' proposals (76 raw functions) into a deduplicated 71-function checklist across 13 modules and 5 core role workflows.",
+              "Modeled the 5-actor System Context Diagram and full 69-use-case diagram defining boundaries across Guest, Job Seeker, Hiring Manager, Business, and Administrator."
+            ],
+            "problem": "Early brainstorming expanded rapidly to 76+ features across social networking, recruitment ATS, mini-courses, video calls, and AI moderation—making scope control difficult for a 10-week semester.",
+            "decision": "Consolidated requirements into 6 major feature pillars (FE-01 to FE-06) and 5 priority actor workflows so the team could model the full architecture cleanly while keeping MVP coding focused on core auth, profiles, posts, and applications.",
+            "media": {
+              "context-diagram": {
+                "title": "Weeks 1–2 · System Context Diagram"
+              },
+              "use-case-diagram": {
+                "title": "Weeks 1–2 · Full 5-Actor Use Case Diagram"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Weeks 3–4 · May 24–31",
+            "title": "Stack assignment, ERD modeling, UML design & FE–BE prototype",
+            "summary": "Formalized the React + Java Spring Boot + MySQL split on May 24, addressed the May 21 ERD review gap by designing the relational schema and UML interaction models, and verified initial FE–BE communication by May 31.",
+            "tasks": [
+              "Split implementation tracks: Backend in Java Spring Boot + MySQL (Đoàn Minh Kiên, Nguyễn Thượng Phong, Phạm Chí Cường) and Frontend in React (Bùi Trần Duy Vũ, Nguyễn Quang Nguyên, Phạm Chí Cường).",
+              "Designed the relational ERD in dbdiagram.io (17 tables) and refined the logical database design (16 tables) covering users, profiles/credentials, job posts, applications, groups, messaging, reports, and audit logs.",
+              "Authored UML analysis and design models including the JWT Login Sequence Diagram, Application Lifecycle State Diagram, 40 Business Rules (BR-01–BR-40), and Class/Package architecture.",
+              "Bootstrapped the Spring Boot backend and React frontend repositories and verified working FE–BE API connectivity at the May 31 instructor checkpoint."
+            ],
+            "problem": "At the May 21 review our ERD was not yet ready, and at the May 31 review the instructor flagged that task allocation lacked weekly granularity and core workflows still needed formal documentation.",
+            "decision": "Locked down the core schema and 9-package Spring Boot backend layout first so backend and frontend tracks could build against stable DTOs while documenting all 5 role workflows in parallel.",
+            "media": {
+              "database-erd": {
+                "title": "Weeks 3–4 · Relational ERD (17 Tables · dbdiagram.io)"
+              },
+              "database-design": {
+                "title": "Weeks 3–4 · Logical Database Design (16 Tables)"
+              },
+              "login-sequence": {
+                "title": "Weeks 3–4 · JWT Authentication Sequence Diagram"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Weeks 5–6 · June 4–14",
+            "title": "Authentication, user profiles & Project Presentation 01",
+            "summary": "Delivered the first vertical slice of Linkify—Login, Registration with duplicate-email checks, Google OAuth entry, and Job Seeker Profile screens—and completed Project Presentation 01 on June 14 with architectural feedback from the lecturer.",
+            "tasks": [
+              "Revised UML diagrams and use cases across Sections II & IV on June 4 based on early review notes.",
+              "Implemented core authentication and user profile endpoints on the Spring Boot backend (reaching 6 BE / 3 FE tasks completed by June 7 and full Login, Register & User Profile demo by June 11).",
+              "Delivered Project Presentation 01 (June 14, 17:05) walking through Overview System Architecture and the 5 end-to-end workflows.",
+              "Captured lecturer feedback: clarify WebSocket protocol usage in the overview architecture, sharpen the boundary between social network vs. recruitment platform, and refine Workflow 5 (Future/Engagement)."
+            ],
+            "problem": "During Presentation 01, the lecturer pointed out that mixing generic ATS recruitment management with social networking blurred product focus and that the WebSocket protocol flow in the system architecture diagram needed clearer definition.",
+            "decision": "Centered Linkify's UX around a social News Feed with embedded interactive job cards and right-rail Job Opportunities, while scoping real-time WebSocket handlers specifically to chat and notification updates.",
+            "media": {
+              "ui-login": {
+                "title": "Weeks 5–6 · Linkify Login & Google Sign-In Screen"
+              },
+              "ui-register": {
+                "title": "Weeks 5–6 · Registration Form with Validation"
+              },
+              "ui-profile": {
+                "title": "Weeks 5–6 · Job Seeker Profile & About Details"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Weeks 7–8 · June 18–July 2",
+            "title": "Social news feed, job posting CRUD & Presentation 02",
+            "summary": "Built out the core Linkify social-recruitment experience—combining a 3-column News Feed, Regular vs. Job Posting composer with salary sliders and skill tags, post editing/status toggles, comments modal, and safe delete confirmation—through Presentation 02.",
+            "tasks": [
+              "Implemented backend APIs and React views for the Linkify News Feed displaying shared job cards with location, industry, salary range, Open/Closed badges, and Apply actions.",
+              "Built the unified post creation modal supporting both Regular Posts and structured Job Postings (work location, min/max salary range sliders, industry, and searchable skill-tag dropdown).",
+              "Delivered full Edit Post (including Open/Closed status toggle) and Delete Post confirmation flows alongside post detail & comments viewing.",
+              "Completed Project Presentation 02 (June 25) and pre-defense demo readiness checks (July 2) with no blocking issues logged for T1MU."
+            ],
+            "problem": "Unifying casual social posts and structured recruitment postings inside one feed risked cluttered forms and inconsistent validation rules between Job Seekers and Business/Hiring Manager accounts.",
+            "decision": "Used a single composer modal with a clean Job Posting toggle that conditionally reveals structured fields (location, salary range, industry, required skills) while keeping regular social updates lightweight.",
+            "media": {
+              "ui-feed": {
+                "title": "Weeks 7–8 · Linkify Social News Feed & Job Opportunities"
+              },
+              "ui-create-job": {
+                "title": "Weeks 7–8 · Create Job Posting Modal (Salary Slider & Skills)"
+              },
+              "ui-edit-job": {
+                "title": "Weeks 7–8 · Edit Job Posting Modal with Open/Closed Toggle"
+              },
+              "ui-delete-job": {
+                "title": "Weeks 7–8 · Confirm Delete Post Dialog"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Weeks 9–10 · July 9–26",
+            "title": "Final documentation QA, LMS submission & project defense",
+            "summary": "Conducted a full team-wide review of the SWD392 report on July 9 (finalizing 60 detailed use case specs, 40 business rules, architecture diagrams, and 13 UI screenshots), packaged source code and peer evaluation for the July 12 LMS deadline, and concluded with the final course defense.",
+            "tasks": [
+              "Completed the July 9 final audit across all 5 team members—updating use case specifications, business rules, database design, and implementation screenshots in the SWD392 Course Project Report.",
+              "Verified all 86 embedded UML diagrams and UI screenshots inside the exported project report.",
+              "Prepared the final LMS submission package (Course Project Report, FE + BE GitHub repositories, DB script, and team evaluation sheet) ahead of the July 12, 2025 deadline.",
+              "Presented the architecture blueprint, database schema, and live Linkify workflows during the Weeks 9–10 Final Project Defense."
+            ],
+            "problem": "Keeping a nearly 200-page academic design document aligned with the actual implemented subset of features during a compressed 10-week delivery window created natural tension between full blueprint scope and finished UI screens.",
+            "decision": "Documented the complete 5-actor architectural blueprint rigorously for SWD392 grading while capturing honest screenshots of the working Linkify authentication, profile, social feed, and job-post CRUD modules in Section V.",
+            "media": {
+              "system-high-level": {
+                "title": "Weeks 9–10 · Final System High-Level Architecture"
+              },
+              "package-diagram": {
+                "title": "Weeks 9–10 · 9-Package Spring Boot Backend Structure"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Building Linkify in SWD392 pushed our 5-member team to treat software architecture as a living contract rather than an afterthought:"
+        ],
+        "conclusionPoints": [
+          "Architecture before code saves rework: defining 5 actor boundaries, 40 business rules, a 16-table schema, and 9 modular Spring Boot packages upfront kept backend and frontend tracks aligned once parallel coding began.",
+          "Product clarity matters as much as diagrams: instructor feedback at Presentation 01 forced us to sharpen Linkify's identity as a job-focused social feed rather than a generic recruitment table, directly shaping the final UI.",
+          "Scope honesty in documentation: designing a 69-use-case target architecture while shipping a clean, working core slice (auth, profiles, social feed, job posting CRUD) taught practical trade-offs between long-term extensibility and 10-week semester delivery."
+        ],
+        "note": [
+          "Linkify was developed as our SWD392 Software Architecture & Design course project (Summer 2025) and is no longer hosted on a live server.",
+          "Both the Backend and Frontend GitHub repositories, the full 199-page HTML architecture & design report (with all 86 UML diagrams and UI screenshots), the functional requirements PDF, and Team T1MU's filtered course tracking log are preserved here for review."
+        ],
+        "heroImageLabel": "Linkify · Final Web UI"
+      },
+      "kos-japan": {
+        "title": "KOS Japan",
+        "subtitle": "Koi Ordering System in Japan",
+        "heroImageLabel": "KOS Japan · Koi Farm Trip Request UI",
+        "summary": "My first full-stack team project — a 6-actor workflow for custom Japan Koi farm tours, on-site fish orders, and staged PayPal payments on Java Spring Boot, React, PostgreSQL, and AWS, preserved honestly as a lesson in first-project over-complexity.",
+        "roleValue": "Backend Developer (Java / Spring Boot) · Team of 5",
+        "timeframeValue": "10 weeks · Aug–Nov 2024",
+        "overview": "KOS Japan (Koi Ordering System in Japan) is my very first full-stack team software project, built with four teammates over a 10-week term (August–November 2024) at FPT University under instructor Đỗ Tấn Nhàn. The platform connects individual buyers with Japanese Koi farms—handling custom tour requests, farm visit itineraries, on-site Koi and Fish Pack orders, staged PayPal and cash payments, and cross-border delivery tracking.\n\nLooking back, the most defining trait of this project is the beauty of its flaws. Our team of five split the system into 6 distinct actors (Guest, Customer, Manager, Sales Staff, Consulting Staff, and Delivery Staff), wired a rigid 12-step human-gated workflow with 4 separate Manager interventions per booking, and expanded the scope to 36 tracked screens. Despite spending countless hours coding and debugging across those handoffs, none of us paused to notice that the process was unnecessarily complicated—or that several roles could have been merged or cut altogether for a far leaner flow.\n\nAs one of two Backend Developers on Java Spring Boot and PostgreSQL, I owned the backend for 13 of the 36 screens—covering the Fish Order lifecycle, Koi detail specifications, the 3-stage PayPal payment flow (100% trip, 50% Koi deposit, and 100% balance), User Profile, Consulting Dashboard, and Delivery Staff order endpoints—and authored the 17-table physical database schema in our SRD. Keeping this project in my portfolio—rough edges intact—marks the exact starting line that taught me to question process complexity before writing code in later projects.",
+        "requirements": [
+          "Six-actor role-based system spanning Guest, Customer, Manager, Sales Staff, Consulting Staff, and Delivery Staff across 36 tracked screens.",
+          "Custom Japan Koi Farm Tour Request & Quoting: customers submit desired Koi breeds and travel windows; Manager assigns a Sales Staff member who crafts a trip itinerary and price quote, which loops back to the Manager for approval or revision.",
+          "Multi-stage Booking Lifecycle (7 states): Requested → Pending Quote → Approved Quote → Paid Booking → On-going → Order Prepare → Completed.",
+          "On-site Fish Order Management: Consulting Staff accompanies the customer to Japanese farms, creates Fish Orders linked to bookings and farms, adds individual Koi or Fish Packs, and records cash deposits or online payments.",
+          "Three-checkpoint Payment Flow: 100% trip payment via PayPal upfront, 50% Koi deposit during/after farm selection, and remaining 50% full balance confirmation before shipment.",
+          "Delivery & Catalog Administration: Manager maintains Koi Farms and Koi Varieties and manually dispatches Delivery Staff, who update shipping states and mark orders completed.",
+          "Cloud Deployment: containerized Spring Boot + PostgreSQL backend with React frontend deployed on AWS (EC2, RDS, S3) and Docker."
+        ],
+        "diagrams": {
+          "context-diagram": {
+            "title": "System Context Diagram (6 Actors)",
+            "caption": "External boundary across Guest, Customer, Manager, Sales, Consulting, and Delivery Staff",
+            "desc": "Maps every external actor interacting with KOS Japan. Even at the context level, splitting internal operations into four separate staff roles already foreshadowed the heavy handoff overhead the team would spend weeks implementing.",
+            "recap": [
+              "Customer-facing side: Guests browse farms and search tours; Customers submit custom trip requests, book tours, place Koi orders, and pay deposits/balances.",
+              "Four separate internal roles: Manager approves quotes and dispatches staff, Sales Staff builds itineraries and pricing, Consulting Staff records farm-side fish orders, and Delivery Staff updates shipping status.",
+              "Retrospective takeaway: Sales and Consulting—or Manager dispatching and staff self-claiming—could have been consolidated into fewer roles without losing real business capability."
+            ]
+          },
+          "business-process": {
+            "title": "12-Step Business Process Flowchart",
+            "caption": "End-to-end procedure showing 4 manual Manager bottlenecks per single order",
+            "desc": "Documents the full 12-step operational pipeline from customer tour request to shipped Koi order. This diagram is the clearest snapshot of our first-project blind spot: five developers faithfully coded every manual gate without asking whether the workflow itself needed simplification.",
+            "recap": [
+              "Manager acts as a gatekeeper 4 separate times: (1) assign Sales Staff, (2) approve or reject Sales quote with a manual redo loop, (3) assign Consulting Staff after trip payment, and (4) assign Delivery Staff after the tour ends.",
+              "Multiple branching payment checks (online PayPal vs. cash deposit at the farm, plus full-balance verification before shipment) multiplied state-sync work across both frontend and backend.",
+              "What we missed at the time: eliminating redundant handoffs—such as auto-routing requests or letting one operations role manage quote-to-trip fulfillment—would have cut screen count and friction dramatically."
+            ]
+          },
+          "state-transition": {
+            "title": "Booking State Transition Diagram",
+            "caption": "7 sequential booking states handed across 5 authenticated actors",
+            "desc": "Traces how a single Booking moves strictly through 7 statuses—Requested, Pending Quote, Approved Quote, Paid Booking, On-going, Order Prepare, and Completed—with a different role responsible for almost every single transition.",
+            "recap": [
+              "Customer triggers Requested and Paid Booking; Sales Staff moves it to Pending Quote; Manager moves it to Approved Quote.",
+              "Consulting Staff drives both On-going (tour start) and Order Prepare (tour end), while Delivery Staff closes the loop to Completed.",
+              "Because every transition depended on a separate actor logging in and updating status, testing one full flow required cycling through five different accounts."
+            ]
+          },
+          "screen-flow": {
+            "title": "Application Screen Flow (Sitemap)",
+            "caption": "Post-login fan-out across 28+ role-specific screens",
+            "desc": "Whimsical screen map showing how our 6-actor permission matrix caused the UI to branch into parallel list-and-detail pairs for requests, quotes, bookings, farms, employees, consulting orders, fish orders, and deliveries.",
+            "recap": [
+              "Pre-login flow stays minimal (Home Page, Farm List/Details, Register, Login), then immediately fans out into 12 parallel branches after login.",
+              "Manager alone accumulated 12 tracked screens just to view, review, and manually assign work between three other staff roles.",
+              "Visually reveals why 5 developers spent 10 weeks building CRUD and handoff tables instead of polishing core user-facing discovery screens."
+            ]
+          },
+          "conceptual-erd": {
+            "title": "Conceptual Entity Relationship Diagram",
+            "caption": "Initial 12-entity domain model connecting farms, trips, bookings, and fish orders",
+            "desc": "Early conceptual ERD capturing the core business entities—Farm, Varieties, Trip Destinations, Trips, Bookings, Accounts, Fish Orders, Fishes, Fish Packs, Order Details, and Medias—before payment and join tables expanded during implementation.",
+            "recap": [
+              "Bookings sits at the center with four foreign keys pointing to Accounts (Customer, Sales Staff, Consulting Staff, Delivery Staff)—a direct data-model reflection of the 4-staff handoff chain.",
+              "Separates individual Fishes from bundled Fish Packs via parallel order-detail tables (Fish Order Details and Fish Pack Order Details).",
+              "Left media associations and payment records simplified here before expanding in the physical PostgreSQL schema."
+            ]
+          },
+          "database-schema": {
+            "title": "Physical Database Schema (17 Tables)",
+            "caption": "PostgreSQL relational schema authored in dbdiagram.io with split payment & media join tables",
+            "desc": "The implemented 17-table PostgreSQL schema I designed and documented in the SRD—expanding the initial 12-entity ERD to support many-to-many farm varieties, media galleries, soft deletion, and dedicated trip vs. fish payment logs.",
+            "recap": [
+              "Expanded from 12 conceptual entities to 17 physical tables by adding join tables for farm varieties, fish/pack media galleries, and separate trip and fish payment records.",
+              "Added soft-delete flags across core tables to preserve booking and order history safely without breaking foreign-key chains.",
+              "Separating trip payments from fish order payments isolated the 100% tour checkout from the 50% deposit + 50% delivery-balance Koi payment flow."
+            ]
+          }
+        },
+        "documents": {
+          "specification": "Software Requirement Document (SRD)",
+          "presentation": "Final Presentation Deck",
+          "tracking": "36-Screen Project Tracking Matrix"
+        },
+        "documentFiles": {
+          "srd-document": {
+            "title": "KOS Japan — Software Requirement Document (SRD)",
+            "desc": "Full exported SRD covering Record of Changes, 12-step Business Process, 28 Screen Details, 6-actor Authorization Matrix, ERD, State Transition, Functional Specs, and 17-table Physical DB Design."
+          },
+          "presentation-deck": {
+            "title": "KOS Japan — Final Presentation Slides (18 Slides)",
+            "desc": "Course presentation deck detailing the problem statement, Spring Boot + React + PostgreSQL + PayPal + AWS architecture, 5 role-based demo scenarios, outcomes, and acknowledged limitations."
+          },
+          "project-tracking": {
+            "title": "KOS Japan — 36-Screen Tracking & Ownership Matrix",
+            "desc": "Converted from the original project tracking spreadsheet showing all 36 screens across 6 actors, FE/BE ownership (highlighting my 13 backend screens), complexity, and final 34/36 completion status."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Weeks 1–2 · Aug – Mid Sep",
+            "title": "Kickoff, 6-actor scope lock & workflow modeling",
+            "summary": "Formed our 5-member team for our first full-stack project, defined the Japan Koi tour and fish ordering domain, mapped the 6-actor Context Diagram (logged Sep 10), and sketched the 12-step booking-to-delivery procedure.",
+            "tasks": [
+              "Defined the KOS Japan business scope covering custom Japan Koi farm tours, on-site Koi selection, staged payments, and delivery tracking.",
+              "Drafted the System Context Diagram (Sep 10) and broke down 36 screens across Guest, Customer, Manager, Sales Staff, Consulting Staff, and Delivery Staff in the tracking sheet.",
+              "Divided the team into 3 Frontend developers (React) and 2 Backend developers (Java Spring Boot + PostgreSQL), assigning me the Fish Order, Koi Detail, Payment, User Profile, and Delivery backend domains."
+            ],
+            "problem": "Starting our very first team project without prior product-design experience, we assumed more roles meant a more 'complete' enterprise system—locking in 6 actors and 4 manual Manager gates before validating whether a 5-person student team actually needed that many handoffs.",
+            "decision": "Committed to the full 6-actor breakdown and divided the 36 screens cleanly across the 5 members so everyone could start building right away—a decision that kept us busy coding, but quietly baked operational friction into the entire 10-week term.",
+            "media": {
+              "context-diagram": {
+                "title": "Weeks 1–2 · 6-Actor System Context Diagram"
+              },
+              "business-process": {
+                "title": "Weeks 1–2 · 12-Step Business Process & 4 Manager Gates"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Weeks 3–4 · Late Sep",
+            "title": "17-table PostgreSQL schema, Spring Boot foundation & request/farm modules",
+            "summary": "Translated the initial 12-entity ERD into a working 17-table PostgreSQL schema, scaffolded the Spring Boot REST API and React client, and brought early Farm Management and Customer Trip Request screens online (earliest live test records logged Sep 15–25).",
+            "tasks": [
+              "Expanded the conceptual ERD into a 17-table physical database schema adding join tables for farm varieties and media galleries, soft-delete flags, and separate trip and fish payment tables.",
+              "Established the Spring Boot Controller → Service → Repository layered backend connected to PostgreSQL alongside authentication and account roles.",
+              "Delivered initial Koi Farm & Variety CRUD screens for Manager and the Customer Koi Farm Trip Request form, with early seed/test booking entries appearing from Sep 15–25."
+            ],
+            "problem": "Because every booking had to track four different account foreign keys (customer, sales, consulting, and delivery staff) plus separate trip and fish payments, the database schema grew complex quickly before the UI had even stabilized.",
+            "decision": "Standardized soft deletes and split trip payments from fish order payments early so my Fish Order and PayPal services could evolve independently from the Trip/Booking backend track.",
+            "media": {
+              "database-schema": {
+                "title": "Weeks 3–4 · 17-Table PostgreSQL Physical Schema"
+              },
+              "ui-trip-request": {
+                "title": "Weeks 3–4 · Customer Koi Farm Trip Request Screen"
+              },
+              "ui-farm-management": {
+                "title": "Weeks 3–4 · Manager Add New Farm & Farm List View"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Weeks 5–6 · Early – Mid Oct",
+            "title": "Manager assignment chain, Sales trip builder & Customer tracking UI",
+            "summary": "Built and integrated the middle of the 12-step pipeline—Manager's Requested Tours assignment, Sales Staff's Customer Booking Management & trip quoting, and Customer's My Trip / My Koi status views—reaching heavy live integration testing across Oct 15–17.",
+            "tasks": [
+              "Integrated Manager's Requested Tours assignment and Quote Review flows with Sales Staff's Customer Booking Management and trip/destination editors.",
+              "Built backend endpoints for Customer's Detail Koi Fish specs and User Detail profile management (the two screens rated Complex on my track).",
+              "Ran multi-role integration tests across Oct 15–17 verifying all booking status filters across My Trip and My Koi."
+            ],
+            "problem": "Testing a single end-to-end trip forced us to log in and out across Customer, Manager, Sales Staff, Manager again, and Customer again—yet because we were deep in fixing bugs and wiring endpoints, none of the 5 of us stepped back to notice that we were pouring hours into unnecessary handoff screens.",
+            "decision": "Kept pushing forward through the 36-screen checklist to keep frontend and backend tracks synced—delivering working multi-role status synchronization while absorbing the manual testing overhead as 'just how the project works.'",
+            "media": {
+              "ui-requested-tours": {
+                "title": "Weeks 5–6 · Manager Requested Tours & Sales Assignment"
+              },
+              "ui-booking-management": {
+                "title": "Weeks 5–6 · Sales Staff Customer Booking Management"
+              },
+              "ui-my-trip": {
+                "title": "Weeks 5–6 · Customer My Trip Status Filters"
+              },
+              "ui-my-koi": {
+                "title": "Weeks 5–6 · Customer My Koi Order Status List"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Weeks 7–8 · Late Oct",
+            "title": "Fish Orders, 3-stage PayPal payments, Delivery workflow & SRD sprint",
+            "summary": "Completed the Consulting Staff Fish Order module, wired PayPal checkout across all three payment stages, brought the Delivery Staff Order Prepare dashboard online (Oct 22–26), and closed a 6-day SRD documentation sprint (Oct 22–27).",
+            "tasks": [
+              "Implemented backend APIs for Consulting Dashboard, Fish Orders List, Create Fish Order, and Add Fish / Fish Pack to Fish Order, including cash-deposit status toggles.",
+              "Built the 3-stage PayPal payment flows (100% trip checkout, 50% Koi deposit, and 100% remaining balance) and Delivery Staff's Order Prepare & completion endpoints.",
+              "Executed an intensive Oct 22–27 SRD sprint across the team—where I documented the 17-table Database Schema and field-level Table Details on Oct 26 alongside the finalized Business Process, Screen Flow, and ERD."
+            ],
+            "problem": "Because our team stayed in 'code first' mode for six weeks after logging the initial Context Diagram on Sep 10, almost the entire SRD had to be written in a compressed late-October sprint—while synchronizing cash vs. PayPal payment states across Consulting and Delivery Staff remained error-prone.",
+            "decision": "Prioritized locking down the core Fish Order, PayPal, and Delivery Staff flows first so live screenshots and real database tables fed directly into the Oct 26–27 SRD tables rather than documenting speculative designs.",
+            "media": {
+              "ui-fish-orders": {
+                "title": "Weeks 7–8 · Consulting Staff Fish Order List & Add Koi"
+              },
+              "ui-delivery-prepare": {
+                "title": "Weeks 7–8 · Delivery Staff Order Prepare Dashboard"
+              },
+              "state-transition": {
+                "title": "Weeks 7–8 · 7-State Booking Transition Flow"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Weeks 9–10 · Late Oct – Nov",
+            "title": "AWS deployment, 34/36 scope wrap-up & final presentation",
+            "summary": "Containerized and deployed KOS Japan to AWS (EC2, RDS, S3, Docker), reconciled final tracking at 34 of 36 screens complete, and delivered our 18-slide final presentation covering all 5 role-based demo scenarios and honest project limitations.",
+            "tasks": [
+              "Deployed the Spring Boot backend, PostgreSQL database, media storage, and React client on AWS (EC2, RDS, S3 Bucket) using Docker.",
+              "Finalized the 36-screen tracking matrix with 34 screens completed—including all 13 of my backend screens—while honestly leaving Guest Homepage (in progress) and Koi Review (not started) unfinished under the 10-week cutoff.",
+              "Presented the 5 end-to-end actor scenarios, architecture stack, GitHub deliverable, and explicit limitations (no live Delivery Map tracking, PayPal-only without VNPay/MoMo) at final defense."
+            ],
+            "problem": "Spending so much of our 10-week budget implementing 12 Manager screens and 4 staff-to-staff handoffs starved time from customer-facing discovery features (Guest Homepage, Koi Review) and post-MVP enhancements like Delivery Maps and local payment gateways.",
+            "decision": "Chose to ship and deploy the complete 5-role transactional core cleanly on AWS rather than half-building extra payment gateways or map tracking, and documented every remaining gap transparently in the final slides.",
+            "media": {
+              "screen-flow": {
+                "title": "Weeks 9–10 · Complete Application Screen Flow"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "KOS Japan was my first real team software project, and its imperfections taught me lessons that a polished, textbook-clean project never could:"
+        ],
+        "conclusionPoints": [
+          "Tunnel vision inside a 5-person team is real: we spent dozens of hours building 6 actors, 12 process steps, 4 manual Manager gates, and 36 screens without once stopping to ask whether cutting or merging roles (like combining Sales & Consulting or removing redundant Manager handoffs) would make the product dramatically better.",
+          "Process complexity has a hidden engineering tax: every extra actor multiplied database foreign keys, status transitions, UI tables, and multi-account test cycles—directly eating the time we needed for Guest Homepage, Koi Review, and Delivery Maps.",
+          "Code-first creates a documentation debt: leaving six weeks between our Sep 10 Context Diagram and our Oct 22–27 SRD sprint taught me why defining architecture and business rules upfront—the exact habit I brought into Linkify and Evidence Pilot—prevents rework.",
+          "Shipping beats perfection: despite an over-engineered workflow and first-project rough edges, our team still delivered 34/36 screens, integrated real PayPal staged payments, and deployed Spring Boot + React + PostgreSQL on AWS with Docker—a milestone I am genuinely proud to keep visible."
+        ],
+        "note": [
+          "KOS Japan is intentionally preserved in this portfolio with its first-project flaws on full display—the over-segmented 6-actor workflow, the 4-gate Manager bottleneck, and the honest 34/36 completion matrix.",
+          "Seeing how five of us worked hours on an unnecessarily complicated process without noticing how much simpler it could have been is the exact turning point that shaped how I scope roles, trim procedures, and design cleaner systems in every project that followed.",
+          "The public GitHub repository, the full exported Software Requirement Document (with all 15 diagrams and UI screenshots), the 18-slide presentation deck, and the converted 36-screen tracking matrix are archived here for review."
+        ]
+      }
+    }
+  },
+  "updates": {
+    "back": "Back to updates",
+    "readMore": "Read update",
+    "entries": "{n} entries",
+    "empty": "No updates yet — check back soon.",
+    "category": "Category",
+    "role": "Scope & role",
+    "stack": "Tech stack",
+    "repository": "Repository",
+    "zoomTip": "Click any image to zoom",
+    "categories": {
+      "skill": "Skill Expansion",
+      "activity": "Activity",
+      "milestone": "Milestone"
+    },
+    "sections": {
+      "tldr": "Skill Signal · TL;DR",
+      "overview": "Context & Goal",
+      "built": "What I Built & Owned",
+      "highlights": "Engineering Highlights",
+      "walkthrough": "Visual Walkthrough",
+      "code": "Key Source Files",
+      "takeaway": "Transferable Takeaway"
+    },
+    "codeViewer": {
+      "lines": "{n} lines",
+      "copy": "Copy",
+      "copied": "Copied",
+      "raw": "Raw",
+      "loading": "Loading source…",
+      "error": "Unable to load this source file."
+    },
+    "items": {
+      "android-semizalo": {
+        "title": "Native Android Group Chat Prototype",
+        "frameCaption": "Android · Group Timeline",
+        "description": "Built a multi-screen Android (Java + SQLite) group-chat app with atomic DAO transactions, foreign-key cascades, and off-main-thread execution inside a 3-hour practical exam.",
+        "role": "Individual · End-to-end Android implementation",
+        "tldr": "Demonstrates that my backend engineering habits—layered packaging, relational schema integrity, atomic transactions, and explicit concurrency control—transfer cleanly to Native Mobile development even under a strict 3-hour exam clock.",
+        "body": [
+          "This native Android group-chat prototype was built, tested on an Android emulator, and submitted end-to-end within a 3-hour Practical Exam for Mobile Programming (PRM392). The prompt modeled a lightweight Zalo-style group chat workflow: creating groups, adding contacts on the fly, tracking membership event timelines, and viewing or leaving groups.",
+          "Rather than rushing all logic into a single screen, I structured the app around the same separation of concerns I use in Java/Spring Boot backends—keeping SQLite access, DTO projections, background threading, and Android UI components cleanly decoupled."
+        ],
+        "built": [
+          "4-screen navigation flow: Chats dashboard, Create Group with member selection, Event Log Timeline, and Group Details with a Leave Group action.",
+          "Inline 'New Contact' modal dialog letting users create a contact with name, phone number, and avatar photo without leaving the group creation flow.",
+          "Relational 4-table SQLite schema (users, groups, members, and event logs) with automatic first-run transactional seeding.",
+          "Zalo-inspired pill event timeline automatically logging member join and leave events in chronological order."
+        ],
+        "highlights": [
+          "Layered Architecture: Organized into 6 packages (adapters, database, dtos, models, ui, utils) rather than monolithic Activity code.",
+          "Atomic SQLite Transactions: Enabled SQLite foreign keys with cascade deletes and wrapped multi-table mutations (creating or leaving a group) in atomic transaction blocks so membership and audit logs never drift.",
+          "Off-Main-Thread Concurrency: Built a thread-safe shared executor (single-thread disk I/O paired with a main-thread callback dispatcher) so SQLite queries never block UI rendering.",
+          "Modern Media Handling: Used Android's permissionless Photo Picker and copied selected images into app-private storage so avatars persist reliably across sessions.",
+          "Relational JOIN DTOs: Projected multi-table INNER JOIN queries directly into dedicated UI DTOs paired with 4 RecyclerView adapters."
+        ],
+        "codeIntro": "Because this exam was built and submitted locally within the 3-hour test window (rather than hosted on GitHub), the core Java files are included directly below for inspection.",
+        "gallery": {
+          "architecture-java": {
+            "title": "Java Package Structure",
+            "caption": "Clean separation across UI screens, adapters, SQLite database access, DTOs, models, and background-threading utilities."
+          },
+          "architecture-res": {
+            "title": "Android Resource Structure",
+            "caption": "10 XML layouts, custom pill event drawable, toolbar menu, and dark-mode theme resources."
+          },
+          "screen-chats": {
+            "title": "Main Screen · Chats Dashboard",
+            "caption": "Group chat list ordered by newest creation time with a Floating Action Button to create new groups (Pixel 7 emulator)."
+          },
+          "screen-create": {
+            "title": "Create Group · Setup & Member Selection",
+            "caption": "Group icon picker, group name input, selectable member list, and an inline add-contact button for missing contacts."
+          },
+          "screen-dialog": {
+            "title": "New Contact Modal Dialog",
+            "caption": "Inline add-contact form with Photo Picker avatar support that inserts into SQLite and refreshes the member checklist."
+          },
+          "screen-timeline": {
+            "title": "Group Timeline · Event Log Stream",
+            "caption": "Chronological pill bubbles displaying member join and leave events via a JOIN query across event logs and users, plus a top-bar info menu."
+          },
+          "screen-detail": {
+            "title": "Group Details · Members & Leave Action",
+            "caption": "Lists active group members with presence status and executes an atomic transactional leave-group operation."
+          }
+        },
+        "takeaway": [
+          "Even in a 3-hour practice exam outside my primary web stack, defaulting to clean layering, explicit transactions, and background executors made debugging faster rather than slower—confirming that strong software fundamentals travel well across platforms."
+        ]
+      },
+      "unity-hero-adventure": {
+        "title": "Hero Adventure",
+        "subtitle": "2D Action Game in C# & Unity 6",
+        "frameCaption": "Unity 6 · 2D Combat",
+        "description": "Co-built a 5-stage 2D pixel-art action-platformer in Unity 6 (C#) across a 3-member team, owning core combat hitboxes, health/respawn loops, final boss design, and Firebase save/score integration.",
+        "role": "Project initializer, GDD author & core gameplay developer",
+        "tldr": "Validates hands-on C# OOP and component-based architecture outside web backends—stepping into Unity 6's real-time game loop, frame-synced 2D physics colliders, state-driven combat, and Firebase persistence.",
+        "body": [
+          "Hero Adventure is a 2D pixel-art melee action-platformer built in Unity 6 with C# by our 3-member team (T1MU) during Summer 2025. Players guide Hero Knight across five escalating levels—Dark Forest, Dungeon, Ancient Castle, World of the Deaths, and the final arena against Aegis—earning permanent stat buffs after each boss encounter.",
+          "While my main focus is Java/Spring Boot web development, building a real-time game pushed me to think in terms of component lifecycles, animation-driven physics, and responsive player feedback while coordinating Unity scenes over GitHub."
+        ],
+        "built": [
+          "Initialized the Unity 6 project, asset structure, and GitHub codebase, and authored/maintained the Game Design Document (GDD) across revisions (v1.0 → v1.2).",
+          "Built Level 1 (Dark Forest): player melee combat (sword attacks, cooldown shield block, jump/roll, plus ground and wall sensors) and two enemy archetypes.",
+          "Engineered frame-accurate combat detection using a keyframed melee attack collider attached to attack animation clips alongside a shared damage and hit-flash system.",
+          "Implemented core UI and loop systems: player health HUD, Game Over screen, per-level full-health respawn, and Firebase save/leaderboard scoring.",
+          "Designed and built Level 5 (Final Boss — Aegis) featuring 2 distinct behavioral phases and a score formula weighted by fight duration, attempt count, and remaining HP."
+        ],
+        "highlights": [
+          "C# Component Architecture: Applied C# OOP and Unity MonoBehaviour scripts across modular player, enemy, hitbox, and UI prefabs.",
+          "Frame-Synced Hitbox Colliders: Keyframed attack-collider position and activation directly inside sword-swing animation frames so melee hit windows match the visual arc.",
+          "Bidirectional Combat Contract: Shared damage handling across both player and enemy scripts to trigger health reduction, hit-flash visual feedback, and hurt/death states consistently.",
+          "State & Persistence Design: Combined a 2-phase boss encounter with persistent cross-level buffs and Firebase score/buff storage."
+        ],
+        "gallery": {
+          "hitbox-timeline": {
+            "title": "Unity Editor · Keyframed Attack Hitbox",
+            "caption": "Attack animation timeline syncing melee collider position and active state per frame alongside ground and wall sensors."
+          },
+          "hit-feedback": {
+            "title": "Combat Mechanics · Damage & Hit Flash",
+            "caption": "Close-up of melee collider overlap triggering enemy hit-flash visual feedback and hurt animation."
+          },
+          "level-dungeon": {
+            "title": "Level 2 · Dungeon Environment",
+            "caption": "Underground cavern stage introducing Skeleton enemies and the Stage 2 Dragon boss after the first permanent buff unlock."
+          },
+          "level-hell": {
+            "title": "Level 4 · World of the Deaths Backdrop",
+            "caption": "Apocalyptic gothic fortress environment leading up to the Fire Lord Demon encounter."
+          },
+          "boss-aegis": {
+            "title": "Level 5 · Final Boss Aegis",
+            "caption": "Multi-phase final encounter scored by completion time, retry count, and remaining hero health."
+          },
+          "boss-phases": {
+            "title": "Aegis · Phase Transition & Attack Visuals",
+            "caption": "Phase-driven boss attack state designed with distinct movement and timing mechanics."
+          }
+        },
+        "takeaway": [
+          "Working in C# and Unity 6 sharpened my intuition for real-time state management and event-driven lifecycles, while proving I can ramp up on an unfamiliar language and engine quickly enough to lead setup and core mechanics for a team."
+        ]
+      }
+    }
+  }
+}

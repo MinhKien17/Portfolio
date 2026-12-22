@@ -1,0 +1,130 @@
+package com.example.pe_semizaloapp.ui;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.pe_semizaloapp.R;
+import com.example.pe_semizaloapp.adapters.MemberAdapter;
+import com.example.pe_semizaloapp.database.ManagerDAO;
+import com.example.pe_semizaloapp.models.User;
+import com.example.pe_semizaloapp.utils.AppExecutors;
+
+import java.util.List;
+
+public class GroupDetailActivity extends AppCompatActivity {
+    private long currentGroupId = -1;
+    private final long currentUserId = 1; 
+    private ManagerDAO managerDao;
+    private MemberAdapter memberAdapter;
+    private RecyclerView recyclerViewMembers;
+    private Button btnLeaveGroup;
+    private TextView textGroupName;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_group_detail);
+
+        // 1. Unpack the Intent
+        currentGroupId = getIntent().getLongExtra("EXTRA_GROUP_ID", -1);
+
+        if (currentGroupId == -1) {
+            android.widget.Toast.makeText(this, "System Error: Lost Group ID", android.widget.Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        // 2. Initialize Architecture
+        initViews();
+        setupRecyclerView();
+
+        managerDao = new ManagerDAO(this);
+        managerDao.open();
+
+        setupListeners();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadGroupMembers();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (managerDao != null) {
+            managerDao.close();
+        }
+    }
+
+    private void initViews() {
+        recyclerViewMembers = findViewById(R.id.recycler_view_members);
+        btnLeaveGroup = findViewById(R.id.btn_leave_group);
+        textGroupName = findViewById(R.id.text_group_name);
+    }
+
+    private void setupRecyclerView() {
+        memberAdapter = new MemberAdapter();
+        recyclerViewMembers.setLayoutManager(new LinearLayoutManager(this));
+        recyclerViewMembers.setAdapter(memberAdapter);
+    }
+
+    private void setupListeners() {
+        btnLeaveGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                executeLeaveGroupAction();
+            }
+        });
+    }
+
+    // --- The Concurrency Bridge: Read Data ---
+    private void loadGroupMembers() {
+        AppExecutors.getInstance().diskIO().execute(new Runnable() {
+            @Override
+            public void run() {
+                List<User> members = managerDao.getUsersInGroup(currentGroupId);
+
+                AppExecutors.getInstance().mainThread().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        memberAdapter.setUsers(members);
+                    }
+                });
+            }
+        });
+    }
+
+    // --- The Concurrency Bridge: Write Data ---
+    private void executeLeaveGroupAction() {
+        btnLeaveGroup.setEnabled(false);
+
+        AppExecutors.getInstance().diskIO().execute(new Runnable() {
+            @Override
+            public void run() {
+                boolean success = managerDao.leaveGroup(currentGroupId, currentUserId);
+
+                AppExecutors.getInstance().mainThread().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        btnLeaveGroup.setEnabled(true);
+                        if (success) {
+                            android.widget.Toast.makeText(GroupDetailActivity.this, "Left the group", android.widget.Toast.LENGTH_SHORT).show();
+                            finish();
+                        } else {
+                            android.widget.Toast.makeText(GroupDetailActivity.this, "Error leaving group", android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+            }
+        });
+    }
+}

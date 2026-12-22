@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KOS Japan · Project Tracking &amp; Screen Matrix</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0 auto;
+        padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem;
+        max-width: 1040px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #1f2937;
+        background: #ffffff;
+      }
+      h1 { font-size: 1.5rem; margin: 0 0 0.35rem; }
+      h2 {
+        font-size: 1.1rem;
+        margin: 1.75rem 0 0.65rem;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      p { margin: 0.4rem 0 0.75rem; }
+      .meta { color: #6b7280; font-size: 13px; margin-bottom: 1.25rem; }
+      ul { margin: 0.35rem 0 0.75rem; padding-left: 1.25rem; }
+      li { margin: 0.25rem 0; }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0 1.25rem;
+      }
+      .stat {
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 0.75rem 0.9rem;
+        background: #f9fafb;
+      }
+      .stat strong { display: block; font-size: 1.25rem; color: #111827; }
+      .stat span { font-size: 12px; color: #6b7280; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0.75rem 0 1.25rem;
+        font-size: 13px;
+      }
+      th, td {
+        border: 1px solid #d1d5db;
+        padding: 0.45rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th { background: #f3f4f6; font-weight: 600; }
+      tr.owned { background: #f0fdfa; }
+      .badge {
+        display: inline-block;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .done { background: #dcfce7; color: #166534; }
+      .doing { background: #fef3c7; color: #92400e; }
+      .todo { background: #fee2e2; color: #991b1b; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        background: #f3f4f6;
+        padding: 0.1rem 0.3rem;
+        border-radius: 3px;
+      }
+      a { color: #0f766e; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <h1>KOS Japan · Project Tracking &amp; 36-Screen Matrix</h1>
+    <p class="meta">
+      Converted from <code>Template1_Project Tracking.xlsx</code> (FPT University · Fall 2024 · Aug–Nov 2024).
+      Rows highlighted in soft teal indicate screens where <strong>Đoàn Minh Kiên</strong> owned the Backend implementation.
+    </p>
+
+    <h2>1. Team &amp; Project Summary</h2>
+    <ul>
+      <li><strong>Project:</strong> KOS Japan — Koi Ordering System in Japan (First Team Software Project)</li>
+      <li><strong>Term:</strong> 10 weeks · August – November 2024 (FPT University, Ho Chi Minh City)</li>
+      <li><strong>Instructor:</strong> Đỗ Tấn Nhàn</li>
+      <li><strong>Tech Stack:</strong> Java Spring Boot, ReactJS, PostgreSQL, PayPal, AWS (EC2, RDS, S3), Docker</li>
+      <li><strong>Repository:</strong> <a href="https://github.com/anhnhse173545/KOSJapan" target="_blank" rel="noreferrer">https://github.com/anhnhse173545/KOSJapan</a></li>
+    </ul>
+
+    <div class="stats">
+      <div class="stat"><strong>36</strong><span>Total tracked screens</span></div>
+      <div class="stat"><strong>34 / 1 / 1</strong><span>Done / Doing / To Do</span></div>
+      <div class="stat"><strong>6 Actors</strong><span>Guest + 5 auth roles</span></div>
+      <div class="stat"><strong>13 / 36</strong><span>Minh Kiên BE ownership</span></div>
+    </div>
+
+    <h2>2. Team Roster (5 Members)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Full Name</th>
+          <th>Student ID</th>
+          <th>Primary Track / Contribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Nguyễn Hoàng Anh</td>
+          <td><code>SE173545</code></td>
+          <td><strong>Team Leader</strong> · Frontend (Manager, Sales, Delivery UI) &amp; Context Diagram</td>
+        </tr>
+        <tr class="owned">
+          <td>2</td>
+          <td><strong>Đoàn Minh Kiên</strong></td>
+          <td><code>SE170383</code></td>
+          <td><strong>Backend (Java Spring Boot)</strong> · 13 screens (Fish Orders, Koi Details, PayPal Payments, User Profile, Delivery) &amp; 17-table DB Schema</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Vũ Thái Anh</td>
+          <td><code>SE161164</code></td>
+          <td>Frontend (Consulting Staff UI) &amp; SRD Overview / Business Process / Screen Flow</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Nguyễn Trí Hoàng Thân</td>
+          <td><code>SE183895</code></td>
+          <td>Backend (Java Spring Boot) · Auth, Bookings, Trips, Farms, Varieties &amp; Conceptual ERD</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Nguyễn Hoàng Minh</td>
+          <td><code>SE180474</code></td>
+          <td>Frontend (Guest, Customer &amp; Manager Assignment UI)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Screen Distribution by Actor (Scope Footprint)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Actor</th>
+          <th>Screens</th>
+          <th>Notes on Workflow Load</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Manager</td>
+          <td>12</td>
+          <td>Acts as a manual gatekeeper 4 separate times per order (Sales assignment, Quote approval/redo, Consulting assignment, Delivery assignment) plus Farm &amp; Variety CRUD.</td>
+        </tr>
+        <tr>
+          <td>Customer</td>
+          <td>10 (+2 shared)</td>
+          <td>Browsing, Trip Request, Booking/Koi Details, and 3 separate payment screens (Trip 100%, Koi 50% deposit, Koi 100%).</td>
+        </tr>
+        <tr>
+          <td>Consulting Staff</td>
+          <td>6 (+2 shared)</td>
+          <td>Dashboard, Tour List, Booking Details, Fish Orders List, Create Fish Order, Add Fish/Fish Pack.</td>
+        </tr>
+        <tr>
+          <td>Sales Staff</td>
+          <td>4 (+2 shared)</td>
+          <td>Booking Management, Booking View, Create/Edit Trip, Create/Edit Trip Destination.</td>
+        </tr>
+        <tr>
+          <td>Delivery Staff</td>
+          <td>2 (+2 shared)</td>
+          <td>Delivery Fish Orders List &amp; Order Details / completion.</td>
+        </tr>
+        <tr>
+          <td>Guest</td>
+          <td>1</td>
+          <td>Public homepage (remained <em>Doing</em> at term end; Koi Review remained <em>To Do</em>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Full Screen &amp; Function Tracking Sheet (36 Items)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Screen / Function</th>
+          <th>Feature</th>
+          <th>Actor</th>
+          <th>Description</th>
+          <th>Complexity</th>
+          <th>In Charge</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="owned">
+          <td>1</td>
+          <td>Consulting Dashboard</td>
+          <td>Consulting Dashboard</td>
+          <td>Consulting Staff</td>
+          <td>Order statistics dashboard displaying Total Orders.</td>
+          <td>Simple</td>
+          <td>FE: Thái Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Customer Tour List</td>
+          <td>List Tour</td>
+          <td>Consulting Staff</td>
+          <td>Lists trips Consulting Staff is leading with details and controls to edit Booking Status and Trip Status.</td>
+          <td>Simple</td>
+          <td>FE: Thái Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Booking Details</td>
+          <td>Booking Details</td>
+          <td>Consulting Staff</td>
+          <td>Full trip details page showing General Information, Trip Information, and Trip Destinations; exportable to PDF for itinerary viewing.</td>
+          <td>Medium</td>
+          <td>FE: Thái Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>4</td>
+          <td>Fish Orders List</td>
+          <td>Fish Orders List</td>
+          <td>Consulting Staff</td>
+          <td>Lists created Fish Orders with shipping address, purchased Fish and Fish Packs, delete controls, and status update to Deposited for cash payments.</td>
+          <td>Medium</td>
+          <td>FE: Thái Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>5</td>
+          <td>Add Fish Orders</td>
+          <td>Add Fish Orders</td>
+          <td>Consulting Staff</td>
+          <td>Creates a Fish Order linked to the active Farm, Booking, and customer delivery address.</td>
+          <td>Simple</td>
+          <td>FE: Thái Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>6</td>
+          <td>Add Fish or Fish Pack to Fish Order</td>
+          <td>Add Fish and Fish Pack</td>
+          <td>Consulting Staff</td>
+          <td>Adds individual Koi Fish or Fish Packs with price and attributes into an existing Fish Order.</td>
+          <td>Simple</td>
+          <td>FE: Thái Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Home page for guest user</td>
+          <td>Home page</td>
+          <td>Guest</td>
+          <td>Landing overview highlighting available Koi varieties, guidance info, and Explore Koi / Log In calls to action.</td>
+          <td>Simple</td>
+          <td>Hoàng Minh</td>
+          <td><span class="badge doing">Doing</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Login</td>
+          <td>Login</td>
+          <td>Customer, Sales Staff, Consulting Staff, Delivery Staff</td>
+          <td>Login screen with phone and password fields for role-based system entry.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Register</td>
+          <td>Register</td>
+          <td>Customer</td>
+          <td>Account registration with name, phone, email, and password fields.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Koi review</td>
+          <td>Review Koi Fish in Japan</td>
+          <td>Customer</td>
+          <td>Detailed Koi variety guide covering characteristics, colors, patterns, sizes, imagery, and care tips.</td>
+          <td>Simple</td>
+          <td>Hoàng Minh</td>
+          <td><span class="badge todo">To Do</span></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Booking A Trip</td>
+          <td>Request a Japan Trip to buy Koi Fish</td>
+          <td>Customer</td>
+          <td>Custom Japan Koi farm trip request form for travel dates, preferences, and itinerary planning.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>12</td>
+          <td>Detail Koi Fish</td>
+          <td>Details about Koi Fish customer bought</td>
+          <td>Customer</td>
+          <td>Displays specifications of purchased Koi fish including size, length, weight, color patterns, age, health indicators, and price.</td>
+          <td>Complex</td>
+          <td>FE: Hoàng Minh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>Trip Requested Page</td>
+          <td>See the request of the customer</td>
+          <td>Customer</td>
+          <td>Confirms requested trip details, destinations, dates, itinerary, status, and modification/cancellation options.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>14</td>
+          <td>Pay Trip</td>
+          <td>Pay 100% trip</td>
+          <td>Customer</td>
+          <td>Full trip payment screen summarizing trip details and total cost, processed via PayPal with confirmation.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>15</td>
+          <td>Pay koi 50%</td>
+          <td>Customer pay 50% of koi fish / farm</td>
+          <td>Customer</td>
+          <td>50% deposit payment flow for Koi purchases, showing selected Koi summary, fees, and remaining balance steps.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>16</td>
+          <td>Pay koi Full</td>
+          <td>Customer pay 100% of koi fish / farm</td>
+          <td>Customer</td>
+          <td>Full (100%) payment flow for Koi fish orders with summary, total price, and delivery next-step confirmation.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td>Detail Trip</td>
+          <td>Detail Trip</td>
+          <td>Customer</td>
+          <td>Detailed trip itinerary overview including destinations, dates, accommodations, planned activities, and special requests.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>18</td>
+          <td>User Detail</td>
+          <td>User Detail</td>
+          <td>Customer, Sales Staff, Consulting Staff, Delivery Staff</td>
+          <td>Account profile page for viewing and updating personal info (name, email, phone, role) and changing passwords.</td>
+          <td>Complex</td>
+          <td>FE: Hoàng Minh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td>Sales Staff Assignment</td>
+          <td>View Booking</td>
+          <td>Manager</td>
+          <td>Lists requested bookings so the Manager can assign a Sales Staff member.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td>Requested Booking Details</td>
+          <td>View Booking</td>
+          <td>Manager</td>
+          <td>Expandable detail view showing requested booking details, Customer info, and assigned Sales Staff info.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td>Quote Review</td>
+          <td>View Booking</td>
+          <td>Manager</td>
+          <td>Lists Sales Staff trip quotes awaiting Manager approval.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td>Quote Review Details</td>
+          <td>View Booking, Trip, Trip Destinations</td>
+          <td>Manager</td>
+          <td>Expandable quote details with actions to approve/reject and change booking and trip statuses.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td>Consulting Staff Assignment</td>
+          <td>View Booking, Trip, Trip Destinations</td>
+          <td>Manager</td>
+          <td>Lists all Paid Bookings so the Manager can assign a Consulting Staff guide.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td>Paid Booking Details</td>
+          <td>View Booking, Trip, Trip Destinations</td>
+          <td>Manager</td>
+          <td>Expandable view of Paid Booking, Trips, Trip Destinations, Customer info, and Consulting Staff info.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td>Delivery Staff Assignment</td>
+          <td>View Bookings, Fish Order</td>
+          <td>Manager</td>
+          <td>Lists bookings with prepared Fish Orders so the Manager can assign a Delivery Staff member.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Minh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>26</td>
+          <td>Delivery Details</td>
+          <td>View Bookings, Fish Order</td>
+          <td>Manager</td>
+          <td>Expandable view displaying Fish Order Details linked to a booking for delivery assignment.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>27</td>
+          <td>Koi Farm List View</td>
+          <td>View Koi Farm</td>
+          <td>Manager</td>
+          <td>Lists all Koi farms registered in the application.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td>Koi Trip List View</td>
+          <td>View Koi Trip</td>
+          <td>Manager</td>
+          <td>Lists scheduled Koi farm trips with dates, destinations, participating customers, and status management.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>29</td>
+          <td>Add New Farm View</td>
+          <td>Create Koi Farm</td>
+          <td>Manager</td>
+          <td>Form to add a new Koi farm with name, description, image, and validation.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td>Add New Varieties View</td>
+          <td>Create Koi Varieties</td>
+          <td>Manager</td>
+          <td>Form to add new Koi varieties with name, description, image, and validation.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>31</td>
+          <td>Customer Booking Management</td>
+          <td>View Booking</td>
+          <td>Sales Staff</td>
+          <td>Management table for Sales Staff to view assigned customer bookings.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>32</td>
+          <td>Customer Booking View</td>
+          <td>View Booking, Trip, Trip Destinations</td>
+          <td>Sales Staff</td>
+          <td>Filterable customer booking list with detailed booking, trip, and destination views.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>33</td>
+          <td>Edit/Create Trip</td>
+          <td>Create Trip</td>
+          <td>Sales Staff</td>
+          <td>Creates or edits trip plans with destinations, dates, pricing, and save controls.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr>
+          <td>34</td>
+          <td>Edit/Create Trip Destination</td>
+          <td>Create Trip Destination</td>
+          <td>Sales Staff</td>
+          <td>Adds, edits, or deletes farm destinations inside a trip itinerary.</td>
+          <td>Medium</td>
+          <td>FE: Hoàng Anh<br />BE: Hoàng Thân</td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>35</td>
+          <td>Delivery Staff Fish Order</td>
+          <td>View Booking, Fish Orders</td>
+          <td>Delivery Staff</td>
+          <td>Lists fish orders assigned to Delivery Staff with status filters and delivery progress updates.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+        <tr class="owned">
+          <td>36</td>
+          <td>Delivery Staff Fish Order Details</td>
+          <td>View Booking, Fish Orders</td>
+          <td>Delivery Staff</td>
+          <td>Detailed view for each assigned fish order to verify items and mark the order completed upon delivery.</td>
+          <td>Simple</td>
+          <td>FE: Hoàng Anh<br /><strong>BE: Minh Kiên</strong></td>
+          <td><span class="badge done">Done</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

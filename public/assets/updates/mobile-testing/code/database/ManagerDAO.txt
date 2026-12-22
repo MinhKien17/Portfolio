@@ -1,0 +1,242 @@
+package com.example.pe_semizaloapp.database;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
+
+import com.example.pe_semizaloapp.dtos.EventLogDisplay;
+import com.example.pe_semizaloapp.models.Group;
+import com.example.pe_semizaloapp.models.User;
+import com.example.pe_semizaloapp.utils.Constants;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ManagerDAO {
+    private SQLiteDatabase db;
+    private final DatabaseHelper dbHelper;
+
+    public ManagerDAO(Context context) {
+        this.dbHelper = new DatabaseHelper(context);
+    }
+
+    public SQLiteDatabase getDatabase() {
+        return db;
+    }
+
+    public void open() {
+        db = dbHelper.getWritableDatabase();
+    }
+
+    public void close() {
+        dbHelper.close();
+    }
+
+    // --- 1. Core Actions (Transactions) ---
+    public boolean leaveGroup(long groupId, long userId) {
+        db.beginTransaction();
+        try {
+            // 1. Delete from Group Members
+            int rowsDeleted = db.delete(Constants.TABLE_GROUP_MEMBERS,
+                    Constants.COL_GROUP_ID + "=? AND " + Constants.COL_USER_ID + "=?",
+                    new String[]{String.valueOf(groupId), String.valueOf(userId)});
+
+            if (rowsDeleted == 0) throw new Exception("No member found to delete");
+
+            // 2. Insert into Event Logs
+            ContentValues logValues = new ContentValues();
+            logValues.put(Constants.COL_GROUP_ID, groupId);
+            logValues.put(Constants.COL_USER_ID, userId);
+            logValues.put(Constants.COL_LOG_ACTION_TYPE, "LEFT");
+            logValues.put(Constants.COL_LOG_TIMESTAMP, System.currentTimeMillis());
+
+            db.insert(Constants.TABLE_EVENT_LOGS, null, logValues);
+
+            db.setTransactionSuccessful();
+            return true;
+        } catch (Exception e) {
+            Log.e("ManagerDao", "Transaction failed: " + e.getMessage());
+            return false;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    // --- 3. CRUD related to GroupChat ---
+
+    public long insertUser(String name, String phone, String imageUri) {
+        ContentValues values = new ContentValues();
+        values.put(Constants.COL_USER_NAME, name);
+        values.put(Constants.COL_USER_PHONE, phone);
+        values.put(Constants.COL_USER_STATUS, "Online"); // Default status
+        values.put(Constants.COL_USER_IMAGE_URI, imageUri);
+
+        return db.insert(Constants.TABLE_USERS, null, values);
+    }
+
+    // CREATE: The All-or-Nothing Group Setup
+    public long createNewGroup(String groupName, String imageUri, long creatorId, List<Long> selectedUserIds) {
+        db.beginTransaction();
+        try {
+            long currentTime = System.currentTimeMillis();
+
+            // Step 1: Create the actual Group
+            ContentValues groupValues = new ContentValues();
+            groupValues.put(Constants.COL_GROUP_NAME, groupName);
+            groupValues.put(Constants.COL_GROUP_IMAGE_URI, imageUri);
+            groupValues.put(Constants.COL_GROUP_CREATED_AT, currentTime);
+
+            long newGroupId = db.insert(Constants.TABLE_GROUPS, null, groupValues);
+            if (newGroupId == -1) throw new Exception("Failed to insert into groups table");
+
+            // Step 2: Add the Creator as the ADMIN
+            insertMemberAndLog(newGroupId, creatorId, "ADMIN", currentTime);
+
+            // Step 3: Loop and add all selected users as regular MEMBERs
+            for (Long userId : selectedUserIds) {
+                insertMemberAndLog(newGroupId, userId, "MEMBER", currentTime);
+            }
+
+            db.setTransactionSuccessful();
+            return newGroupId; // Return the ID so the UI can immediately open the chat
+        } catch (Exception e) {
+            android.util.Log.e("ManagerDao", "FATAL TRANSACTION ERROR: Failed to create group", e);
+            return -1;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    // UPDATE: Modify Group Details
+    public boolean updateGroup(long groupId, String newName, String newImageUri) {
+        ContentValues values = new ContentValues();
+        values.put(Constants.COL_GROUP_NAME, newName);
+        values.put(Constants.COL_GROUP_IMAGE_URI, newImageUri);
+
+        int rowsAffected = db.update(Constants.TABLE_GROUPS, values,
+                Constants.COL_ID + "=?", new String[]{String.valueOf(groupId)});
+        return rowsAffected > 0;
+    }
+
+    // DELETE: Wipe the group (Cascade takes care of members and logs)
+    public boolean deleteGroup(long groupId) {
+        int rowsDeleted = db.delete(Constants.TABLE_GROUPS,
+                Constants.COL_ID + "=?", new String[]{String.valueOf(groupId)});
+        return rowsDeleted > 0;
+    }
+
+    // Code helper to keep the master transaction readable
+    private void insertMemberAndLog(long groupId, long userId, String role, long timestamp) throws Exception {
+        ContentValues memberValues = new ContentValues();
+        memberValues.put(Constants.COL_GROUP_ID, groupId);
+        memberValues.put(Constants.COL_USER_ID, userId);
+        memberValues.put(Constants.COL_MEMBER_ROLE, role);
+        if (db.insert(Constants.TABLE_GROUP_MEMBERS, null, memberValues) == -1) {
+            throw new Exception("Failed to insert member " + userId);
+        }
+
+        ContentValues logValues = new ContentValues();
+        logValues.put(Constants.COL_GROUP_ID, groupId);
+        logValues.put(Constants.COL_USER_ID, userId);
+        logValues.put(Constants.COL_LOG_ACTION_TYPE, "JOINED");
+        logValues.put(Constants.COL_LOG_TIMESTAMP, timestamp);
+        if (db.insert(Constants.TABLE_EVENT_LOGS, null, logValues) == -1) {
+            throw new Exception("Failed to insert log for user " + userId);
+        }
+    }
+
+    // --- 3. Data Retrieval ---
+    public List<User> getUsersInGroup(long groupId) {
+        List<User> users = new ArrayList<>();
+
+        // Relational JOIN query to get User data based on GroupMember junction
+        String query = "SELECT u.* FROM " + Constants.TABLE_USERS + " u " +
+                "INNER JOIN " + Constants.TABLE_GROUP_MEMBERS + " gm " +
+                "ON u." + Constants.COL_ID + " = gm." + Constants.COL_USER_ID + " " +
+                "WHERE gm." + Constants.COL_GROUP_ID + " = ?";
+
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(groupId)});
+
+        if (cursor.moveToFirst()) {
+            do {
+                User user = new User();
+                user.setId(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.COL_ID)));
+                user.setName(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_NAME)));
+                user.setStatus(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_STATUS)));
+                user.setImageUri(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_IMAGE_URI)));
+                users.add(user);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return users;
+    }
+
+    public List<EventLogDisplay> getEventLogsForGroup(long groupId) {
+        List<EventLogDisplay> logs = new ArrayList<>();
+
+        // The Relational JOIN: Merging the action log with the user's visual identity
+        String query = "SELECT u." + Constants.COL_USER_NAME + ", " +
+                "u." + Constants.COL_USER_IMAGE_URI + ", " +
+                "e." + Constants.COL_LOG_ACTION_TYPE + ", " +
+                "e." + Constants.COL_LOG_TIMESTAMP + " " +
+                "FROM " + Constants.TABLE_EVENT_LOGS + " e " +
+                "INNER JOIN " + Constants.TABLE_USERS + " u " +
+                "ON e." + Constants.COL_USER_ID + " = u." + Constants.COL_ID + " " +
+                "WHERE e." + Constants.COL_GROUP_ID + " = ? " +
+                "ORDER BY e." + Constants.COL_LOG_TIMESTAMP + " ASC"; // Oldest at top, newest at bottom
+
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(groupId)});
+
+        if (cursor.moveToFirst()) {
+            do {
+                String name = cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_NAME));
+                String imageUri = cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_IMAGE_URI));
+                String action = cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_LOG_ACTION_TYPE));
+                long timestamp = cursor.getLong(cursor.getColumnIndexOrThrow(Constants.COL_LOG_TIMESTAMP));
+
+                logs.add(new EventLogDisplay(name, imageUri, action, timestamp));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return logs;
+    }
+
+    public List<Group> getAllGroups() {
+        List<Group> groups = new ArrayList<>();
+        String query = "SELECT * FROM " + Constants.TABLE_GROUPS + " ORDER BY " + Constants.COL_GROUP_CREATED_AT + " DESC";
+        Cursor cursor = db.rawQuery(query, null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                Group group = new Group();
+                group.setId(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.COL_ID)));
+                group.setName(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_GROUP_NAME)));
+                group.setCreatedAt(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.COL_GROUP_CREATED_AT)));
+                group.setImageUri(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_GROUP_IMAGE_URI)));
+                groups.add(group);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return groups;
+    }
+
+    public List<User> getAllUsers() {
+        List<User> users = new ArrayList<>();
+        String query = "SELECT * FROM " + Constants.TABLE_USERS + " ORDER BY " + Constants.COL_USER_NAME + " ASC";
+        Cursor cursor = db.rawQuery(query, null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                User user = new User();
+                user.setId(cursor.getLong(cursor.getColumnIndexOrThrow(Constants.COL_ID)));
+                user.setName(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_NAME)));
+                user.setImageUri(cursor.getString(cursor.getColumnIndexOrThrow(Constants.COL_USER_IMAGE_URI)));
+                users.add(user);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return users;
+    }
+}

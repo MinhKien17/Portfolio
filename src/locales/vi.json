@@ -1,0 +1,1677 @@
+{
+  "meta": {
+    "title": "Đoàn Minh Kiên — Full-stack Developer",
+    "description": "Portfolio của Đoàn Minh Kiên: các dự án Full-stack, chứng chỉ chuyên môn và cập nhật học tập."
+  },
+  "loading": {
+    "ariaLabel": "Đang mở portfolio",
+    "eyebrow": "Portfolio / 2026",
+    "title": "Chào mừng đến với portfolio của mình",
+    "subtitle": "Đoàn Minh Kiên · Full-stack Developer",
+    "status": "Đang chuẩn bị"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "general": "Tổng quan",
+    "projects": "Dự án",
+    "updates": "Cập nhật",
+    "primary": "Điều hướng chính",
+    "skipToContent": "Chuyển đến nội dung chính",
+    "language": "Đổi ngôn ngữ"
+  },
+  "actions": {
+    "close": "Đóng",
+    "backToTop": "Lên đầu trang",
+    "scrollDown": "Cuộn xuống"
+  },
+  "profile": {
+    "name": "Đoàn Minh Kiên",
+    "role": "Full-stack Developer",
+    "status": "Sẵn sàng cho vị trí Intern & Junior",
+    "headline": "Java Backend Developer với nền tảng Database vững chắc.",
+    "bio": "Xây dựng ứng dụng web ổn định từ thiết kế cơ sở dữ liệu đến từng chi tiết giao diện. Hiện tập trung vào Backend Java/Spring Boot và Frontend React, chú trọng chuẩn hóa quy trình phức tạp thành hệ thống rõ ràng, có tài liệu đầy đủ.",
+    "snapshot": {
+      "eyebrow": "Tổng quan hồ sơ",
+      "stack": "Tech stack chính",
+      "cta": "Xem dự án nổi bật",
+      "portraitAlt": "Ảnh chân dung của {name}"
+    },
+    "resume": "Tải CV",
+    "socials": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "facts": {
+      "location": {
+        "label": "Địa điểm làm việc mong muốn",
+        "value": "TP.HCM hoặc Nha Trang"
+      },
+      "focus": {
+        "label": "Trọng tâm",
+        "value": "Backend & Full-stack Web"
+      },
+      "availability": {
+        "label": "Trạng thái",
+        "value": "Sẵn sàng cho vị trí Intern & Junior"
+      }
+    }
+  },
+  "home": {
+    "roles": "Full-stack / Backend / React",
+    "headline": "Xây dựng, phát triển và không ngừng tiến lên.",
+    "intro": "Full-stack Developer làm việc với Java/Spring Boot và React. Tập trung vào cấu trúc dữ liệu rõ ràng, giao diện trực quan và hệ thống dễ bảo trì, dễ bàn giao.",
+    "portraitAlt": "Ảnh chân dung của {name}",
+    "socialLabel": "Liên kết mạng xã hội",
+    "socials": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "latestProjects": {
+      "label": "Dự án gần đây",
+      "all": "Xem tất cả dự án"
+    },
+    "latestUpdate": {
+      "eyebrow": "Cập nhật mới nhất",
+      "stamp": "Đọc\nbài",
+      "counter": "Cập nhật {current} / {total}"
+    }
+  },
+  "certifications": {
+    "title": "Chứng chỉ",
+    "subtitle": "Các chứng chỉ đã hoàn thành, có thể xác thực và ứng dụng thực tế vào công việc.",
+    "prev": "Chứng chỉ trước",
+    "next": "Chứng chỉ tiếp theo",
+    "infoLabel": "Chi tiết về {title}",
+    "desc": "Nội dung chính",
+    "usage": "Ứng dụng & trải nghiệm thực tế",
+    "score": "Điểm tổng kết: {score}",
+    "viewCredential": "Xem chứng chỉ",
+    "zoomLabel": "Phóng to {title}",
+    "items": {
+      "ojt-fpt-software-2025": {
+        "title": "Thực tập doanh nghiệp (OJT) 2025",
+        "issuer": "FPT Software TP.HCM · Đại học FPT",
+        "desc": "Hoàn thành chương trình thực tập OJT tại FPT Software TP.HCM (01/2025 – 05/2025) với điểm tổng kết 9,2/10.",
+        "usage": "Áp dụng nền tảng kỹ thuật phần mềm vào môi trường doanh nghiệp thực tế, phối hợp theo quy trình nhóm, review code và đảm bảo tiến độ bàn giao."
+      },
+      "computer-communications": {
+        "title": "Computer Communications",
+        "issuer": "University of Colorado Colorado Springs · Coursera",
+        "desc": "Gồm 4 khóa học về kiến trúc mạng, giao thức LAN và Peer-to-Peer, chuyển mạch gói (packet switching) và TCP/IP.",
+        "usage": "Chọn cấu hình HTTP/HTTPS phù hợp khi deploy dự án lên DigitalOcean, đồng thời debug lỗi CORS và SSL/TLS certificate giữa Frontend với Backend. Lỗi CORS thường do cấu hình bảo mật, còn lỗi HTTPS đa phần do certificate hai phía không khớp."
+      },
+      "software-development-lifecycle": {
+        "title": "Software Development Lifecycle",
+        "issuer": "University of Minnesota · Coursera",
+        "desc": "Gồm 4 khóa học về phương pháp Agile, Lean và mô hình Waterfall, cùng quy trình phân tích requirement, thiết kế, testing và viết tài liệu.",
+        "usage": "Lập kế hoạch xuyên suốt từ phân tích yêu cầu đến kiểm thử, linh hoạt chọn Agile hoặc Waterfall tùy đặc thù dự án. Khi tài liệu yêu cầu đã rõ ràng, bám theo Waterfall thường gọn gàng hơn là gượng ép quy trình Agile."
+      },
+      "web-design-for-everybody": {
+        "title": "Web Design for Everybody: Basics of Web Development & Coding",
+        "issuer": "University of Michigan · Coursera",
+        "desc": "Gồm 5 khóa học về HTML5, CSS3, JavaScript, thiết kế Responsive và hoàn thiện đồ án portfolio đạt chuẩn Accessibility.",
+        "usage": "Tinh chỉnh layout và tương tác đến từng thành phần, đảm bảo giao diện responsive và đạt chuẩn accessibility. Phân cấp thông tin rõ ràng giúp người dùng nắm ngay chức năng từng nút, còn chi tiết bổ sung đặt gọn trong tooltip."
+      },
+      "project-management-principles-practices": {
+        "title": "Project Management Principles and Practices",
+        "issuer": "University of California, Irvine · Coursera",
+        "desc": "Gồm 4 khóa học về khởi tạo dự án, lập kế hoạch, quản lý ngân sách, tiến độ, rủi ro, quản lý thay đổi (change management) và dự án cuối khóa.",
+        "usage": "Khoanh vùng scope, ước lượng tiến độ và ngân sách, theo dõi rủi ro và kiểm soát rõ ràng các change request. Những yêu cầu tưởng như vô lý thường có nguyên nhân phía sau — kiên nhẫn lắng nghe sẽ tìm được phương án hài hòa."
+      },
+      "certnexus-ethical-emerging-technologist": {
+        "title": "CertNexus Certified Ethical Emerging Technologist",
+        "issuer": "CertNexus · Coursera",
+        "desc": "Gồm 6 khóa học về đạo đức công nghệ ứng dụng: sử dụng dữ liệu có trách nhiệm, quản trị rủi ro đạo đức và vận hành tổ chức dựa trên dữ liệu minh bạch. Không bao gồm kỳ thi CET-110.",
+        "usage": "Đặt ranh giới rõ ràng khi dùng AI hỗ trợ, luôn review kỹ output và giữ trách nhiệm cuối cùng trước khi release. Dùng file AGENTS.md với bộ quy tắc dự án cụ thể giúp giảm rõ rệt sai lệch từ AI; mình luôn đối chiếu lại trước khi chấp nhận."
+      },
+      "user-experience-research-design": {
+        "title": "User Experience Research and Design",
+        "issuer": "University of Michigan · Coursera",
+        "desc": "Gồm 6 khóa học về nguyên lý UX, nghiên cứu nhu cầu người dùng, đánh giá thiết kế, prototyping, UX research ở quy mô lớn và đồ án cuối khóa.",
+        "usage": "Rà soát luồng thao tác và thứ tự điều hướng bàn phím, giữ giao diện nhất quán, dễ đoán và tích hợp accessibility ngay từ đầu. Sự chỉn chu nằm ở chi tiết nhỏ: thứ tự focus rõ ràng hay phím mũi tên hoạt động mượt tốn ít công sức nhưng cải thiện trải nghiệm đáng kể."
+      }
+    },
+    "selectLabel": "Hiển thị {title}"
+  },
+  "skills": {
+    "title": "Kỹ năng",
+    "subtitle": "Những công cụ và công nghệ làm việc thường xuyên nhất.",
+    "cta": "Xem cách mình áp dụng vào dự án",
+    "items": {
+      "java": "Java",
+      "spring-boot": "Spring Boot",
+      "csharp": "C#",
+      "mysql": "MySQL",
+      "react": "React",
+      "nodejs": "Node.js",
+      "docker": "Docker",
+      "git": "Git",
+      "figma": "Figma",
+      "postgresql": "PostgreSQL",
+      "tailwind-css": "Tailwind CSS"
+    }
+  },
+  "sections": {
+    "projects": {
+      "title": "Dự án",
+      "subtitle": "Các dự án được xây dựng trong quá trình học tập, thực hành và phát triển bản thân."
+    },
+    "updates": {
+      "title": "Cập nhật",
+      "subtitle": "Ghi chú học tập, bài thực hành và những thử nghiệm mở rộng kỹ năng."
+    }
+  },
+  "projects": {
+    "viewDetails": "Xem chi tiết dự án",
+    "pagination": {
+      "label": "Phân trang dự án",
+      "prev": "Trang trước",
+      "next": "Trang tiếp theo",
+      "page": "Trang {n}"
+    },
+    "comparison": {
+      "label": "Quá trình phát triển dự án: Khởi đầu đến Hoàn thiện",
+      "beginning": "Khởi đầu",
+      "final": "Hoàn thiện",
+      "play": "Phát video xem trước",
+      "pause": "Tạm dừng video xem trước",
+      "expand": "Mở rộng {label}",
+      "modalLabel": "{title} — {label}"
+    },
+    "toc": {
+      "label": "Nội dung trang",
+      "overview": "Tổng quan & Tech Stack",
+      "requirements": "Yêu cầu",
+      "architecture": "Kiến trúc & Sơ đồ",
+      "documents": "Tài liệu dự án",
+      "timeline": "Tiến trình thực hiện dự án",
+      "conclusion": "Kết luận",
+      "note": "Ghi chú"
+    },
+    "architecture": {
+      "prev": "Sơ đồ trước",
+      "next": "Sơ đồ tiếp theo",
+      "infoLabel": "Chi tiết về {title}",
+      "desc": "Mô tả",
+      "zoomLabel": "Phóng to {title}",
+      "zoomControls": "Điều khiển thu phóng",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "resetZoom": "Đặt lại tỷ lệ",
+      "recap": "Tóm tắt nhanh",
+      "zoomHint": "Cuộn chuột hoặc nhấp đúp để phóng to",
+      "panHint": "Kéo để di chuyển · Nhấp đúp để đặt lại"
+    },
+    "back": "Quay lại danh sách dự án",
+    "role": "Vai trò",
+    "timeframe": "Thời gian",
+    "stack": "Tech stack",
+    "repository": "Mã nguồn",
+    "live": "Live demo",
+    "figma": "Thiết kế Figma",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "week": "Tuần {n}",
+    "openDocument": "Mở {title}",
+    "documentViewer": {
+      "count": "{n} tệp",
+      "openNewTab": "Mở tab mới",
+      "download": "Tải xuống",
+      "loading": "Đang tải tài liệu…",
+      "previewError": "Không thể xem trước tài liệu này."
+    },
+    "tasksCompleted": "Công việc đã hoàn thành",
+    "problem": "Vấn đề gặp phải",
+    "decision": "Quyết định kỹ thuật",
+    "evidence": {
+      "label": "Tài liệu đính kèm",
+      "docs": "Tài liệu",
+      "video": "Video",
+      "image": "Hình ảnh",
+      "inWeek": "Trong tuần này",
+      "inStage": "Trong giai đoạn này",
+      "file": "Tệp đính kèm"
+    },
+    "items": {
+      "evidence-pilot": {
+        "title": "Evidence Pilot",
+        "subtitle": "Nền tảng Truy vết Dẫn\u00A0chứng Nghiên cứu AI",
+        "summary": "Hợp nhất soạn thảo bài nghiên cứu nhóm, quản lý nguồn tài liệu, rà soát trích dẫn, phản hồi giảng viên và xuất TeX cho sinh viên, giảng viên và quản trị viên.",
+        "roleValue": "Full-stack Developer · Nhóm 2 người (quy mô ban đầu: 4 người)",
+        "timeframeValue": "13 tuần · Học kỳ Xuân 2026",
+        "overview": "Evidence Pilot là nền tảng truy vết dẫn chứng nghiên cứu có hỗ trợ AI dành cho sinh viên, giảng viên và quản trị viên.\n\nĐược xây dựng như một hệ thống nội bộ cho đơn vị giáo dục, nền tảng hỗ trợ sinh viên soạn thảo bài nghiên cứu khoa học, quản lý nguồn tài liệu đa định dạng, tìm kiếm hybrid và rà soát trích dẫn cùng phản hồi từ giảng viên.\n\nVới nguyên tắc con người là chốt chặn cuối cùng, mọi đánh giá có hỗ trợ AI đều lưu dấu vết chỉnh sửa theo từng phiên bản, hiển thị tiêu chí và nhận xét của giảng viên kèm thông báo thời gian thực qua STOMP WebSocket. Hệ thống cũng tích hợp quản trị cấu hình AI kèm audit log và cơ chế hẹn lịch xóa dự án an toàn với thời hạn khôi phục 30 ngày.",
+        "requirements": [
+          "Phân quyền theo vai trò (sinh viên, giảng viên, quản trị viên) với giao diện làm việc riêng biệt.",
+          "Hỗ trợ mẫu bài nghiên cứu (template), phân công mục viết, lịch sử chỉnh sửa, checkpoint và luồng review.",
+          "Upload tài liệu PDF, DOCX, Markdown và tra cứu DOI thông qua OpenAlex.",
+          "Tìm kiếm dẫn chứng dạng hybrid search, kết hợp phân tích của AI với quyết định xác nhận cuối cùng từ người dùng.",
+          "Lưu vết chỉnh sửa luận điểm theo từng nhận định của AI: chụp snapshot đoạn văn trước/sau, chạy AI kiểm tra lại và ghi nhận đánh giá từ giảng viên.",
+          "Hiển thị phản hồi của giảng viên, theo dõi tiến độ dự án, truy vết và xuất file TeX.",
+          "Thông báo thời gian thực qua kết nối STOMP WebSocket có xác thực.",
+          "Quản trị viên cấu hình AI model linh hoạt kèm mã định danh phiên bản (fingerprint), kiểm tra thay đổi và audit log.",
+          "Lên lịch xóa dự án an toàn với thời hạn khôi phục 30 ngày và cơ chế dọn dữ liệu MinIO/Qdrant có retry tự động."
+        ],
+        "diagrams": {
+          "system-architecture": {
+            "title": "Kiến trúc hệ thống tổng thể",
+            "caption": "Client, Spring Boot Server, AI Service & dịch vụ bên thứ ba",
+            "desc": "Kiến trúc tổng thể kết nối giao diện React Router + Axios/STOMP.js với máy chủ Spring Boot phân tầng (Controllers, Service, Repository), cơ sở dữ liệu, hàng đợi công việc, Vector Index và Object Storage, cùng cụm AI Model Service (embedding, LLM generation, trích xuất tài liệu) và các dịch vụ ngoài như OpenAlex, LLM."
+          },
+          "system-context": {
+            "title": "Sơ đồ ngữ cảnh hệ thống",
+            "caption": "Tác nhân, API bên ngoài & hạ tầng cốt lõi",
+            "desc": "Mô tả cách sinh viên, giảng viên và quản trị viên tương tác với hệ thống Evidence Pilot cùng các dịch vụ liên kết: OpenAlex API để tra cứu metadata DOI, RabbitMQ điều phối tác vụ bất đồng bộ (trích xuất tài liệu, xuất file, đánh giá AI), Qdrant Vector DB tìm kiếm đoạn văn bản gần nhất để đối chiếu luận điểm, MinIO lưu trữ tệp gốc/presigned URL và AI/LLM Worker (MinerU + Ollama + LLM)."
+          },
+          "runtime-flow": {
+            "title": "Kiến trúc luồng xử lý & dịch vụ",
+            "caption": "Luồng xử lý request và worker bất đồng bộ",
+            "desc": "Minh họa luồng vận hành từ người dùng web qua React + Vite SPA giao tiếp REST/WebSocket đến ứng dụng Spring Boot, nơi điều phối lưu trữ quan hệ trên MySQL, lưu trữ tệp trên MinIO (object storage), tìm kiếm vector trên Qdrant và hàng đợi RabbitMQ để các worker Extraction/AI/Export gọi tới AI service viết bằng FastAPI."
+          },
+          "student-flow": {
+            "title": "Luồng sinh viên: Soạn thảo, kiểm duyệt & xuất file",
+            "caption": "Viết mục được giao, kiểm tra trích dẫn, phản hồi & xuất gói TeX",
+            "desc": "Luồng làm việc đầy đủ của sinh viên: mở workspace và mục được phân công, lưu phiên bản và bổ sung nguồn tài liệu (xử lý qua RabbitMQ, MinIO, Qdrant), xem kết quả kiểm duyệt trích dẫn, chỉnh sửa theo phản hồi giảng viên và xuất dự án đã phê duyệt thành gói ZIP gồm thư mục sections, images và main.tex."
+          },
+          "instructor-flow": {
+            "title": "Luồng giảng viên: Khởi tạo, phân công & phê duyệt",
+            "caption": "Tạo dự án, phân công mục viết, đánh giá & chốt dự án",
+            "desc": "Quy trình quản lý của giảng viên: khởi tạo và thiết lập dự án, thêm sinh viên và phân công mục bài viết, kiểm tra phiên bản nộp kèm gợi ý từ AI, so sánh khác biệt phiên bản và độ truy vết, sau đó trả lại kèm phản hồi để chỉnh sửa hoặc phê duyệt và khóa dự án sang chế độ chỉ xuất file."
+          },
+          "section-review-flow": {
+            "title": "Quy trình kiểm duyệt trích dẫn theo mục",
+            "caption": "Tạo fingerprint, truy xuất Qdrant, AI phân tích & sinh viên quyết định",
+            "desc": "Chi tiết luồng kiểm duyệt trích dẫn: lưu mục viết, tạo mã định danh nội dung (fingerprint) và đưa job vào hàng đợi, truy xuất đoạn dẫn chứng từ Qdrant, chạy AI phân tích luận điểm, sau đó xác thực và tổng hợp kết quả trên server để sinh viên sửa đoạn văn hoặc chấp nhận chèn trích dẫn."
+          },
+          "admin-flow": {
+            "title": "Quản trị & giám sát hệ thống",
+            "caption": "Gửi lời mời, giám sát trạng thái hạ tầng, khôi phục hàng đợi & audit log",
+            "desc": "Bao quát các tác vụ quản trị viên: kiểm tra tài liệu và khôi phục dự án lưu trữ, gửi email mời sinh viên và giảng viên, giám sát tình trạng hệ thống, cơ sở dữ liệu và hàng đợi trích xuất, cũng như kiểm tra tài liệu, lỗi phát sinh, chạy lại trích xuất và theo dõi audit log."
+          }
+        },
+        "documents": {
+          "spec": "Yêu cầu dự án",
+          "architecture": "Báo cáo dự án",
+          "weekly-report": "Biên bản hằng tuần"
+        },
+        "documentFiles": {
+          "project-requirement": {
+            "title": "Yêu cầu dự án (Project Requirement)",
+            "desc": "Đề bài đồ án, phạm vi ban đầu và các yêu cầu nền tảng."
+          },
+          "report-1": {
+            "title": "Báo\u00A0cáo\u00A01 · Đề xuất dự án",
+            "desc": "Giới thiệu bài toán, mục tiêu và định hướng giải pháp Evidence Pilot."
+          },
+          "report-2": {
+            "title": "Báo\u00A0cáo\u00A02 · Kế hoạch quản lý dự án (PMP)",
+            "desc": "Lộ trình, mốc tiến độ, phân công vai trò và kế hoạch quản trị rủi ro."
+          },
+          "report-3": {
+            "title": "Báo\u00A0cáo\u00A03 · Đặc tả yêu cầu phần mềm (SRS)",
+            "desc": "Chi tiết yêu cầu chức năng, phi chức năng và các ca sử dụng."
+          },
+          "report-4": {
+            "title": "Báo\u00A0cáo\u00A04 · Tài liệu thiết kế phần mềm (SDD)",
+            "desc": "Kiến trúc hệ thống, thiết kế cơ sở dữ liệu, thành phần và luồng xử lý."
+          },
+          "report-5": {
+            "title": "Báo\u00A0cáo\u00A05 · Tài liệu kiểm thử (Test Documentation)",
+            "desc": "Kế hoạch kiểm thử, bộ test case và kết quả kiểm chứng chất lượng."
+          },
+          "report-6": {
+            "title": "Báo\u00A0cáo\u00A06 · Hướng dẫn sử dụng (User Guides)",
+            "desc": "Tài liệu hướng dẫn thao tác cho sinh viên, giảng viên và quản trị viên."
+          },
+          "report-7": {
+            "title": "Báo\u00A0cáo\u00A07 · Báo cáo tổng kết đồ án",
+            "desc": "Toàn văn báo cáo cuối kỳ tổng hợp tất cả giai đoạn và kết quả đạt được."
+          },
+          "record-week-02": {
+            "title": "Tuần 2 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-04": {
+            "title": "Tuần 4 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-05": {
+            "title": "Tuần 5 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-06": {
+            "title": "Tuần 6 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-07": {
+            "title": "Tuần 7 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-08": {
+            "title": "Tuần 8 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-10": {
+            "title": "Tuần 10 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-week-12": {
+            "title": "Tuần 12 · Biên bản họp",
+            "desc": "Biên bản họp nhóm hằng tuần và các đầu việc theo dõi."
+          },
+          "record-final": {
+            "title": "Bản ghi tổng kết · Evidence Pilot",
+            "desc": "Tài liệu ghi nhận tiến độ cuối kỳ và tổng hợp đánh giá nhóm."
+          },
+          "process-week-01": {
+            "title": "Tuần 1 · Tài liệu lựa chọn đề tài & phạm vi",
+            "desc": "Phân tích hiện trạng, mô tả sản phẩm, tác nhân và nghiên cứu thị trường."
+          },
+          "process-week-02": {
+            "title": "Tuần 2 · Quy tắc nghiệp vụ, Luồng chính & Use Case",
+            "desc": "Hơn 50 business rule, bảng use case, luồng chính cho Review 1 và giới hạn dự án."
+          },
+          "process-week-03": {
+            "title": "Tuần 3 · Tài liệu Review 1 & Phản hồi hội đồng",
+            "desc": "Tổng hợp nội dung buổi demo Review 1, bản UI ban đầu và các góp ý từ hội đồng."
+          },
+          "process-week-06-review2": {
+            "title": "Tuần 6 · Ghi chú đánh giá Review 2",
+            "desc": "Tổng hợp nhận xét của hội đồng cố vấn và các định hướng chỉnh sửa sau Review 2."
+          },
+          "process-week-08-ai-report": {
+            "title": "Tuần 8 · Báo cáo AI Workflow & Bộ tiêu chí",
+            "desc": "Báo cáo HTML trình bày chi tiết luồng xử lý AI, chiến lược truy xuất và các tiêu chí đánh giá."
+          },
+          "process-week-09-review3": {
+            "title": "Tuần 9 · Ghi chú đánh giá Review 3",
+            "desc": "Tổng hợp nhận xét của hội đồng cố vấn và kết quả chốt chặn tại Review 3."
+          },
+          "process-week-09-audit": {
+            "title": "Tuần 9 · Báo cáo đánh giá kỹ thuật (Audit)",
+            "desc": "Đánh giá kỹ thuật sơ bộ về kiểm duyệt trích dẫn, độ bám nguồn RAG, điểm nghẽn xử lý đồng thời (concurrency) và chỉ số HITL."
+          },
+          "process-week-09-checklist": {
+            "title": "Tuần 9 · Checklist hoàn thiện trước hội đồng",
+            "desc": "Danh mục ưu tiên P0/P1 về tiêu chí giảng viên, Citation Review, luồng phản hồi và độ phủ kiểm thử."
+          },
+          "process-week-09-transcript": {
+            "title": "Tuần 9 · Ghi chép buổi họp cố vấn",
+            "desc": "Nội dung trao đổi từ buổi họp chốt với giảng viên hướng dẫn trước đợt Review 3."
+          },
+          "process-week-13-defense-prep": {
+            "title": "Tuần 13 · Tài liệu chuẩn bị bảo vệ đồ án",
+            "desc": "Tài liệu HTML tổng hợp kịch bản demo, điểm nhấn kiến trúc và câu hỏi phản biện trước hội đồng."
+          }
+        },
+        "weeks": {
+          "week-01": {
+            "title": "Lựa chọn đề tài & xác định phạm vi",
+            "summary": "Nghiên cứu bài toán dự án, xác định rõ các tác nhân (actor), nhóm tính năng phù hợp và khảo sát thị trường để phân loại rõ các hạng mục \"Phải có\", \"Có thể có\" và \"Giới hạn phạm vi\".",
+            "tasks": [
+              "Khảo sát hiện trạng và những khó khăn phổ biến trong quy trình nghiên cứu khoa học hiện nay.",
+              "Xác định rõ mô tả sản phẩm và mục tiêu cốt lõi của dự án.",
+              "Phân tích các tác nhân và chốt danh sách chức năng phù hợp.",
+              "Nghiên cứu thị trường và đối chiếu các nền tảng có chức năng tương tự."
+            ],
+            "problem": "Nhóm chưa có nhiều kinh nghiệm thực tế với quy trình nghiên cứu khoa học nên giai đoạn định hình dự án gặp khá nhiều khó khăn ban đầu, tốn nhiều thời gian để rà soát và tìm hiểu các sản phẩm đã tồn tại trên thị trường.",
+            "decision": "Chủ động tham vấn giảng viên hướng dẫn để làm rõ vai trò các tác nhân trong một bài nghiên cứu khoa học, nắm bắt những vướng mắc thực tế của sinh viên mới bắt đầu nghiên cứu, đồng thời tham khảo các nền tảng tương tự được gợi ý để khoanh vùng phạm vi khả thi."
+          },
+          "week-02": {
+            "title": "Xác định quy tắc nghiệp vụ, luồng chính & giới hạn",
+            "summary": "Xây dựng danh sách các quy tắc nghiệp vụ cụ thể và cố định của dự án cùng luồng xử lý chính phục vụ buổi demo Review 1. Đồng thời hoàn thiện các bảng use case chi tiết để hình dung rõ từng tác nhân sẽ tương tác ra sao, được phép và không được phép thực hiện những gì.",
+            "tasks": [
+              "Tổng hợp và định nghĩa hơn 50 quy tắc nghiệp vụ (business rules) cốt lõi.",
+              "Hoàn thiện các bảng use case chi tiết cùng luồng xử lý chính cho từng vai trò.",
+              "Khoanh vùng và làm rõ các giới hạn kỹ thuật cũng như phạm vi dự án.",
+              "Rà soát, bổ sung các điểm còn thiếu sót dựa trên bối cảnh triển khai thực tế."
+            ],
+            "problem": "Nhóm chưa đạt được tiếng nói chung về ý tưởng vì chưa hình dung rõ giao diện và cách sản phẩm vận hành thực tế, dẫn đến nhiều bất cập và khác biệt trong cách hiểu về tính chất dự án.",
+            "decision": "Thiết lập nhịp họp đồng bộ mỗi 3–4 ngày để thống nhất chung về tầm nhìn sản phẩm, đồng thời xây dựng quy trình thảo luận và xử lý ngay mỗi khi phát hiện bất cập."
+          },
+          "week-03": {
+            "title": "Review 1: Demo lần đầu cho hội đồng cố vấn",
+            "summary": "Buổi thuyết trình Review 1 yêu cầu nhóm hoàn thiện Báo cáo 1, Báo cáo 2 cùng bản dựng giao diện UI/UX Frontend (chưa cần tích hợp Backend) để hội đồng cố vấn góp ý chỉnh sửa và định hướng cho giai đoạn tiếp theo.",
+            "tasks": [
+              "Hoàn thiện và nộp đầy đủ Báo cáo 1 và Báo cáo 2 theo yêu cầu.",
+              "Xây dựng bản dựng giao diện (UI) sơ bộ cho các màn hình chính của sản phẩm.",
+              "Làm rõ quy trình nghiệp vụ cốt lõi cho từng vai trò (sinh viên, giảng viên, quản trị viên).",
+              "Định hình bước đầu hướng xử lý của AI Engine — thành phần lõi của dự án.",
+              "Ghi nhận và bổ sung danh sách các điểm bất cập, hạng mục cần chỉnh sửa."
+            ],
+            "problem": "Bản trình chiếu ở giai đoạn này còn khá sơ khai, nhận được rất nhiều góp ý về trải nghiệm UI/UX cũng như cách dẫn dắt luồng demo.\nĐồng thời, các chức năng cốt lõi của hệ thống vẫn còn tồn tại nhiều mâu thuẫn, điểm bất cập và chi tiết mơ hồ.",
+            "decision": "Với mỗi góp ý và nhận xét từ hội đồng, nhóm đều đề xuất nhiều hướng giải quyết khác nhau, sau đó sàng lọc còn 2–3 phương án khả thi nhất để kiểm định lại và tham vấn giảng viên hướng dẫn trước khi chốt.",
+            "media": {
+              "homepage-screen": {
+                "title": "UI Review 1 · Trang chủ",
+                "desc": "Giao diện trang chủ sơ bộ ở Review 1 giới thiệu tổng quan nền tảng Evidence Pilot và luồng điều hướng ban đầu."
+              },
+              "student-screen": {
+                "title": "UI Review 1 · Giao diện sinh viên",
+                "desc": "Bản dựng giao diện sinh viên ở Review 1 gồm màn hình dự án, soạn thảo mục bài viết và khu vực kiểm duyệt trích dẫn."
+              },
+              "instructor-screen": {
+                "title": "UI Review 1 · Giao diện giảng viên",
+                "desc": "Bản dựng giao diện giảng viên ở Review 1 cho luồng tạo dự án, phân công mục viết và theo dõi phản hồi."
+              },
+              "admin-screen": {
+                "title": "UI Review 1 · Giao diện quản trị viên",
+                "desc": "Bản dựng giao diện quản trị viên ở Review 1 phục vụ quản lý người dùng và giám sát hệ thống."
+              },
+              "review1-note": {
+                "title": "Review 1 · Ghi chú góp ý hội đồng"
+              }
+            }
+          },
+          "week-04": {
+            "title": "Xử lý các vấn đề & phản hồi từ Review 1",
+            "summary": "Thử nghiệm và triển khai các phương án xử lý theo góp ý của giảng viên hướng dẫn từ buổi Review 1, đồng thời đánh giá hiệu quả thực tế để kịp thời tinh chỉnh hoặc đổi hướng.",
+            "tasks": [
+              "Hoàn thiện giao diện và luồng nghiệp vụ cơ bản cho vai trò sinh viên và giảng viên.",
+              "Xây dựng codebase Backend phục vụ luồng nghiệp vụ của sinh viên.",
+              "Xây dựng codebase Backend phục vụ luồng nghiệp vụ của giảng viên và quản trị viên.",
+              "Rà soát và điều chỉnh cấu trúc bảng cơ sở dữ liệu (Database) phù hợp với nghiệp vụ mới.",
+              "Bổ sung các trường hợp ngoại lệ (edge cases) cùng phương án xử lý đã được chỉ ra tại Review 1."
+            ],
+            "problem": "Codebase Backend giai đoạn đầu còn sơ sài nên các luồng xử lý nghiệp vụ cho sinh viên và giảng viên phát sinh nhiều lỗi, khiến quy trình vận hành bị chồng chéo.\nBên cạnh đó còn gặp các vấn đề kỹ thuật như tác vụ scan tài liệu dễ bị mất dữ liệu hoặc quá tải, thiếu tùy chọn khởi tạo dự án ngoài việc tải bài mẫu, và lỗi lưu Database khi giảng viên chia sẻ cùng một tài liệu cho nhiều dự án.",
+            "decision": "Tổ chức phân công theo mô hình ghép cặp 1-1 (một Backend phối hợp trực tiếp với một Frontend) chạy song song để đẩy nhanh tiến độ và hạn chế lệch khớp API, đồng thời liên tục rà soát, điều chỉnh theo phản hồi của giảng viên hướng dẫn.",
+            "media": {
+              "student-screen": {
+                "title": "Tuần 4 · Luồng giao diện sinh viên",
+                "desc": "Demo luồng giao diện sinh viên đã cập nhật kết hợp các API Backend đầu tiên sau khi xử lý góp ý từ Review 1."
+              }
+            }
+          },
+          "week-05": {
+            "title": "Thử nghiệm xử lý tài liệu & xây dựng ngữ cảnh cho AI",
+            "summary": "Cải thiện các thành phần cốt lõi trong luồng xử lý tài liệu để cung cấp đủ ngữ cảnh cho AI đưa ra gợi ý chính xác hơn, đồng thời nâng cấp UI/UX chuẩn bị cho đợt demo Review 2 sắp tới.",
+            "tasks": [
+              "Hoàn thiện bộ khung (prototype) cho pipeline xử lý của AI.",
+              "Cải thiện giao diện và trải nghiệm người dùng (UI/UX) cho luồng sinh viên và giảng viên.",
+              "Khắc phục các lỗi nghiệp vụ và kỹ thuật được ghi nhận từ tuần 4.",
+              "Nghiên cứu các thuật toán trích xuất tài liệu, đối chiếu (matching) và đánh giá tiêu chí."
+            ],
+            "problem": "Thuật toán và mã nguồn xử lý tài liệu cung cấp ngữ cảnh cho AI phát sinh nhiều bất cập do nhóm chưa có nhiều kinh nghiệm và chưa thử nghiệm sâu.\nBên cạnh đó, quá trình phân tích tài liệu tiêu tốn quá nhiều thời gian và tài nguyên, làm giảm đáng kể hiệu năng của toàn hệ thống.",
+            "decision": "Tách bài toán để xử lý dứt điểm từ khâu tài liệu đến thuật toán: tích hợp công cụ bên thứ ba (MinerU) để trích xuất cấu trúc tài liệu chi tiết hơn.\nSong song đó, phía Backend bắt đầu thử nghiệm các kỹ thuật chunking, semantic search và recursive search để tinh chỉnh dần cho phù hợp.",
+            "media": {
+              "prototype-overview": {
+                "title": "Tuần 5 · Video tổng quan bản Prototype",
+                "desc": "Video tổng quan bản Prototype tuần 5 trình diễn luồng sinh viên/giảng viên đã tinh chỉnh cùng bước tích hợp xử lý tài liệu AI ban đầu."
+              }
+            }
+          },
+          "week-06": {
+            "title": "Review 2: Đánh giá tiến độ & điều chỉnh hướng phát triển",
+            "summary": "Buổi thuyết trình Review 2 nhằm đánh giá xem nhóm có đủ điều kiện tiếp tục đồ án hay không bằng cách kiểm chứng các tồn đọng từ Review 1 đã được khắc phục triệt để chưa, đồng thời nhận thêm góp ý từ hội đồng cố vấn về hướng phát triển hiện tại.",
+            "tasks": [
+              "Hoàn thiện bản Prototype chạy đầy đủ các luồng chính phục vụ buổi demo.",
+              "Khắc phục các vấn đề và bất cập đã được chỉ ra từ Review 1.",
+              "Hoàn thiện và nộp đầy đủ Báo cáo 3 (SRS) và Báo cáo 4 (SDD).",
+              "Rà soát và điều chỉnh lại Database Schema.",
+              "Kiểm tra, chuẩn hóa lại sơ đồ ERD và mô hình tổng thể hệ thống.",
+              "Xây dựng bước đầu công thức và thuật toán xử lý tài liệu kết hợp đánh giá AI."
+            ],
+            "problem": "Thuật toán và công thức chấm điểm còn thiếu cơ sở lý luận chặt chẽ, chưa giải trình thuyết phục được điều kiện, lý do cũng như nguồn gốc các trọng số khi hội đồng đặt câu hỏi.\nDù nghiệp vụ cơ bản đã rõ, phương pháp kết hợp xử lý tài liệu và AI vẫn cần cân nhắc thận trọng hơn vì vai trò của giảng viên còn mờ nhạt — cần phân định rõ ranh giới và mức độ tác động giữa sinh viên và giảng viên.\nNgoài ra, hệ thống cần chuẩn hóa chặt chẽ hơn vòng đời trạng thái của các đối tượng và bám sát các tiêu chuẩn bài báo nghiên cứu khoa học hiện hành.",
+            "decision": "Ưu tiên thiết kế lại toàn bộ Database Schema và ERD để làm rõ luồng dữ liệu, mối quan hệ giữa các thực thể và chuẩn hóa đầy đủ các trạng thái hệ thống.\nTrên nền tảng đó, nhóm tinh chỉnh lại công thức tính toán và luồng xây dựng ngữ cảnh cho AI dựa trên số liệu thực tế và tài liệu tham khảo có kiểm chứng, đồng thời tích hợp thêm các chuẩn mực bài báo nghiên cứu khoa học hiện hành để sản phẩm bám sát nhu cầu thực tế.",
+            "media": {
+              "review2-demo": {
+                "title": "Review 2 · Video demo bản Prototype",
+                "desc": "Video demo Review 2 trình diễn bản Prototype chạy hoàn chỉnh các luồng chính, phản hồi từ giảng viên và theo dõi tiến độ."
+              }
+            }
+          },
+          "week-07": {
+            "title": "Tinh chỉnh phạm vi & nâng cấp thuật toán xử lý AI",
+            "summary": "Ưu tiên làm rõ và nâng cao hiệu quả của AI workflow cũng như luồng xử lý tài liệu, đồng thời chi tiết hóa tương tác của quản trị viên, giảng viên và sinh viên để thể hiện rõ mức độ ảnh hưởng của từng vai trò trong Evidence Pilot.",
+            "tasks": [
+              "Hoàn thiện bản Prototype phiên bản 2 với luồng vận hành rõ ràng hơn (dù vẫn còn một số điểm cần tối ưu).",
+              "Cải thiện UI/UX rõ rệt, phân định trực quan trải nghiệm cho từng vai trò.",
+              "Điều chỉnh Database Schema, làm lại ERD và mô hình tổng thể hệ thống.",
+              "Triển khai các điều chỉnh mới cho thuật toán trích xuất và đánh giá.",
+              "Đánh giá công cụ Nougat theo gợi ý từ hội đồng cố vấn."
+            ],
+            "problem": "Luồng xử lý AI vẫn còn chậm và chưa tối ưu; ngữ cảnh truyền vào thiếu rõ ràng cùng công thức tính chưa chặt chẽ khiến kết quả đầu ra sai lệch hoặc không đạt kỳ vọng.\nHệ thống cũng phát sinh lỗi chạy review lặp lại trên các phiên bản bài viết không có thay đổi.\nKhối lượng công việc phía Backend vì vậy phình to hơn dự tính, gây mất cân đối tiến độ và phát sinh căng thẳng trong quá trình phối hợp giữa hai mảng Backend và Frontend.",
+            "decision": "Tích hợp và thử nghiệm message broker RabbitMQ để xử lý song song, bất đồng bộ nhiều tài liệu cùng lúc mà không nghẽn hệ thống.\nĐồng thời kết hợp Qdrant Vector DB để truy xuất ngữ cảnh nhanh và chính xác hơn thông qua pipeline chunking + embedding (Python Server) kết hợp tìm kiếm hybrid sparse-dense (Java Server).",
+            "media": {
+              "prototype-v2": {
+                "title": "Tuần 7 · Video demo Prototype v2",
+                "desc": "Video demo Prototype v2 thể hiện giao diện phân tách rõ theo từng vai trò, luồng tương tác chi tiết hơn và pipeline AI/truy xuất đã nâng cấp."
+              }
+            }
+          },
+          "week-08": {
+            "title": "Tái cơ cấu nhóm (4 → 2 người) & xây dựng lại giao diện",
+            "summary": "Sau khi không tìm được tiếng nói chung từ các vướng mắc tuần trước, giảng viên hướng dẫn quyết định tách 2 thành viên Frontend khỏi dự án và mình trực tiếp đảm nhiệm luôn mảng Frontend. Trọng tâm tuần này là dựng lại toàn bộ giao diện web, chuyển luồng đăng ký sang mời tài khoản nội bộ, bổ sung kiểm thử và hoàn thiện tài liệu để kịp duyệt demo trước khi bảo vệ hội đồng.",
+            "tasks": [
+              "Thiết kế và xây dựng lại toàn bộ giao diện web Evidence Pilot.",
+              "Chuyển luồng đăng ký tài khoản công khai sang cơ chế mời tài khoản nội bộ phù hợp hệ thống của đơn vị giáo dục.",
+              "Bổ sung bộ test case để kiểm thử tích hợp các luồng chính.",
+              "Hoàn tất thủ tục bàn giao và điều chỉnh cơ cấu nhóm xuống còn 2 thành viên.",
+              "Rà soát và hoàn thiện nội dung Báo cáo 5 (Test Documentation) và Báo cáo 6 (User Guides).",
+              "Hoàn thiện báo cáo tổng hợp AI Workflow và hệ thống tiêu chí đánh giá."
+            ],
+            "problem": "Sau khi triển khai code và chạy bộ test mới, hiệu năng xử lý tài liệu vẫn tiêu tốn quá nhiều token và thời gian, đòi hỏi phải tính toán lại chiến lược giới hạn token và cơ chế cache trên cả hai server.\nCần bổ sung thêm cơ chế kiểm thử tự động và retry để chịu lỗi tốt hơn khi tác vụ trích xuất tài liệu gặp sự cố.\nNgoài ra, tên gọi một số trạng thái (state) trong hệ thống còn gây nhầm lẫn, đồng thời luồng tự đăng ký tài khoản công khai chưa phù hợp với tính chất hệ thống giáo dục nội bộ.",
+            "decision": "Loại bỏ bước bắt buộc sinh viên phải nhập ghi chú lý do mỗi khi chọn theo gợi ý của AI do quá rườm rà — sinh viên nay đối chiếu trực tiếp gợi ý AI với đoạn tài liệu gốc để giữ vai trò chốt chặn cuối cùng.\nChuyển cơ chế tạo tài khoản công khai sang luồng mời tài khoản do quản trị viên kiểm soát để đảm bảo quyền truy cập khép kín trong đơn vị giáo dục.",
+            "media": {
+              "ui-rework": {
+                "title": "Tuần 8 · Giao diện web làm lại toàn diện",
+                "desc": "Demo giao diện Frontend của Evidence Pilot sau khi được thiết kế và xây dựng lại toàn bộ khi chuyển sang đội hình 2 người."
+              },
+              "citation-review": {
+                "title": "Tuần 8 · Luồng kiểm duyệt trích dẫn tinh gọn",
+                "desc": "Demo luồng kiểm duyệt trích dẫn (Citation Review) đã rút gọn giúp sinh viên đối chiếu trực tiếp gợi ý AI với đoạn tài liệu gốc."
+              },
+              "invite-account": {
+                "title": "Tuần 8 · Luồng mời tài khoản nội bộ",
+                "desc": "Demo luồng chuyển đổi từ đăng ký công khai sang mời tài khoản qua quản trị viên, đảm bảo kiểm soát truy cập cho hệ thống giáo dục nội bộ."
+              }
+            }
+          },
+          "week-09": {
+            "title": "Review 3: Chốt chặn quyết định ra hội đồng bảo vệ",
+            "summary": "Đợt cố vấn Review 3 mang tính quyết định xem nhóm có đủ điều kiện ra hội đồng bảo vệ đồ án hay phải dừng lại. Để củng cố cho buổi demo này, nhóm đã tập trung kiểm thử toàn diện, chạy đánh giá kỹ thuật sơ bộ và hoàn thiện lại bộ tài liệu sau khi tái cơ cấu còn 2 thành viên.",
+            "tasks": [
+              "Cải thiện giao diện và trải nghiệm cho giảng viên khi rà soát bài viết và theo dõi đóng góp của sinh viên.",
+              "Thiết kế lại toàn bộ luồng thao tác khi giảng viên viết nhận xét và đánh giá.",
+              "Bổ sung bộ test case tự động cho cả Frontend lẫn Backend.",
+              "Tinh chỉnh sản phẩm dựa trên nội dung buổi họp chốt với giảng viên hướng dẫn.",
+              "Thực hiện báo cáo đánh giá kỹ thuật sơ bộ (technical audit) và hoàn thiện checklist cải thiện trước hội đồng.",
+              "Tổng hợp và cập nhật Báo cáo 7 (Báo cáo tổng kết đồ án)."
+            ],
+            "problem": "Các tính năng dành cho giảng viên vẫn còn thiếu chiều sâu quản lý, đặc biệt là khả năng cấu hình bộ lọc, tiêu chí đánh giá để sinh viên bám sát và góc nhìn theo dõi mức độ đóng góp của từng thành viên trong dự án.\nBên cạnh đó, giao diện viết đánh giá cũ của giảng viên còn quá đơn sơ, thiếu trực quan và chưa thân thiện với thao tác rà soát thực tế.\nQua rà soát kỹ thuật sơ bộ cũng bộc lộ nhu cầu tách bạch rõ vai trò hỗ trợ của AI với quy trình nộp bài, đồng thời nâng cấp luồng phản hồi để hạn chế bài viết nháp lan man, thiếu kiểm chứng.",
+            "decision": "Mở rộng cấu hình dự án cho phép giảng viên thiết lập bộ tiêu chí và hướng dẫn đánh giá riêng, đồng thời yêu cầu sinh viên tự xác nhận đoạn viết trước khi nộp nhằm hạn chế tình trạng gửi bài viết lan man, thiếu dẫn chứng.\nBổ sung chức năng AI Citation Review cho giảng viên trong giao diện làm việc chung và thiết kế lại hoàn chỉnh quy trình viết đánh giá kèm checklist kiểm thử xuyên vai trò.",
+            "media": {
+              "feedback-guide": {
+                "title": "Tuần 9 · Luồng viết đánh giá & tiêu chí của giảng viên",
+                "desc": "Video (không âm thanh) trình diễn giao diện đánh giá mới của giảng viên, cấu hình tiêu chí dự án và quy trình phản hồi có hướng dẫn."
+              }
+            }
+          },
+          "week-10": {
+            "title": "Tối ưu theo vai trò: Quản trị viên (Admin)",
+            "summary": "Sau khi vượt qua chốt chặn Review 3, nhóm rà soát và hoàn thiện hệ thống theo từng vai trò từ dễ đến khó — bắt đầu từ quản trị viên, kế đến là sinh viên và cuối cùng là giảng viên — tập trung xử lý nợ kỹ thuật (technical debt) và các góp ý từ tuần trước.",
+            "tasks": [
+              "Hoàn thiện tính năng mời người dùng qua Gmail thay cho đăng ký công khai.",
+              "Xây dựng công cụ nạp dữ liệu hàng loạt (Data Seeding từ gói Excel/ZIP kèm log trực tiếp và kiểm tra trước khi ghi) để tạo tập dữ liệu quy mô lớn phục vụ stress test.",
+              "Bổ sung bộ test case kiểm thử dựa trên tập dữ liệu đã nạp.",
+              "Triển khai cập nhật thông báo thời gian thực (real-time) qua STOMP WebSocket."
+            ],
+            "problem": "Giao diện và chức năng quản trị viên trước đó chưa thể hiện rõ tác động vận hành thực tế lên hệ thống.\nBên cạnh đó, các đợt kiểm thử trước chỉ dừng ở 5–10 tệp tài liệu, trong khi giảng viên hướng dẫn yêu cầu hệ thống phải mô phỏng sát môi trường production với quy mô ít nhất 100 bộ tài liệu để stress test chính xác hơn.",
+            "decision": "Thiết kế lại toàn bộ UI/UX cho vai trò quản trị viên — bao gồm luồng mời tài khoản qua Gmail, công cụ nạp gói dữ liệu (Excel/ZIP) có preview kiểm tra và nhật ký tiến độ trực tiếp.\nĐồng thời bổ sung màn hình cấu hình mô hình AI và cơ chế kiểm soát request trước khi gửi sang Python Server, kết hợp STOMP WebSocket cho cập nhật thời gian thực.",
+            "media": {
+              "invite-user": {
+                "title": "Tuần 10 · Mời người dùng qua Gmail (Admin)",
+                "desc": "Video demo luồng quản trị viên gửi lời mời tham gia hệ thống qua Gmail thay cho cơ chế tự tạo tài khoản."
+              },
+              "websocket-test": {
+                "title": "Tuần 10 · Kiểm thử cập nhật thời gian thực (STOMP WebSocket)",
+                "desc": "Video kiểm chứng luồng đẩy thông báo và đồng bộ trạng thái thời gian thực giữa Backend và Frontend qua STOMP WebSocket."
+              },
+              "seeding-data-admin": {
+                "title": "Tuần 10 · Giao diện nạp dữ liệu hàng loạt (Admin Data Seeding)"
+              }
+            }
+          },
+          "week-11": {
+            "title": "Tối ưu theo vai trò: Sinh viên (Project Workspace)",
+            "summary": "Tiếp nối lộ trình rà soát theo vai trò, tuần này tập trung hoàn thiện giao diện làm việc của sinh viên — xử lý triệt để đồng bộ trạng thái khi tải lại trang, nâng cấp Citation Review, bản đồ nguồn (Source Map), phân tách media theo từng bài viết và tối ưu UI/UX đa thiết bị.",
+            "tasks": [
+              "Khôi phục tiến trình sau refresh: lưu trạng thái bài viết/mục đang chọn, tiến trình upload và các AI job (tự kiểm tra, rà soát trích dẫn, đối chiếu nguồn) theo từng người dùng và dự án; bổ sung cơ chế retry (429/5xx) và polling thống nhất.",
+              "Hoàn thiện Citation Review cho sinh viên: bảng kết quả rà soát, highlight trích dẫn trực tiếp trong trình soạn thảo, tự đánh dấu nhận định lỗi thời khi nội dung thay đổi và tách riêng dữ liệu rà soát với giảng viên.",
+              "Nâng cấp References & Source Map: xem chi tiết nguồn trong modal, click đối chiếu để định vị và highlight đoạn văn trong trình soạn thảo, phân biệt nguồn nội bộ với tài liệu ngoài và tìm kiếm xuyên suốt mục tài liệu tham khảo.",
+              "Phân tách media theo từng bài nghiên cứu: khắc phục lỗi hiển thị lẫn tệp giữa các bài và chỉ áp dụng cập nhật thời gian thực khi khớp đúng bài đang mở.",
+              "Tinh chỉnh UI/UX các khu vực chính trong workspace (thanh ngữ cảnh, mục yêu cầu bài viết, thư viện tài liệu, thanh tiêu đề và chuông thông báo), sửa lỗi layout trên mobile và tối giản danh sách dự án kèm bộ đếm số mục hiển thị.",
+              "Hoàn thiện xuất dữ liệu dự án (JSON/CSV/TeX) từ workspace với nhãn và tên file rõ ràng."
+            ],
+            "problem": "Tải lại trang (refresh) giữa lúc AI job hoặc upload đang chạy làm mất toàn bộ trạng thái phía Frontend dù server vẫn tiếp tục xử lý, buộc sinh viên phải chạy lại từ đầu.\nMedia trong workspace không được lọc theo bài nghiên cứu nên hiển thị lẫn tệp từ các bài khác.\nCác vùng highlight nhận định AI theo vị trí ký tự (offset) dễ bị lệch khi nội dung mục viết thay đổi hoặc phản hồi bất đồng bộ trả về trễ, gây lỗi hiển thị trong trình soạn thảo CodeMirror.",
+            "decision": "Lưu trạng thái tác vụ theo từng người dùng, dự án, bài viết và mục đang mở trên trình duyệt; tự động kết nối lại AI job đang chạy theo định danh nội dung và tự retry khi gặp lỗi tạm thời (429/5xx) để tránh gửi trùng request sau khi tải lại trang.\nPhân tách dữ liệu media theo từng bài nghiên cứu xuyên suốt từ API đến giao diện, tự tải lại khi đổi bài và đối chiếu đúng bài đang mở trước khi áp dụng cập nhật thời gian thực nhằm chặn race condition.\nChuẩn hóa và giới hạn lại vị trí vùng highlight theo độ dài văn bản hiện tại trước khi hiển thị trong CodeMirror để ngăn lỗi lệch offset."
+          },
+          "week-12": {
+            "title": "Tối ưu theo vai trò: Giảng viên (Chi tiết dự án, Rà soát & Bộ sưu tập)",
+            "summary": "Hoàn tất vai trò cuối cùng và phức tạp nhất là giảng viên trên cụm màn hình chi tiết dự án, giao diện rà soát và quản lý bộ sưu tập — chuyển cơ chế khóa sang cấp từng mục viết, tách bạch dữ liệu rà soát trích dẫn giữa hai vai trò, nâng cấp báo cáo tiến độ nhóm và đồng bộ hóa hệ thống component dùng chung.",
+            "tasks": [
+              "Nâng cấp cửa sổ chỉnh sửa bài viết sang cơ chế khóa theo từng mục đã giao, bổ sung nhãn người phụ trách/tiêu chuẩn và lưu phân công hàng loạt qua API kèm xử lý xung đột (HTTP 409) cùng thông báo trực tiếp.",
+              "Nâng cấp báo cáo tiến độ dự án: bổ sung khối \"Cần chú ý\" có nút điều hướng nhanh, bảng đóng góp thành viên (tìm kiếm, sắp xếp, lọc theo mục/thành viên/thời gian), biểu đồ chỉnh sửa theo ngày, ngăn chi tiết thành viên và trạng thái lỗi kèm retry.",
+              "Thiết kế lại danh sách yêu cầu duyệt và giao diện rà soát: thêm bộ lọc, tab, phân trang; tích hợp Citation Review cho giảng viên trên các yêu cầu chờ duyệt (kèm cooldown và thanh tiến độ), kiểm tra nguồn trực tiếp, trình xem tệp đính kèm và nâng cấp mục trao đổi phản hồi/dẫn chứng.",
+              "Hoàn thiện trang chi tiết bộ sưu tập: chọn nhiều tài liệu để gỡ hàng loạt có xác nhận, bổ sung bộ đếm số mục hiển thị, cải thiện bộ lọc dự án và giao diện chi tiết nguồn.",
+              "Bổ sung cơ chế bảo vệ xóa bài viết ở Backend (chỉ cho phép khi bài mới tạo hoặc mới phân công), sửa lỗi phân công lại sinh viên và lược bỏ màn hình tra cứu dẫn chứng trùng lặp.",
+              "Đồng bộ hóa bộ component dùng chung (dropdown, chọn ngày, modal, layout) trên toàn ứng dụng và nâng cấp chuẩn accessibility (nhãn đọc màn hình, trạng thái focus rõ ràng, điều hướng bàn phím)."
+            ],
+            "problem": "Cơ chế khóa cũ áp lên toàn bộ bài viết khiến giảng viên không thể chỉnh sửa các mục chưa được giao dù thao tác đó hoàn toàn an toàn.\nKết quả rà soát trích dẫn của sinh viên và giảng viên bị trộn lẫn, gây nhầm lẫn khi giảng viên kiểm tra dẫn chứng.\nBáo cáo tiến độ ban đầu khó theo dõi khi dự án có nhiều thành viên và thiếu phản hồi rõ ràng khi tải dữ liệu lỗi, đồng thời các component UI (dropdown, chọn ngày, phân trang) chưa đồng nhất giữa các trang.",
+            "decision": "Chuyển cơ chế khóa sang cấp từng mục ở cả Frontend và Backend; tách thao tác phân công sinh viên sang API cập nhật hàng loạt trả về trạng thái chi tiết cho từng mục để xử lý xung đột HTTP 409 trực tiếp ngay trên giao diện.\nTách biệt rõ nguồn dữ liệu rà soát trích dẫn giữa hai vai trò (bản lưu trữ riêng của giảng viên và bản chụp nhận định sinh viên đã nộp) kèm phương án hiển thị an toàn khi chưa có dữ liệu truy vết.\nChuẩn hóa bộ component dùng chung (dropdown, chọn ngày, modal) cùng chuẩn accessibility trên toàn bộ các trang mới để đồng nhất trải nghiệm."
+          },
+          "week-13": {
+            "title": "Bảo vệ đồ án tốt nghiệp",
+            "summary": "Buổi bảo vệ chính thức sản phẩm Evidence Pilot trước hội đồng nhà trường — khép lại hành trình 13 tuần vượt qua nhiều thử thách kỹ thuật lẫn biến động nhân sự.",
+            "tasks": [],
+            "problem": "",
+            "decision": "",
+            "media": {
+              "final-review": {
+                "title": "Tuần 13 · Video trình diễn tổng thể trước hội đồng",
+                "desc": "Video demo hoàn chỉnh luồng vận hành của Evidence Pilot được chuẩn bị cho buổi bảo vệ đồ án cuối kỳ."
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Sau buổi bảo vệ, hội đồng đã chỉ ra ba điểm cốt lõi định hướng giá trị thực sự của Evidence Pilot:"
+        ],
+        "conclusionPoints": [
+          "Định vị đúng bản chất sản phẩm: dự án cần được nhìn nhận là một bản đồ dẫn chứng học thuật (academic evidence map), thay vì chỉ là hệ thống giảng viên quản lý bài viết dưới sự giám sát của quản trị viên.",
+          "Tính chủ động của dữ liệu nguồn: metadata lấy từ OpenAlex hiện mới là dữ liệu thụ động tại thời điểm import — chưa có cơ chế kiểm tra định kỳ hoặc theo sự kiện (event-driven) để phát hiện tài liệu bị rút bài (retracted), gỡ bỏ hay không còn khả dụng.",
+          "Lợi thế khác biệt của AI Citation Review: tính năng này được đánh giá ấn tượng nhưng chưa đủ tạo khác biệt nếu đứng riêng lẻ giữa nhiều công cụ tương tự, giá trị thực sự chỉ xuất hiện khi gắn chặt trực tiếp với bản đồ dẫn chứng."
+        ],
+        "note": [
+          "Bài học lớn nhất mình rút ra sau đồ án là một sản phẩm học thuật chỉ thật sự thuyết phục khi người dùng tự kiểm chứng được nguồn gốc và hiểu rõ vì sao hệ thống đưa ra nhận định đó.",
+          "Nếu có thêm thời gian phát triển, mình sẽ ưu tiên hoàn thiện cơ chế kiểm duyệt nguồn định kỳ/theo sự kiện và kết nối chặt chẽ hơn giữa AI Citation Review với bản đồ dẫn chứng — hai điểm mà hội đồng đã chỉ ra là chìa khóa tạo nên sự khác biệt của Evidence Pilot."
+        ]
+      },
+      "service-sphere": {
+        "title": "Service Sphere",
+        "subtitle": "Nền tảng Dịch vụ Sửa chữa Tại\u00A0nhà",
+        "repositoryLabel": "Mã nguồn Frontend",
+        "summary": "Kết nối hộ gia đình đô thị với các đơn vị sửa chữa uy tín — đi trọn hành trình từ nghiên cứu khởi nghiệp, prototype Figma (EXE101) đến bản MVP Spring Boot, React triển khai trên DigitalOcean (EXE201).",
+        "roleValue": "Trưởng nhóm & Backend Developer · Nhóm SerStack (6 thành viên)",
+        "timeframeValue": "2 học kỳ · Hè–Thu 2025 (EXE101 & EXE201)",
+        "overview": "Service Sphere (\"All Services in One App\") là nền tảng kết nối dịch vụ sửa chữa và bảo trì tại nhà do nhóm SerStack xây dựng xuyên suốt chuỗi hai học phần Khởi nghiệp trải nghiệm (EXE101 & EXE201) tại Đại học FPT.\n\nNgười dùng tại đô thị thường gặp khó khăn vì báo giá thiếu minh bạch, khó kiểm chứng tay nghề thợ và phải tìm kiếm rời rạc giữa điện, nước, máy lạnh hay thiết bị gia dụng. Service Sphere hợp nhất trải nghiệm đặt lịch trên một nền tảng duy nhất với đơn vị đã xác minh, bảng giá công khai trước khi đặt, cập nhật trạng thái thợ theo thời gian thực, ảnh nghiệm thu trước/sau và chính sách bảo hành 30 ngày.\n\nTrong EXE101, nhóm kiểm chứng ý tưởng qua nghiên cứu thị trường, khảo sát 100 người dùng, Business Model Canvas, prototype tương tác trên Figma và Pitch Deck cuối kỳ. Sang EXE201, nhóm chuyển sang giai đoạn thực thi — xây dựng Backend Spring Boot + MySQL, Frontend React, vận hành kênh Facebook và Instagram để tiếp cận khách hàng và triển khai bản MVP lên DigitalOcean (máy chủ đã tắt sau khi kết thúc môn học; mã nguồn Backend ở chế độ riêng tư, còn mã nguồn Frontend, thiết kế Figma, các kênh mạng xã hội và toàn bộ tài liệu vẫn được lưu trữ đầy đủ tại đây).",
+        "requirements": [
+          "Đặt lịch đa danh mục dịch vụ sửa chữa & bảo trì tại nhà (điện, nước, máy lạnh, thiết bị gia dụng và dịch vụ nội thất).",
+          "Phân luồng thao tác theo vai trò cho khách hàng, chủ cửa hàng, thợ kỹ thuật và quản trị viên.",
+          "Bảng giá niêm yết minh bạch, đính kèm ảnh/video mô tả sự cố và tìm kiếm cửa hàng gần khu vực trên bản đồ.",
+          "Theo dõi trọn vòng đời đơn hàng: xác nhận hai chiều, cập nhật tiến độ trực tiếp, ảnh nghiệm thu trước/sau và đánh giá sau dịch vụ.",
+          "Cơ chế bảo hành 30 ngày và gói bảo vệ đối tác (hoa hồng 10%/đơn hoàn tất, ký quỹ dùng thử 3 tháng, gói Protection Plan theo tháng/năm).",
+          "Hệ thống REST API xác thực bằng JWT (Spring Boot + MySQL) cho quản lý tài khoản, danh mục dịch vụ, kiểm tra lịch trống đặt hẹn và vòng đời đơn hàng.",
+          "Triển khai máy chủ trên DigitalOcean kết hợp vận hành kênh truyền thông Facebook & Instagram phục vụ mục tiêu tiếp cận khách hàng (EXE201)."
+        ],
+        "diagrams": {
+          "database-erd": {
+            "title": "Sơ đồ Cơ sở dữ liệu (ERD · 16 bảng)",
+            "caption": "Users, Shop, Technician, Skill, Orders, Payment & bảng Media/File đa hình",
+            "desc": "Thiết kế cơ sở dữ liệu quan hệ bằng dbdiagram.io (được rà soát tại EXE201 Review 1 ngày 23/09/2025) phục vụ trọn vẹn quy trình đa vai trò giữa khách hàng, chủ cửa hàng, thợ kỹ thuật và quản trị viên.",
+            "recap": [
+              "Định danh & đội ngũ cung ứng: Users (enum vai trò & trạng thái), Shop (thuộc chủ cửa hàng), Technician (gắn với shop, chứng chỉ & trạng thái sẵn sàng) cùng Skill / TechnicianSkill để phân bổ tay nghề.",
+              "Danh mục & giá theo từng cửa hàng: Category phân cấp cha-con, danh mục Service chuẩn và bảng ShopService cho phép mỗi cửa hàng tự thiết lập giá bán & tình trạng phục vụ.",
+              "Vòng đời đơn hàng & truy vết: Orders liên kết với OrderService (chi tiết hạng mục), OrderHistory (nhật ký thay đổi trạng thái), Messages (chat gắn theo đơn), Payment và Review.",
+              "Đính kèm đa hình (Polymorphic): Hai bảng dùng chung File và Media liên kết qua EntityType + EntityId kèm mã băm SHA-256 FileHash — lưu chính sách cửa hàng và ảnh nghiệm thu trước/sau mà không làm phình bảng trung gian.",
+              "Tinh gọn phạm vi (Review 1): Chủ động lược bỏ bảng tính giá theo giờ cho bảo trì nhiều ngày để giữ nghiệp vụ MVP gọn gàng, đồng thời bổ sung Skill và Category."
+            ]
+          },
+          "business-model-canvas": {
+            "title": "Business Model Canvas (v2.1)",
+            "caption": "Giá trị cốt lõi, đối tác chiến lược, dòng doanh thu & cơ cấu chi phí",
+            "desc": "Mô hình kinh doanh sàn hai chiều của Service Sphere: đội ngũ thợ xác minh, cam kết bảo hành 1 tháng, giá minh bạch và gói Protection Plan cho đối tác — với cấu trúc doanh thu gồm 40% hoa hồng đặt lịch (10%), 30% ký quỹ dùng thử 3 tháng, 20% phí thuê bao đối tác và 10% dịch vụ gia tăng.",
+            "recap": [
+              "Phân khúc khách hàng: Hộ gia đình trung lưu tại đô thị ở chiều cầu; các cửa hàng sửa chữa địa phương và thợ kỹ thuật ở chiều cung; văn phòng SME là phân khúc mở rộng.",
+              "Giá trị đề xuất cốt lõi: Thợ được xác minh danh tính, bảng giá niêm yết minh bạch, cam kết bảo hành 1 tháng cho khách hàng và gói Protection Plan cho đối tác.",
+              "Cơ cấu doanh thu: Hoa hồng 10%/đơn hoàn tất (40%), ký quỹ dùng thử 3 tháng dành cho quỹ bảo vệ (30%), phí thuê bao đối tác 100k/tháng hoặc 999k/năm (20%) và dịch vụ quảng bá/API đối tác (10%).",
+              "Kênh & đối tác chính: Ứng dụng Web/Mobile ưu tiên di động kết hợp truyền thông Facebook/Instagram, vận hành cùng hạ tầng cloud, cổng thanh toán (VNPay/MoMo/MasterCard) và đối tác truyền thông."
+            ]
+          }
+        },
+        "documents": {
+          "research": "Nghiên cứu, Brainstorm & Tài chính",
+          "decks": "Slide báo cáo & Kiểm thử Prototype",
+          "engineering": "Đặc tả, ERD & Kỹ thuật EXE201"
+        },
+        "documentFiles": {
+          "cp1-ideation": {
+            "title": "Checkpoint 1 · Khởi tạo & Chọn lọc ý tưởng",
+            "desc": "Bản tổng hợp gọn 17 ý tưởng ban đầu, 7 ý tưởng vào vòng chọn lọc và quá trình chốt đề tài Service Sphere."
+          },
+          "cp1-brainstorm-vi": {
+            "title": "Checkpoint 1 · Bản Brainstorm Hệ thống ban đầu (VI)",
+            "desc": "Ghi chú brainstorm gốc về mô hình một đầu mối duy nhất cho dịch vụ sửa chữa trong nhà, lịch sử sửa chữa cho thợ đến sau, định vị GPS và bài toán minh bạch."
+          },
+          "cp1-concept-brief": {
+            "title": "Checkpoint 1 · Bản tóm tắt Ý tưởng sản phẩm (EN)",
+            "desc": "Bản tóm tắt 1 trang đặt tên sản phẩm Service Sphere (\"Your 360 Service, in one click\"), nêu rõ vấn đề, luồng cửa hàng đối tác và hướng mở rộng."
+          },
+          "cp2-research-report": {
+            "title": "Checkpoint 2 · Báo cáo Nghiên cứu thị trường",
+            "desc": "Báo cáo học thuật 21 trang phân tích quy mô thị trường dịch vụ tại nhà Việt Nam & Đông Nam Á, chân dung khách hàng, Porter's Five Forces và đối thủ."
+          },
+          "business-model-canvas": {
+            "title": "Business Model Canvas (v2.1)",
+            "desc": "Khung Business Model Canvas đầy đủ 9 khối (ngày 01/07/2025) mô tả đối tác, giá trị đề xuất, kênh phân phối và dòng doanh thu."
+          },
+          "cp4-financial-model": {
+            "title": "Checkpoint 4 · Báo cáo Tài chính & Lãi/Lỗ P&L (2026–2028)",
+            "desc": "Bảng Lãi/Lỗ (P&L) theo tháng (2026) và theo năm (2026–2028) chuyển đổi từ Excel — đạt điểm hòa vốn từ tháng 4 và lợi nhuận ròng tăng từ 102,06 lên 177,92 triệu VND."
+          },
+          "cp2-presentation": {
+            "title": "Checkpoint 2 · Slide Nghiên cứu & Mô hình kinh doanh",
+            "desc": "Bộ slide 19 trang trình bày vấn đề thị trường, chân dung người dùng, ma trận cạnh tranh và mô hình kinh doanh ban đầu."
+          },
+          "cp3-mvp-presentation": {
+            "title": "Checkpoint 3 · Slide Prototype MVP & Kiểm thử",
+            "desc": "Bộ slide 13 trang trình bày prototype Figma trên di động, đặc tả MVP, chiến lược giá và kết quả kiểm thử người dùng."
+          },
+          "cp3-ui-feedback-notes": {
+            "title": "Checkpoint 3 · Nhật ký Review & QA Prototype Figma",
+            "desc": "Tài liệu 11 trang có ảnh chú thích (30/06 – 03/07/2025) rà soát các nút chưa nối link, thanh điều hướng và chuyển trạng thái đơn hàng trên Figma."
+          },
+          "cp3-technician-workflow": {
+            "title": "Checkpoint 3 · Luồng màn hình & Quy trình thợ kỹ thuật",
+            "desc": "Đặc tả các màn hình phía thợ kỹ thuật (Trang chủ, Lịch hẹn, Thu nhập, Chat, Lịch sử) và quy trình 8 bước xử lý tại nhà kèm xác nhận phụ phí hai chiều."
+          },
+          "cp4-pitch-deck": {
+            "title": "Checkpoint 4 · Pitch Deck Khởi nghiệp cuối kỳ",
+            "desc": "Bộ Pitch Deck 18 trang chuẩn gọi vốn tổng hợp nỗi đau thị trường, giải pháp, kết quả khảo sát 100 người, demo MVP, mô hình giá và dự phóng tài chính 2025–2028."
+          },
+          "exe201-requirements": {
+            "title": "EXE201 · Yêu cầu hệ thống & Ghi chú Review Database",
+            "desc": "Luồng nghiệp vụ 4 vai trò (quản trị viên, chủ cửa hàng, thợ kỹ thuật, khách hàng) cùng quyết định chỉnh sửa thiết kế DB ngày 23/09/2025 và mô hình DTO File/Media dùng chung."
+          },
+          "database-erd": {
+            "title": "EXE201 · Sơ đồ Cơ sở dữ liệu quan hệ (ERD 16 bảng)",
+            "desc": "Sơ đồ dbdiagram.io đầy đủ gồm Users, Shop, Technician, Skill, Category phân cấp, Service/ShopService, Orders, OrderHistory, Messages, Payment, Review và File/Media."
+          },
+          "exe201-execution-report": {
+            "title": "EXE201 · Lộ trình thực thi & Nhật ký Sprint",
+            "desc": "Bản báo cáo 8 trang đã lược gọn ghi lại lộ trình 10 tuần ra mắt, công nghệ sử dụng, đặc tả tính năng theo vai trò, mục tiêu deploy và công việc từng tuần."
+          },
+          "exe201-engineering-plan": {
+            "title": "EXE201 · Bảng phân rã công việc kỹ thuật (WBS)",
+            "desc": "Bản tổng hợp chi tiết toàn bộ 94 đầu việc Backend & Frontend qua 3 cột mốc M1–M3 (15/10 – 07/11/2025), nổi bật 34 tác vụ Backend mình phụ trách."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Checkpoint 1 · EXE101",
+            "title": "Khởi tạo ý tưởng & chốt đề tài khởi nghiệp",
+            "summary": "Thành lập nhóm SerStack (6 thành viên gồm Backend, Frontend và Media/Design), cùng brainstorm 17 ý tưởng khởi nghiệp, lọc ra 7 phương án khả thi nhất và chốt đề xuất của mình: mô hình \"Grab cho dịch vụ sửa chữa tại nhà\" — tiền thân của Service Sphere.",
+            "tasks": [
+              "Tổng hợp 17 ý tưởng khởi nghiệp đa lĩnh vực (thương mại điện tử, giáo dục, tiện ích cá nhân, dịch vụ địa phương).",
+              "Đánh giá độ khả thi, nhu cầu thực tế và năng lực triển khai của nhóm để rút gọn xuống 7 ý tưởng trọng tâm.",
+              "Viết bản brainstorm Việt/Anh đặt tên Service Sphere (\"Your 360 Service, in one click\"), phác thảo hồ sơ lịch sử sửa chữa cho thợ đến sau và bài toán xác minh thợ.",
+              "Chốt đề tài nền tảng đặt dịch vụ sửa chữa tại nhà và phân vai rõ ràng trong nhóm (2 BE, 2 FE, 2 Media/GD)."
+            ],
+            "problem": "Các ý tưởng ban đầu trải dài từ mạng xã hội ngách đến ứng dụng cần sự tham gia của cơ quan nhà nước, khiến nhóm khó chọn ra hướng đi vừa khả thi về mặt kinh doanh vừa đủ chiều sâu kỹ thuật.",
+            "decision": "Chọn mô hình sàn dịch vụ sửa chữa tại nhà vì nỗi đau khách hàng rất rõ ràng để khảo sát ngay tại đô thị, đồng thời mang lại bài toán kỹ thuật hai chiều giàu nghiệp vụ cho đội phát triển."
+          },
+          "stage-02": {
+            "label": "Checkpoint 2 · EXE101",
+            "title": "Nghiên cứu thị trường & Business Model Canvas",
+            "summary": "Hoàn thiện báo cáo nghiên cứu 21 trang, bộ slide 19 trang và Business Model Canvas v2.1 (01/07/2025) — chứng minh tính khả thi bằng dữ liệu thị trường Việt Nam & Đông Nam Á, chân dung khách hàng, Porter's Five Forces và ma trận cạnh tranh.",
+            "tasks": [
+              "Phân tích quy mô và tốc độ tăng trưởng thị trường sửa chữa/bảo trì nhà ở tại Việt Nam và Đông Nam Á.",
+              "Xây dựng chân dung khách hàng mục tiêu (hộ gia đình trung lưu đô thị, quản lý văn phòng SME) cùng nhu cầu của các cửa hàng sửa chữa.",
+              "Thực hiện phân tích Porter's Five Forces và đối chiếu ma trận đối thủ giữa thợ tự do và các ứng dụng hiện có.",
+              "Hoàn thiện Business Model Canvas v2.1 với mô hình hoa hồng 10%, ký quỹ dùng thử 3 tháng và gói Protection Plan cho đối tác."
+            ],
+            "problem": "Nếu chỉ cạnh tranh về độ tiện lợi trước thợ quen truyền thống thì rất dễ bị thay thế — khách hàng e ngại chi phí phát sinh mập mờ, còn cửa hàng nhỏ lo mất quyền kiểm soát khách hàng.",
+            "decision": "Định vị Service Sphere xoay quanh cơ chế niềm tin thay vì cạnh tranh giảm giá: bảng giá niêm yết trước, hồ sơ thợ xác minh, bảo hành 30 ngày cho khách và gói Protection Plan bảo vệ thợ khi làm việc.",
+            "media": {
+              "bmc": {
+                "title": "Checkpoint 2 · Business Model Canvas (v2.1)"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Checkpoint 3 · EXE101",
+            "title": "Prototype tương tác Figma & kiểm thử người dùng",
+            "summary": "Hiện thực hóa giải pháp thành prototype di động tương tác trên Figma (EXE101-CP3) xuyên suốt từ tìm kiếm, chọn đơn vị trên bản đồ, xem bảng giá, đặt lịch kèm ảnh/video, theo dõi thợ đến đánh giá — sau đó kiểm chứng qua khảo sát 100 người và thử nghiệm MVP.",
+            "tasks": [
+              "Thiết kế trọn bộ luồng khách hàng & đối tác trên Figma: trang chủ dịch vụ, bản đồ chọn cửa hàng, bảng giá công khai, đặt lịch, theo dõi tiến độ, ảnh nghiệm thu trước/sau và đánh giá.",
+              "Đặc tả quy trình 8 bước tại hiện trường của thợ kỹ thuật (trao đổi, thêm hạng mục giá, xác nhận hai chiều, phụ phí có ảnh minh chứng) và rà soát QA 11 trang cho toàn bộ prototype Figma (30/06 – 03/07/2025).",
+              "Quay video walkthrough đầy đủ hành trình đặt lịch và theo dõi đơn hàng của người dùng cuối.",
+              "Khảo sát 100 người dùng và tổ chức kiểm thử prototype MVP để đo lường mức độ ưu tiên tính năng."
+            ],
+            "problem": "Khảo sát kỳ vọng rất cao vào tính năng bảo hành (Guaranteed Coverage), nhưng khi dùng thử prototype, người dùng dễ bối rối nếu luồng đặt lịch và cập nhật trạng thái đơn quá nhiều bước.",
+            "decision": "Tinh gọn trải nghiệm xoay quanh hai luồng hữu ích nhất theo phản hồi thực tế — đặt dịch vụ và lịch sử/theo dõi đơn — tích hợp trực tiếp bảng giá và ảnh trước/sau ngay trên màn hình đơn hàng.",
+            "media": {
+              "figma-walkthrough": {
+                "title": "Checkpoint 3 · Video trải nghiệm prototype Figma",
+                "desc": "Video walkthrough luồng khách hàng trên prototype di động: chọn danh mục dịch vụ, tìm công ty trên bản đồ, xem bảng giá, đặt lịch kèm ảnh/video, theo dõi trạng thái thợ, nghiệm thu trước/sau và viết đánh giá."
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Checkpoint 4 · EXE101",
+            "title": "Pitch Deck khởi nghiệp cuối kỳ & mô hình tài chính",
+            "summary": "Trình bày bộ Pitch Deck 18 trang chuẩn gọi vốn (22/07/2025) tổng hợp nỗi đau thị trường, giải pháp, lợi thế cạnh tranh, kết quả khảo sát 100 người, demo MVP, chiến lược giá, BMC và dự phóng tài chính 3 năm (2025–2028) để khép lại EXE101.",
+            "tasks": [
+              "Hệ thống hóa toàn bộ dữ liệu từ CP1–CP3 thành mạch trình bày khởi nghiệp 18 trang mạch lạc.",
+              "Xây dựng bảng Báo cáo Lãi/Lỗ (P&L) chi tiết theo tháng (2026) và theo năm (2026–2028), mô phỏng điểm hòa vốn từ tháng thứ 4 và doanh thu ròng tăng từ 417 lên 598 triệu VND.",
+              "Hoạch định kế hoạch tiếp cận người dùng qua SEO, nội dung Facebook/Instagram/TikTok, ưu đãi giới thiệu và đối tác địa phương."
+            ],
+            "problem": "Các bản slide đầu còn nặng số liệu thị trường vĩ mô nhưng thiếu sự liên kết chặt chẽ giữa kết quả test MVP, bài toán tài chính và phạm vi thực thi khả thi cho EXE201.",
+            "decision": "Chỉnh sửa Pitch Deck tập trung vào bằng chứng thực tế từ khảo sát 100 người, cấu trúc gói giá rõ ràng và lộ trình triển khai phân kỳ làm đầu vào trực tiếp cho học phần EXE201."
+          },
+          "stage-05": {
+            "label": "Giai đoạn 5 · EXE201",
+            "title": "Phát triển Full-stack, triển khai DigitalOcean & kênh truyền thông",
+            "summary": "Chuyển từ bản pitch sang xây dựng và vận hành thực tế (Tháng 9 – 11/2025): chia thành 94 đầu việc Backend & Frontend qua 3 cột mốc M1–M3, phát triển MVP với Spring Boot + MySQL + React, triển khai máy chủ trên DigitalOcean và vận hành Facebook/Instagram cho kế hoạch tiếp cận khách hàng.",
+            "tasks": [
+              "Viết tài liệu yêu cầu cho 4 vai trò và thiết kế sơ đồ ERD 16 bảng bao phủ người dùng, cửa hàng, thợ kỹ thuật, kỹ năng, danh mục dịch vụ phân cấp, đơn hàng, lịch sử trạng thái, tin nhắn, thanh toán, đánh giá và tệp đính kèm dùng chung.",
+              "Xây dựng xác thực JWT trên Spring Boot (đăng ký, đăng nhập và middleware kiểm tra token) cùng nhóm API quản lý dịch vụ, kiểm tra lịch trống đặt hẹn và vòng đời đơn hàng.",
+              "Cấu hình và triển khai máy chủ Backend lên DigitalOcean để kết nối với Frontend React phục vụ các buổi demo EXE201.",
+              "Thực hiện unit/integration test Backend, tối ưu truy vấn cơ sở dữ liệu, caching và rà soát bảo mật cơ bản ở cột mốc M3.",
+              "Phối hợp cùng nhóm Media xây dựng và vận hành kênh Facebook, Instagram của Service Sphere cho Outcome 2 (Customer Acquisition Plan)."
+            ],
+            "problem": "Chuyển đổi nhóm sinh viên 6 người từ prototype Figma sang hệ thống đa vai trò (khách hàng, chủ cửa hàng, thợ kỹ thuật) đồng thời chạy truyền thông trong cùng một học kỳ tạo áp lực lớn về tích hợp, độ phức tạp dữ liệu và triển khai.",
+            "decision": "Chia lộ trình kỹ thuật thành 3 cột mốc rõ ràng (M1 Schema/Auth/Services/Bookings, M2 Đơn hàng & Thanh toán giả lập, M3 Kiểm thử/Tối ưu/Tài liệu), tinh gọn schema ở Review 1 (23/09/2025) bằng cách bỏ bảng giá theo giờ phức tạp và áp dụng DTO File/Media đa hình, ưu tiên deploy sớm cụm API cốt lõi lên DigitalOcean.",
+            "media": {
+              "database-erd": {
+                "title": "Giai đoạn 5 · Sơ đồ Cơ sở dữ liệu quan hệ (ERD 16 bảng)"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Hành trình đưa Service Sphere đi qua cả EXE101 lẫn EXE201 giúp mình kết nối hai góc nhìn hiếm khi gặp nhau trong các môn học lập trình thông thường:"
+        ],
+        "conclusionPoints": [
+          "Kiểm chứng trước khi viết code: dữ liệu khảo sát 100 người và kiểm thử Figma đã định hình lại ưu tiên xoay quanh bảng giá minh bạch, đặt lịch gọn nhẹ và theo dõi đơn hàng rõ ràng trước khi nhóm viết endpoint Spring Boot đầu tiên.",
+          "Hiểu nghiệp vụ giúp thiết kế Backend sạch hơn: việc chuyển hóa các quy tắc sàn thực tế (kiểm tra quyền chủ shop, phân công thợ, xác nhận đơn hai chiều, điều kiện bảo hành) thành schema và REST contract giúp bám sát tiến độ từng cột mốc.",
+          "Ra mắt sản phẩm không chỉ là lập trình: tự tay deploy lên DigitalOcean song song với vận hành kênh Facebook/Instagram cho thấy khoảng cách thực tế giữa bản chạy trên localhost và sản phẩm sẵn sàng đưa tới người dùng."
+        ],
+        "note": [
+          "Máy chủ DigitalOcean dùng trong học phần EXE201 đã được tắt sau khi kết thúc môn học và mã nguồn Backend hiện ở chế độ riêng tư, nên dự án không còn đường dẫn live demo trực tuyến.",
+          "Toàn bộ minh chứng còn lại của hành trình đều được lưu giữ tại đây: prototype tương tác Figma kèm video walkthrough, mã nguồn Frontend công khai, các kênh Facebook/Instagram đang hoạt động cùng trọn bộ tài liệu từ Checkpoint 1 đến giai đoạn kỹ thuật EXE201."
+        ]
+      },
+      "flms": {
+        "title": "FLMS",
+        "subtitle": "Hệ thống Quản\u00A0lý Học\u00A0tập FPT",
+        "heroImageLabel": "Chứng nhận OJT 2025",
+        "summary": "Xây dựng trên Java / Spring Boot trong 4 tháng thực tập OJT tại FPT Software Academy TP.HCM (Nhóm\u00A003 · 9,2/10, loại A) — phụ trách phân hệ Quiz & Assessment, luồng xử lý Excel/PDF/DOCX và tích hợp AI (DeepSeek/Ollama) hỗ trợ tạo đề, chấm bài.",
+        "roleValue": "Java / Spring Boot Developer · Nhóm 03 (HCM25_CPL_JAVA_03)",
+        "timeframeValue": "4 tháng · Tháng 1–4/2025 (Thực tập OJT FPT Software)",
+        "overview": "FLMS (FPT Learning Management System / LMS2025) là ứng dụng web quy mô doanh nghiệp được phát triển trong kỳ thực tập OJT tại FPT Software Academy TP.HCM (Đợt FU_Spring · HCM25_CPL_JAVA_03, Nhóm 03).\n\nXây dựng bằng Java, Spring Boot, Spring Data JPA, Thymeleaf, PostgreSQL và Nginx, hệ thống phục vụ sinh viên, giảng viên và quản trị viên xuyên suốt quá trình học tập, làm Quiz, làm bài đánh giá lý thuyết kết hợp lập trình (Assessment), chấm điểm và xuất báo cáo.\n\nTrong 4 tháng thực tập, mình trực tiếp phụ trách các phân hệ cốt lõi gồm ngân hàng Quiz & câu hỏi, luồng Import/Export Excel có cơ chế tự xử lý lỗi dữ liệu, trọn bộ quy trình làm bài và chấm điểm Assessment, quản lý điểm môn học theo trọng số, xuất báo cáo đa định dạng (PDF/DOCX/TXT/HTML) và tích hợp AI chuyển đổi linh hoạt giữa DeepSeek/Ollama để tạo Quiz, gợi ý nhận xét chấm bài và tạo bài tập lập trình. Qua quá trình đó, mình bứt phá từ khởi đầu khó khăn ở tháng 1 (GPA 64 / C) lên chuỗi điểm tuyệt đối 100/100 (A+ kèm +1,0 điểm thưởng) và khép lại kỳ OJT với kết quả 9,2/10.",
+        "requirements": [
+          "Quản lý trọn vẹn Quiz & ngân hàng câu hỏi: CRUD câu hỏi kèm đáp án động, sao chép câu hỏi giữa các Quiz, thêm nhiều câu hỏi cùng lúc và gắn vào từng mục (section) của khóa học.",
+          "Luồng Import/Export và in Excel ổn định: tải file mẫu, tự tạo mới hoặc gán mặc định khi thiếu khóa học hay loại bài đánh giá, xuất chi tiết Assessment ra 2 sheet (bài tập lập trình & câu hỏi) và kiểm thử chịu tải hơn 2.000 câu hỏi.",
+          "Luồng làm Quiz & Assessment cho sinh viên: cảnh báo câu bỏ sót trước khi nộp, chấm điểm tự động kèm đánh dấu câu sai, hỗ trợ song song câu hỏi lý thuyết lẫn bài tập lập trình (chạy thử code với dữ liệu đầu vào tùy chỉnh) và nộp tệp hoặc link Google Docs.",
+          "Giao diện chấm bài cho giảng viên: xem trước bài nộp, tổng hợp điểm trắc nghiệm và số test case đạt, tự động cập nhật tổng điểm câu hỏi khi chỉnh sửa và tạo AI Feedback kèm điểm gợi ý cho từng bài làm.",
+          "Quản lý điểm khóa học theo trọng số: chỉnh sửa điểm hàng loạt tự động tính theo hệ số từng bài đánh giá, Import/Export bảng điểm qua Excel, xử lý an toàn trường hợp sinh viên chưa nộp bài và tự động cập nhật điểm tổng kết môn.",
+          "Báo cáo kết quả đánh giá của sinh viên: lọc theo loại bài đánh giá và khóa học, hỗ trợ xuất 4 định dạng PDF, DOCX, TXT và HTML (kèm biểu đồ tổng hợp).",
+          "Tích hợp AI linh hoạt (DeepSeek Free / Ollama): tạo hàng loạt Quiz và câu hỏi (trắc nghiệm, đúng/sai, tự luận hoặc ngẫu nhiên) cùng bài tập lập trình kèm bộ test case công khai và ẩn định dạng JSON."
+        ],
+        "documents": {
+          "personal-reports": "Báo cáo tiến độ cá nhân (HTML)",
+          "evaluations": "Đánh giá thực tập chính thức FPT Software"
+        },
+        "documentFiles": {
+          "report-01": {
+            "title": "Báo cáo 1 · 09/01 – 21/01/2025",
+            "desc": "Khởi tạo phân hệ Assessment, vướng mắc thiếu template ngày 18/01 và kế hoạch ôn tập nền tảng Java & Spring Boot."
+          },
+          "report-02": {
+            "title": "Báo cáo 2 · 10/02 – 17/02/2025",
+            "desc": "Xây dựng CRUD, Import/Export và in câu hỏi, thiết kế lại giao diện Quiz và merge mã nguồn lên GitHub."
+          },
+          "report-03": {
+            "title": "Báo cáo 3 · 18/02 – 28/02/2025",
+            "desc": "Hoàn thiện chi tiết Quiz, quản lý đáp án, sao chép câu hỏi giữa các Quiz, Excel template và kiểm thử tải hơn 2.000 câu hỏi."
+          },
+          "report-04": {
+            "title": "Báo cáo 4 · 28/02 – 10/03/2025",
+            "desc": "Bổ sung kiểm lỗi Import Excel cho Quiz/Assessment, xuất Assessment 2 sheet, công cụ AI tạo Quiz và chuyển nhà cung cấp từ Ollama sang DeepSeek."
+          },
+          "report-05": {
+            "title": "Báo cáo 5 · 14/03 – 28/03/2025",
+            "desc": "Hoàn thiện luồng làm Quiz & Assessment cho sinh viên (chạy code trực tuyến, nộp tệp/Google Docs), giao diện chấm bài giảng viên, AI Feedback theo từng bài và nhập điểm khóa học."
+          },
+          "report-06": {
+            "title": "Báo cáo 6 · 28/03 – 04/04/2025",
+            "desc": "Chỉnh sửa điểm nhiều sinh viên theo trọng số, Import bảng điểm Assessment từ Excel, xuất báo cáo 4 định dạng (PDF/DOCX/TXT/HTML) và AI tạo bài tập lập trình."
+          },
+          "eval-jan": {
+            "title": "Đánh giá Tháng 1/2025 · GPA 64 (C)",
+            "desc": "Đánh giá chính thức từ FPT Software Academy — Chuyên môn 4,9 · Kỷ luật 10,0 · 0 buổi nghỉ."
+          },
+          "eval-feb": {
+            "title": "Đánh giá Tháng 2/2025 · GPA 95 (A+)",
+            "desc": "Đánh giá chính thức từ FPT Software Academy — Chuyên môn 9,3 · Kỷ luật 10,0 · Ghi nhận tinh thần làm việc độc lập và nhiệt tình."
+          },
+          "eval-mar": {
+            "title": "Đánh giá Tháng 3/2025 · GPA 100 (A+)",
+            "desc": "Đánh giá chính thức từ FPT Software Academy — Chuyên môn 10,0 · Kỷ luật 10,0 · +1,0 điểm thưởng vì trách nhiệm và nhiều ý tưởng tốt."
+          },
+          "eval-apr": {
+            "title": "Đánh giá Tháng 4/2025 · GPA 100 (A+)",
+            "desc": "Đánh giá chính thức từ FPT Software Academy — Chuyên môn 10,0 · Kỷ luật 10,0 · +1,0 điểm thưởng vì sự nhiệt tình và xử lý đa dạng đầu việc."
+          },
+          "eval-final": {
+            "title": "Kết quả OJT 2025 Chung cuộc · 9,2 / 10 (A)",
+            "desc": "Kết quả chính thức từ FPT Software Academy — Chuyên môn 8,8 (40%) · Kỹ năng mềm 8,8 (30%) · Thái độ 10,0 (30%)."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Giai đoạn 1 · Tháng 1/2025 (GPA 64 · C)",
+            "title": "Hòa nhập OJT, củng cố Spring Boot & vướng mắc ban đầu ở Assessment",
+            "summary": "Gia nhập FPT Software Academy TP.HCM (Đợt FU_Spring · HCM25_CPL_JAVA_03, Nhóm 03) trên hệ thống LMS2025. Lần thử đầu tiên xây dựng phân hệ Assessment chưa chạy được do thiếu template chung và lỗ hổng Spring Boot, tạo cú hích cảnh tỉnh ở tháng 1 (GPA 64 · C).",
+            "tasks": [
+              "Làm quen kiến trúc mã nguồn doanh nghiệp Spring Boot + Thymeleaf + PostgreSQL + Nginx của Nhóm 03.",
+              "Khởi tạo tầng Controller, Service cho phân hệ Assessment và triển khai phân trang danh sách.",
+              "Hệ thống hóa lại nền tảng Java và Spring Boot để lấp khoảng trống kỹ thuật ban đầu."
+            ],
+            "problem": "Ngày 18/01, phân hệ Assessment không chạy được vì bộ template giao diện dùng chung chưa hoàn thiện đồng thời tốc độ xử lý Spring Boot MVC của mình chưa theo kịp tiến độ lớp — dẫn tới điểm chuyên môn 4,9 (GPA 64, mức C).",
+            "decision": "Xem nhận xét của trainer là mốc điều chỉnh rõ ràng: ôn tập bài bản Java/Spring Boot, đồng bộ sát với nhóm về template chung và chuyển sang bàn giao từng đầu việc nhỏ đã kiểm chứng mỗi tuần.",
+            "media": {
+              "eval-jan": {
+                "title": "Tháng 1/2025 · Đánh giá chính thức của Trainer (GPA 64 · C)"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Giai đoạn 2 · Tháng 2/2025 (GPA 95 · A+)",
+            "title": "Bứt phá: Thiết kế lại Quiz & ngân hàng câu hỏi cùng luồng Import/Export Excel",
+            "summary": "Bật tăng từ mức C lên A+ (GPA 95, Chuyên môn 9,3) khi trực tiếp phụ trách trọn vẹn phân hệ Quiz & ngân hàng câu hỏi — hoàn thiện quản lý đáp án động, sao chép câu hỏi giữa các Quiz và luồng Import/Export/in Excel theo mẫu.",
+            "tasks": [
+              "Thiết kế lại màn hình chi tiết Quiz và CRUD câu hỏi, hỗ trợ thêm/sửa/xóa đáp án trực tiếp và xóa hàng loạt câu hỏi khỏi Quiz.",
+              "Xây dựng luồng tái sử dụng câu hỏi: thêm lẻ hoặc thêm toàn bộ câu hỏi từ Quiz khác, hỗ trợ thêm nhiều câu cùng lúc.",
+              "Hoàn thiện tải template Excel, Import câu hỏi, Export câu hỏi kèm đáp án và chế độ in, merge sạch lên GitHub."
+            ],
+            "problem": "Khi thử tải Import hơn 2.000 câu hỏi trong một lần, chức năng chạy đúng nhưng trang hiển thị tải rất chậm; giữa tháng trainer cũng góp ý cần đẩy nhanh tốc độ hoàn thiện phân hệ Quiz.",
+            "decision": "Ưu tiên chốt vững luồng CRUD và quản lý đáp án trước, tăng nhịp độ bàn giao theo từng commit gọn và khoanh vùng vấn đề tải trang lớn để tối ưu truy vấn — đạt A+ cuối tháng cùng đánh giá làm việc độc lập, nhiệt tình.",
+            "media": {
+              "eval-feb": {
+                "title": "Tháng 2/2025 · Đánh giá chính thức của Trainer (GPA 95 · A+)"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Giai đoạn 3 · Tháng 3/2025 (GPA 100 · A+)",
+            "title": "AI tạo Quiz, Import Excel an toàn & luồng chấm điểm Assessment",
+            "summary": "Đạt điểm tuyệt đối 100/100 (Chuyên môn 10,0 + 1,0 điểm thưởng) nhờ bàn giao hàng loạt tính năng chiều sâu: cơ chế kiểm lỗi Import Excel an toàn, công cụ AI tạo Quiz chuyển đổi DeepSeek/Ollama và trọn bộ luồng làm bài & chấm điểm Assessment có AI Feedback.",
+            "tasks": [
+              "Bổ sung kiểm lỗi cho Import Excel Quiz và Assessment: tự động tạo mới khóa học hoặc loại bài đánh giá chưa có, gán giá trị mặc định khi ô trống, kèm Export chi tiết Assessment ra 2 sheet (bài tập lập trình & câu hỏi).",
+              "Xây dựng tính năng AI tạo Quiz và câu hỏi theo nhiều dạng (trắc nghiệm, đúng/sai, tự luận, ngẫu nhiên), hỗ trợ tạo nhiều Quiz cùng lúc và chọn lưu linh hoạt.",
+              "Chuyển đổi mô hình AI chính từ Ollama nội bộ sang DeepSeek (Free) nhưng vẫn giữ khả năng chuyển lại Ollama khi cần.",
+              "Hoàn thiện luồng làm Quiz/Assessment cho sinh viên (cảnh báo câu bỏ sót, tab lập trình chạy thử code với dữ liệu đầu vào tùy chỉnh, nộp tệp & link Google Docs) cùng giao diện chấm điểm cho giảng viên: hiển thị số test case đạt, tự cập nhật tổng điểm câu hỏi, tạo AI Feedback riêng cho từng bài và màn hình nhập điểm."
+            ],
+            "problem": "File Excel nhập lỗi thiếu khóa học hoặc loại bài đánh giá dễ làm gãy quá trình Import; gọi Ollama nội bộ khiến thời gian AI tạo câu hỏi quá lâu; đồng thời trang nộp Assessment phía sinh viên cần xử lý kỹ JavaScript khi kết hợp câu hỏi, bài code và tệp đính kèm.",
+            "decision": "Thiết kế luồng Import tự xử lý lỗi bằng cách tự tạo bản ghi thiếu hoặc gán mặc định, chuyển sang DeepSeek (Free) để cải thiện tốc độ phản hồi AI và tách bạch luồng xem trước bài nộp với giao diện chấm điểm có AI Feedback riêng cho từng bài.",
+            "media": {
+              "eval-mar": {
+                "title": "Tháng 3/2025 · Đánh giá chính thức của Trainer (GPA 100 · A+)"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Giai đoạn 4 · Tháng 4/2025 (GPA 100 · A+)",
+            "title": "Điểm khóa học theo trọng số, báo cáo 4 định dạng & AI tạo bài tập lập trình",
+            "summary": "Giữ vững điểm tuyệt đối 100/100 (Chuyên môn 10,0 + 1,0 điểm thưởng) ở chặng nước rút với các công cụ học vụ đa phân hệ: chỉnh sửa điểm nhiều sinh viên theo trọng số, Import điểm Excel, xuất báo cáo 4 định dạng có biểu đồ và AI tạo bài lập trình kèm test case.",
+            "tasks": [
+              "Xây dựng màn hình chỉnh sửa điểm khóa học hàng loạt, tự tính điểm theo hệ số từng bài đánh giá và đồng bộ trực tiếp lên bảng điểm chung.",
+              "Triển khai Export bảng điểm Assessment ra Excel và Import ngược hàng loạt, xử lý an toàn trường hợp sinh viên chưa nộp bài và tự động cập nhật điểm tổng kết môn.",
+              "Phát triển màn hình báo cáo kết quả đánh giá lọc theo loại bài và khóa học, hỗ trợ xuất 4 định dạng: PDF, Word (DOCX), TXT và HTML (kèm biểu đồ thống kê).",
+              "Xây dựng công cụ AI tạo bài tập lập trình theo số lượng, khóa học, ngôn ngữ, độ khó và bộ test case công khai/ẩn, kèm bước rà soát trước khi lưu vào ngân hàng bài tập."
+            ],
+            "problem": "Giảng viên cần nhập điểm hàng loạt ngoài hệ thống qua Excel mà không làm sai lệch điểm của sinh viên chưa nộp bài, đồng thời mất nhiều thời gian khi soạn bài tập lập trình kèm bộ test case công khai và ẩn có cấu trúc chuẩn.",
+            "decision": "Kết hợp xuất file Excel bảng điểm sẵn theo khóa học với cơ chế bỏ qua an toàn các dòng chưa nộp khi Import, chuẩn hóa luồng xuất báo cáo 4 định dạng trên cùng tập dữ liệu đã lọc và gắn bước người dùng rà soát test case định dạng JSON trước khi lưu bài lập trình do AI tạo.",
+            "media": {
+              "eval-apr": {
+                "title": "Tháng 4/2025 · Đánh giá chính thức của Trainer (GPA 100 · A+)"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Giai đoạn 5 · Chung cuộc (9,2 / 10 · A)",
+            "title": "Đánh giá OJT cuối kỳ & Tổng kết Nhóm 03",
+            "summary": "Hoàn thành xuất sắc kỳ thực tập OJT 4 tháng tại FPT Software Academy TP.HCM vào ngày 15/04/2025 với điểm tổng kết 9,2/10 (Xếp loại A) — gồm 8,8 Kiến thức chuyên môn, 8,8 Kỹ năng mềm và 10,0 Thái độ cùng 0 buổi vắng/đi trễ.",
+            "tasks": [
+              "Tổng hợp đầy đủ 6 báo cáo tiến độ cá nhân kèm hơn 112 ảnh chụp giao diện, mã nguồn và kiểm thử.",
+              "Đóng góp hoàn thiện báo cáo tổng kết thực tập của Nhóm 03 và bàn giao sản phẩm cuối kỳ.",
+              "Đạt chứng nhận hoàn thành chương trình OJT 2025 tại FPT Software Academy TP.HCM (9,2/10 · Loại A)."
+            ],
+            "problem": "",
+            "decision": "",
+            "media": {
+              "eval-final": {
+                "title": "15/04/2025 · Kết quả Đánh giá OJT Chung cuộc (9,2 / 10 · Loại A)"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Bốn tháng thực chiến trong nhánh Java tại FPT Software Academy đã thay đổi hoàn toàn cách mình tiếp cận kỹ thuật Spring Boot doanh nghiệp:"
+        ],
+        "conclusionPoints": [
+          "Sự bền bỉ tạo ra bứt phá nhanh: khởi đầu ở GPA 64 (C) vào tháng 1 buộc mình kỷ luật hơn trong việc ôn nền tảng, debug bài bản và chia nhỏ commit có kiểm chứng — tạo nên chuỗi điểm tuyệt đối 100/100 (A+ kèm thưởng) ngay sau đó.",
+          "Luôn phòng thủ trước dữ liệu thực tế: xây dựng luồng Import Excel tự xử lý lỗi (tự tạo bản ghi thiếu, bỏ qua an toàn trường hợp chưa nộp bài) và xuất báo cáo 4 định dạng (PDF/DOCX/TXT/HTML) giúp mình quen tư duy thiết kế an toàn trước dữ liệu đầu vào lộn xộn.",
+          "Tích hợp AI hiệu quả cần chốt chặn con người: chuyển từ Ollama sang DeepSeek để tăng tốc và để giảng viên luôn là người lọc chọn câu hỏi/bài tập cũng như quyết định điểm cuối giúp AI thật sự hữu ích trong quy trình học vụ."
+        ],
+        "note": [
+          "FLMS (LMS2025) được phát triển trong môi trường OJT nội bộ của FPT Software Academy TP.HCM (HCM25_CPL_JAVA_03, Nhóm 03), nên mã nguồn dự án không được công khai.",
+          "Thay vào đó, toàn bộ dấu ấn đóng góp cá nhân của mình đều được lưu giữ trực tiếp tại đây: trọn bộ 6 báo cáo tiến độ dạng HTML (kèm hơn 112 ảnh chụp giao diện & IntelliJ thực tế), các bảng đánh giá chính thức từ Trainer (64 → 95 → 100 → 100 → Chung cuộc 9,2/10) và chứng nhận hoàn thành OJT 2025."
+        ]
+      },
+      "linkify": {
+        "title": "Linkify",
+        "subtitle": "Mạng xã hội Tìm kiếm Việc\u00A0làm",
+        "repositoryLabel": "Mã nguồn Backend",
+        "secondaryRepositoryLabel": "Mã nguồn Frontend",
+        "summary": "Dự án nhóm thứ hai (SWD392 · Nhóm\u00A0T1MU) kết nối ứng viên, nhà tuyển dụng và doanh nghiệp qua bảng tin nghề nghiệp, hồ sơ CV, quản lý ứng tuyển và chat thời gian thực bằng Java Spring Boot, React, MySQL, JWT/OAuth2 và WebSocket.",
+        "roleValue": "Backend Developer (Java / Spring Boot) · Nhóm\u00A0T1MU (5 thành viên)",
+        "timeframeValue": "10 tuần · Tháng 5–7/2025 (SWD392)",
+        "overview": "Linkify (\"Where opportunities meet talent\") là dự án phần mềm làm việc nhóm thứ hai của mình — nền tảng mạng xã hội nghề nghiệp chuyên về tìm kiếm việc làm và tuyển dụng, do nhóm T1MU (5 thành viên) phát triển trong môn Kiến trúc & Thiết kế Phần mềm (SWD392 · Kỳ Summer 2025) tại Đại học FPT.\n\nNgười tìm việc thường phải chuyển đổi giữa nhiều trang tuyển dụng rời rạc, công cụ tạo CV riêng và mạng xã hội thông thường, trong khi nhà tuyển dụng thiếu một nền tảng tập trung để đăng tin, trao đổi với ứng viên và theo dõi hồ sơ. Linkify hợp nhất cả hai phía với bảng tin nghề nghiệp, tin tuyển dụng có cấu trúc, hồ sơ phân quyền theo vai trò, theo dõi trạng thái ứng tuyển và tương tác thời gian thực.\n\nỞ vai trò Backend Developer trên nhánh Java Spring Boot + MySQL, mình trực tiếp đề xuất phạm vi các phân hệ cốt lõi (xác thực, bài đăng cá nhân & tuyển dụng, hồ sơ kèm xuất/nhập CV PDF, nhóm & chat, cơ chế ưu tiên hiển thị bảng tin), đồng biên soạn bộ tài liệu kiến trúc & UML gồm 5 tác nhân, 69 Use Case và 40 quy tắc nghiệp vụ, đồng thời xây dựng các REST API kết nối với giao diện React xuyên suốt 10 tuần review.",
+        "requirements": [
+          "Phân quyền chặt chẽ theo 5 vai trò: khách (guest), người tìm việc, quản lý tuyển dụng, doanh nghiệp và quản trị viên.",
+          "Xác thực & quản lý hồ sơ: đăng nhập bằng email/mật khẩu, kiểm tra trùng email khi đăng ký, khôi phục mật khẩu, đăng nhập Google OAuth2, quản lý phiên JWT và hồ sơ theo vai trò kèm xuất/nhập CV định dạng PDF.",
+          "Tìm kiếm việc làm & doanh nghiệp: tìm việc theo từ khóa, lọc đa tiêu chí (ngành nghề, địa điểm, mức lương), xem hồ sơ công ty, lưu việc làm và nhắc đăng ký khi khách tương tác.",
+          "Quản lý bài đăng: đăng bài chia sẻ cá nhân và tin tuyển dụng có cấu trúc (địa điểm, thanh trượt mức lương, kỹ năng yêu cầu, trạng thái mở/đóng), chỉnh sửa, xóa và theo dõi lượt xem/ứng tuyển.",
+          "Tương tác xã hội & nhắn tin: thích, bình luận, chia sẻ bài viết, quản lý nhóm và nhắn tin/thông báo thời gian thực qua WebSocket.",
+          "Quản lý ứng tuyển & tuyển dụng: nộp hồ sơ, theo dõi vòng đời trạng thái đơn (nháp → đã nộp → đã xem → chọn lọc (Shortlisted) → đã hẹn phỏng vấn → trúng tuyển/từ chối/đã rút), lên lịch phỏng vấn và đánh giá hai chiều.",
+          "Kiểm duyệt & quản trị hệ thống: quản lý vai trò người dùng, huy hiệu xác minh doanh nghiệp, kiểm duyệt bài đăng/báo cáo vi phạm, audit log và thống kê vận hành."
+        ],
+        "diagrams": {
+          "system-high-level": {
+            "title": "Kiến trúc tổng thể hệ thống (High-Level Design)",
+            "caption": "Giao diện Client, cụm dịch vụ Spring Boot REST/WebSocket, MySQL & tích hợp ngoài",
+            "desc": "Sơ đồ kiến trúc phân hệ mức cao kết nối giao diện React tới các dịch vụ mô-đun trong Spring Boot (Auth, User, Job, Application, Chat, Notification, Analytics, Admin) cùng cơ sở dữ liệu MySQL và các dịch vụ ngoài.",
+            "recap": [
+              "Tầng giao diện (Client): Xử lý đăng nhập/đăng ký, hồ sơ cá nhân, tìm kiếm & lọc việc làm, chi tiết & nộp đơn, khung chat, bảng thông báo và trang quản trị.",
+              "Phân tách dịch vụ Backend: 8 nhóm dịch vụ tách bạch trong máy chủ Spring Boot REST/WebSocket gồm xác thực, người dùng, gợi ý việc làm, đơn ứng tuyển, chat thời gian thực, thông báo, phân tích và kiểm duyệt.",
+              "Lưu trữ & tích hợp ngoài: Cơ sở dữ liệu quan hệ MySQL cho các thực thể cốt lõi (User, JobPost, Application, ChatMessage, Comment, Notification, Log & Report), kết hợp hướng mở rộng tới Email SMTP, lưu trữ đám mây và lịch phỏng vấn Zoom/Google Meet."
+            ]
+          },
+          "context-diagram": {
+            "title": "Sơ đồ ngữ cảnh hệ thống (Context Diagram)",
+            "caption": "Ranh giới hệ thống với 5 tác nhân và các luồng dữ liệu chính",
+            "desc": "Xác định ranh giới hệ thống Linkify cùng toàn bộ luồng dữ liệu đầu vào/đầu ra giữa khách, người tìm việc, quản lý tuyển dụng, doanh nghiệp và quản trị viên.",
+            "recap": [
+              "Khách (Guest): Truy cập trang chủ công khai, tin tuyển dụng và bài viết nghề nghiệp trước khi đăng ký tài khoản.",
+              "Người tìm việc (Job Seeker): Quản lý hồ sơ/CV cá nhân và nộp đơn; nhận danh sách việc làm, gợi ý phù hợp và thông báo trạng thái.",
+              "Quản lý tuyển dụng & doanh nghiệp: Vận hành quy trình tuyển dụng, xây dựng thương hiệu công ty và quản lý nhân sự tuyển dụng; nhận dữ liệu ứng viên và báo cáo hiệu suất.",
+              "Quản trị viên (Administrator): Điều hành phân quyền, kiểm duyệt nội dung và giám sát thống kê, cảnh báo toàn hệ thống."
+            ]
+          },
+          "use-case-diagram": {
+            "title": "Sơ đồ Use Case (5 tác nhân · 69 Use Case)",
+            "caption": "Tương tác của các tác nhân trên xác thực, bài đăng, hồ sơ, chat và quản trị",
+            "desc": "Tổng hợp đầy đủ 5 tác nhân và các cụm chức năng cốt lõi — làm rõ các quan hệ include/extend như kiểm tra email khi đăng ký, đăng nhập Gmail, nhập CV vào hồ sơ và rút đơn ứng tuyển.",
+            "recap": [
+              "Cụm xác thực trung tâm: Luồng đăng nhập mở rộng sang quên mật khẩu và đăng nhập Gmail; luồng đăng ký bao gồm kiểm tra trùng lặp email.",
+              "Nhóm chức năng người tìm việc: Duyệt/lọc việc làm & bài viết, lưu việc, quản lý bài viết cá nhân, tạo/xuất/nhập CV, nộp đơn và theo dõi hoặc rút đơn.",
+              "Nhóm chức năng tuyển dụng & quản trị: Doanh nghiệp và quản lý tuyển dụng quản lý tin tuyển dụng (CRUD, đóng tin, xem/duyệt ứng viên) và nhắn tin; quản trị viên quản lý phân quyền, báo cáo vi phạm, thống kê và nhật ký hệ thống."
+            ]
+          },
+          "database-erd": {
+            "title": "Sơ đồ thực thể quan hệ (ERD · 17 bảng)",
+            "caption": "Người dùng, vai trò, hồ sơ năng lực, bài đăng, đơn ứng tuyển, nhóm, chat & nhật ký",
+            "desc": "Sơ đồ ERD thiết kế trên dbdiagram.io mô hình hóa trọn bộ dữ liệu hồ sơ người dùng, bài đăng, đơn ứng tuyển, nhắn tin nhóm/cá nhân và kiểm duyệt.",
+            "recap": [
+              "Định danh & hồ sơ năng lực: Bảng User liên kết với Role, Education, Experience, Certification, Skill và Major phục vụ xây dựng hồ sơ chi tiết và xuất CV.",
+              "Cốt lõi tuyển dụng: Bảng Post (tiêu đề, ngành nghề, địa điểm, mức lương, lượt xem, trạng thái, liên kết kỹ năng) nối với Application (file CV, trạng thái, loại đối tượng, mốc thời gian).",
+              "Mạng xã hội & giao tiếp thời gian thực: Group, GroupMember, GroupRole, GroupMessage và ChatMessage 1-1 hỗ trợ đính kèm tệp.",
+              "Quản trị & an toàn: Notification, Report (người báo cáo, đối tượng, trạng thái xử lý), SystemLog lưu vết thao tác và kho tài nguyên chia sẻ nghề nghiệp."
+            ]
+          },
+          "package-diagram": {
+            "title": "Sơ đồ gói Spring Boot (9 Package)",
+            "caption": "Phân lớp mô-đun Backend Java theo nghiệp vụ, tầng Repository và tiện ích dùng chung",
+            "desc": "Mô tả cách tổ chức mã nguồn Java Spring Boot thành 9 package (auth, user, job, application, chat, notification, admin, repository, common) với phân tầng phụ thuộc rõ ràng hướng về tầng JPA Repository và lớp tiện ích chung.",
+            "recap": [
+              "Các package nghiệp vụ: auth (JWT & Google OAuth2), user (hồ sơ & phân tích CV), job (CRUD bài đăng & gợi ý việc làm), application (nộp đơn & cập nhật trạng thái), chat (WebSocket handler & tin nhắn), notification (thông báo & lịch email) và admin (kiểm duyệt, phân quyền, báo cáo).",
+              "Hạ tầng dùng chung: repository gom các giao diện Spring Data JPA thao tác MySQL; common cung cấp ApiResponse, BaseEntity và bộ xử lý ngoại lệ ExceptionHandler."
+            ]
+          },
+          "class-diagram": {
+            "title": "Sơ đồ lớp Backend cốt lõi (Class Diagram)",
+            "caption": "Controller, DAO, Domain Bean, RequestFilter & các lớp tiện ích kiểm tra dữ liệu",
+            "desc": "Góc nhìn thiết kế hướng đối tượng cho hai phân hệ cốt lõi Post và Application — thể hiện luồng xử lý từ Controller xuống DAO, kế thừa lớp nền và lớp lọc request, kiểm tra dữ liệu dùng chung.",
+            "recap": [
+              "Cấu trúc kế thừa phân tầng: PostController và ApplicationController kế thừa BaseController; PostDao và ApplicationDao kế thừa BaseDao; PostBean, ApplicationBean và UserBean kế thừa BaseBean.",
+              "Tiện ích dùng chung: RequestFilter xác thực yêu cầu đầu vào sang ngữ cảnh UserBean, trong khi ValidationUtil và DateTimeUtil chuẩn hóa kiểm tra hợp lệ và mốc thời gian."
+            ]
+          },
+          "application-state": {
+            "title": "Sơ đồ trạng thái đơn ứng tuyển (State Diagram)",
+            "caption": "Máy trạng thái đầy đủ từ nháp qua lịch phỏng vấn đến các trạng thái kết thúc",
+            "desc": "Mô hình hóa mọi chuyển đổi trạng thái hợp lệ của một đơn ứng tuyển — kiểm soát chặt chẽ tiến trình duyệt hồ sơ của HR, thao tác rút đơn của ứng viên và kết quả cuối cùng.",
+            "recap": [
+              "Tiến trình xử lý chính: Draft (nháp) → Submitted (đã nộp) → Viewed (HR đã xem) → Shortlisted (chọn lọc) → Interview Scheduled (đã hẹn phỏng vấn).",
+              "Chuyển tiếp linh hoạt: Đơn có thể đi thẳng từ Submitted sang Shortlisted, hoặc chuyển sang Rejected (HR từ chối) / Withdrawn (ứng viên rút đơn) từ bất kỳ giai đoạn đang xử lý nào.",
+              "Trạng thái kết thúc: Accepted, Rejected và Withdrawn khép lại vòng đời đơn ứng tuyển và kích hoạt thông báo trạng thái thời gian thực."
+            ]
+          }
+        },
+        "documents": {
+          "specification": "Báo cáo Kiến trúc & Đặc tả Chức năng",
+          "tracking": "Lịch trình môn học & Nhật ký Review (T1MU)"
+        },
+        "documentFiles": {
+          "course-project-report": {
+            "title": "Báo cáo Dự án môn SWD392 (Nhóm\u00A0T1MU · HTML)",
+            "desc": "Tài liệu tổng hợp đầy đủ (~199 trang): tổng quan, 69 Use Case, 60 đặc tả chi tiết kèm Activity Diagram, 40 quy tắc nghiệp vụ, sơ đồ phân tích/thiết kế UML-ERD và 13 ảnh giao diện Linkify thực tế."
+          },
+          "functional-requirements": {
+            "title": "Đặc tả Chức năng & 5 Luồng nghiệp vụ cốt lõi (PDF)",
+            "desc": "Tài liệu 36 trang lưu lại bản nháp FE-01–FE-06, đề xuất chức năng theo từng thành viên (gồm 39 chức năng nhánh Backend mình đề xuất), danh sách 71 chức năng và 5 workflow theo vai trò."
+          },
+          "course-tracking": {
+            "title": "Theo dõi Tiến độ & Lịch trình SWD392 Nhóm\u00A0T1MU (HTML)",
+            "desc": "Bản lọc riêng cho nhóm T1MU từ bảng theo dõi môn SWD392: danh sách thành viên, link mã nguồn, nhận xét giảng viên theo từng buổi (17/05 – 02/07/2025), lịch 10 tuần và checklist bảo vệ cuối kỳ."
+          },
+          "report-phase-01": {
+            "title": "Báo cáo Phần\u00A01 · Tổng quan, Tác nhân, Ngữ cảnh & Use Case (HTML)",
+            "desc": "Trích xuất Mục I & II.1–II.5.2: phạm vi dự án, 6 nhóm tính năng lớn, Sơ đồ ngữ cảnh, yêu cầu phi chức năng, 5 tác nhân, Sơ đồ Use Case và danh mục 69 Use Case."
+          },
+          "report-phase-02": {
+            "title": "Báo cáo Phần\u00A02 · ERD, Mô hình phân tích, 40 Quy tắc nghiệp vụ & DB (HTML)",
+            "desc": "Trích xuất Mục II.6, III.1–III.3 & IV.5: ERD 17 bảng, Sequence Diagram đăng nhập JWT, State Diagram đơn ứng tuyển, trọn bộ 40 quy tắc nghiệp vụ và thiết kế DB 16 bảng."
+          },
+          "report-phase-03": {
+            "title": "Báo cáo Phần\u00A03 · Đặc tả Auth & Hồ sơ + Giao diện FE-01 (HTML)",
+            "desc": "Trích xuất Mục II.5.3.01–05 & V (FE-01): đặc tả chi tiết và Activity Diagram cho đăng nhập, đăng ký, hồ sơ/xuất CV cùng ảnh chụp giao diện thực tế."
+          },
+          "report-phase-04": {
+            "title": "Báo cáo Phần\u00A04 · Đặc tả Bài đăng & Xã hội + Giao diện Feed/CRUD (HTML)",
+            "desc": "Trích xuất Mục II.5.3.06–24 & V (FE-02/FE-03): đặc tả quản lý bài đăng tuyển dụng, tương tác xã hội và tìm kiếm/ứng tuyển kèm ảnh giao diện bảng tin & CRUD tin tuyển dụng."
+          },
+          "report-phase-05": {
+            "title": "Báo cáo Phần\u00A05 · Kiến trúc tổng thể, Package, Class & Nhật ký sửa đổi (HTML)",
+            "desc": "Trích xuất nhật ký chỉnh sửa (tháng 5–7/2025) & Mục IV.1–IV.4: sơ đồ giao tiếp tích hợp, kiến trúc mức cao, cấu trúc 9 package Spring Boot và sơ đồ lớp."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Tuần\u00A01–2 · 15–21/05",
+            "title": "Thành lập nhóm, chốt đề tài & đặc tả yêu cầu chức năng",
+            "summary": "Thành lập nhóm T1MU (5 thành viên) trong môn SWD392, chọn đề tài #12 (mạng xã hội tìm kiếm việc làm), trình bày phạm vi ban đầu ngày 17/05 và hợp nhất đề xuất của cả nhóm thành danh sách 71 chức năng cùng sơ đồ ngữ cảnh & Use Case.",
+            "tasks": [
+              "Ổn định cơ cấu nhóm T1MU và khởi tạo tài liệu Báo cáo Dự án SWD392 ngày 15/05/2025.",
+              "Đề xuất 39 chức năng cho mảng Backend gồm xác thực, bài đăng cá nhân & tuyển dụng, nhóm & chat nhóm, chat cá nhân, hồ sơ kèm xuất/nhập CV PDF và cơ chế ưu tiên hiển thị bảng tin.",
+              "Hợp nhất đề xuất của 5 thành viên (76 chức năng ban đầu) thành danh sách 71 chức năng sau khi gộp các mục trùng lặp trên 13 phân hệ và 5 workflow theo vai trò.",
+              "Xây dựng Sơ đồ ngữ cảnh hệ thống (5 tác nhân) và Sơ đồ Use Case tổng thể gồm 69 Use Case phân tách rõ khách, người tìm việc, quản lý tuyển dụng, doanh nghiệp và quản trị viên."
+            ],
+            "problem": "Giai đoạn brainstorm ban đầu mở rộng nhanh lên hơn 76 chức năng trải dài từ mạng xã hội, quản lý tuyển dụng ATS, khóa học mini, gọi video đến kiểm duyệt AI — rất khó kiểm soát phạm vi trong học kỳ 10 tuần.",
+            "decision": "Gom toàn bộ yêu cầu về 6 nhóm tính năng chính và 5 workflow ưu tiên để vừa đảm bảo bộ hồ sơ kiến trúc đầy đủ, vừa tập trung lập trình vào lõi xác thực, hồ sơ, bài đăng và ứng tuyển.",
+            "media": {
+              "context-diagram": {
+                "title": "Tuần\u00A01–2 · Sơ đồ ngữ cảnh hệ thống (Context Diagram)"
+              },
+              "use-case-diagram": {
+                "title": "Tuần\u00A01–2 · Sơ đồ Use Case tổng thể (5 tác nhân)"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Tuần\u00A03–4 · 24–31/05",
+            "title": "Phân chia công nghệ, thiết kế ERD/UML & dựng prototype FE–BE",
+            "summary": "Chốt kiến trúc công nghệ React + Java Spring Boot + MySQL vào ngày 24/05, khắc phục điểm thiếu ERD ở buổi review 21/05 bằng bộ lược đồ cơ sở dữ liệu và UML tương tác, đồng thời kiểm chứng kết nối FE–BE thành công vào ngày 31/05.",
+            "tasks": [
+              "Phân chia nhánh phát triển: Backend Java Spring Boot + MySQL (Đoàn Minh Kiên, Nguyễn Thượng Phong, Phạm Chí Cường) và Frontend React (Bùi Trần Duy Vũ, Nguyễn Quang Nguyên, Phạm Chí Cường).",
+              "Thiết kế ERD trên dbdiagram.io (17 bảng) và hoàn thiện lược đồ cơ sở dữ liệu logic (16 bảng) cho người dùng, học vấn/kinh nghiệm/kỹ năng, tin tuyển dụng, đơn ứng tuyển, nhóm chat, báo cáo và nhật ký.",
+              "Hoàn thiện các mô hình phân tích & thiết kế gồm Sequence Diagram đăng nhập JWT, State Diagram vòng đời đơn ứng tuyển, 40 quy tắc nghiệp vụ cùng Class & Package Diagram.",
+              "Khởi tạo hai kho mã nguồn Backend & Frontend và kiểm thử thành công giao tiếp API FE–BE tại buổi review ngày 31/05."
+            ],
+            "problem": "Buổi review ngày 21/05 nhóm chưa kịp hoàn thiện ERD, và đến ngày 31/05 giảng viên góp ý bảng phân công việc chưa đủ chi tiết theo từng tuần và chưa có tài liệu mô tả các luồng nghiệp vụ chính.",
+            "decision": "Chốt sớm lược đồ dữ liệu cốt lõi và cấu trúc 9 package Spring Boot để hai nhánh FE–BE làm việc song song trên DTO thống nhất, đồng thời hoàn thiện đặc tả 5 workflow chính.",
+            "media": {
+              "database-erd": {
+                "title": "Tuần\u00A03–4 · Sơ đồ ERD ban đầu (17 bảng · dbdiagram.io)"
+              },
+              "database-design": {
+                "title": "Tuần\u00A03–4 · Thiết kế Cơ sở dữ liệu logic (16 bảng)"
+              },
+              "login-sequence": {
+                "title": "Tuần\u00A03–4 · Sơ đồ tuần tự xác thực JWT (Login Sequence)"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Tuần\u00A05–6 · 04–14/06",
+            "title": "Xác thực, hồ sơ người dùng & Thuyết trình lần 1",
+            "summary": "Hoàn thiện nhóm tính năng cốt lõi đầu tiên của Linkify — đăng nhập, đăng ký kiểm tra trùng email, đăng nhập Google và trang hồ sơ người tìm việc — đồng thời thực hiện buổi thuyết trình lần 1 ngày 14/06 và tiếp thu góp ý kiến trúc từ giảng viên.",
+            "tasks": [
+              "Chỉnh sửa các sơ đồ thiết kế và Use Case ở Phần II & Phần IV ngày 04/06 theo góp ý trước đó.",
+              "Triển khai các API xác thực và hồ sơ người dùng trên Spring Boot (đạt mốc 6 BE / 3 FE vào ngày 07/06 và hoàn thiện trọn luồng đăng nhập, đăng ký, hồ sơ người dùng vào ngày 11/06).",
+              "Thực hiện buổi thuyết trình lần 1 (14/06, 17:05) trình bày kiến trúc hệ thống tổng thể và 5 luồng nghiệp vụ chính.",
+              "Ghi nhận góp ý của giảng viên: rà soát giao thức WebSocket trong sơ đồ kiến trúc, làm rõ ranh giới giữa mạng xã hội việc làm và nền tảng quản lý tuyển dụng, và chỉnh lại luồng nghiệp vụ số 5."
+            ],
+            "problem": "Tại buổi thuyết trình lần 1, giảng viên chỉ ra rằng việc gộp dàn trải nghiệp vụ quản lý tuyển dụng thuần túy với mạng xã hội làm mờ bản sắc sản phẩm, đồng thời luồng giao thức WebSocket trong sơ đồ kiến trúc cần mô tả chuẩn xác hơn.",
+            "decision": "Định vị rõ giao diện Linkify xoay quanh bảng tin xã hội tích hợp thẻ tin tuyển dụng tương tác và cột cơ hội việc làm bên phải, đồng thời giới hạn phạm vi WebSocket cho chat và thông báo thời gian thực.",
+            "media": {
+              "ui-login": {
+                "title": "Tuần\u00A05–6 · Giao diện đăng nhập & Google Sign-In của Linkify"
+              },
+              "ui-register": {
+                "title": "Tuần\u00A05–6 · Màn hình đăng ký tài khoản kèm kiểm tra dữ liệu"
+              },
+              "ui-profile": {
+                "title": "Tuần\u00A05–6 · Trang hồ sơ người tìm việc (Tab giới thiệu)"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Tuần\u00A07–8 · 18/06–02/07",
+            "title": "Bảng tin xã hội, CRUD bài tuyển dụng & Thuyết trình lần 2",
+            "summary": "Phát triển trọn vẹn trải nghiệm mạng xã hội tuyển dụng cốt lõi của Linkify — gồm bảng tin 3 cột, hộp thoại tạo bài viết thường / tin tuyển dụng có thanh trượt lương và chọn kỹ năng, chỉnh sửa & bật/tắt trạng thái tin, xem bình luận và hộp thoại xác nhận xóa — xuyên suốt buổi thuyết trình lần 2.",
+            "tasks": [
+              "Hoàn thiện API và giao diện bảng tin hiển thị các thẻ tuyển dụng kèm địa điểm, ngành nghề, khoảng lương, trạng thái mở/đóng và nút ứng tuyển.",
+              "Xây dựng hộp thoại tạo bài đăng hợp nhất hỗ trợ chuyển đổi giữa bài viết thường và tin tuyển dụng (địa điểm làm việc, thanh trượt mức lương tối thiểu/tối đa, ngành nghề và danh sách chọn kỹ năng).",
+              "Triển khai luồng chỉnh sửa bài đăng (gồm nút chuyển trạng thái mở/đóng), hộp thoại xác nhận xóa an toàn và cửa sổ xem chi tiết kèm bình luận.",
+              "Hoàn tất buổi thuyết trình lần 2 (25/06) và các buổi rà soát demo (02/07) mà không phát sinh điểm nghẽn cho nhóm T1MU."
+            ],
+            "problem": "Gộp bài chia sẻ mạng xã hội thông thường với tin tuyển dụng nhiều trường dữ liệu vào cùng một bảng tin dễ làm biểu mẫu rườm rà và phát sinh sai lệch kiểm tra dữ liệu giữa các vai trò.",
+            "decision": "Thiết kế một hộp thoại đăng bài duy nhất kèm tùy chọn chuyển sang tin tuyển dụng để tự động hiển thị thêm các trường đặc thù (địa điểm, mức lương, ngành, kỹ năng), đồng thời giữ trải nghiệm đăng bài thường thật gọn nhẹ.",
+            "media": {
+              "ui-feed": {
+                "title": "Tuần\u00A07–8 · Bảng tin xã hội & cột cơ hội việc làm Linkify"
+              },
+              "ui-create-job": {
+                "title": "Tuần\u00A07–8 · Hộp thoại tạo tin tuyển dụng (thanh trượt lương & kỹ năng)"
+              },
+              "ui-edit-job": {
+                "title": "Tuần\u00A07–8 · Hộp thoại chỉnh sửa tin & công tắc trạng thái mở/đóng"
+              },
+              "ui-delete-job": {
+                "title": "Tuần\u00A07–8 · Hộp thoại xác nhận xóa bài đăng"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Tuần\u00A09–10 · 09–26/07",
+            "title": "Rà soát tài liệu cuối kỳ, nộp LMS & bảo vệ dự án",
+            "summary": "Tổng rà soát toàn bộ Báo cáo Dự án SWD392 cùng cả 5 thành viên vào ngày 09/07 (hoàn thiện 60 đặc tả Use Case chi tiết, 40 quy tắc nghiệp vụ, sơ đồ kiến trúc và 13 ảnh giao diện thực tế), đóng gói mã nguồn & đánh giá nhóm cho hạn nộp LMS 12/07 và bảo vệ cuối kỳ.",
+            "tasks": [
+              "Thực hiện đợt tổng kiểm tra ngày 09/07 cùng cả nhóm — bổ sung và chuẩn hóa đặc tả Use Case, quy tắc nghiệp vụ, thiết kế cơ sở dữ liệu và ảnh chụp triển khai trong Báo cáo SWD392.",
+              "Kiểm tra toàn vẹn 86 hình ảnh sơ đồ UML và giao diện nhúng trong bản xuất HTML của báo cáo.",
+              "Đóng gói hồ sơ nộp LMS đúng hạn 12/07/2025 gồm báo cáo dự án, mã nguồn FE + BE trên GitHub, script cơ sở dữ liệu và bảng đánh giá thành viên.",
+              "Trình bày kiến trúc hệ thống, thiết kế cơ sở dữ liệu và demo các luồng hoạt động cốt lõi của Linkify tại buổi bảo vệ cuối kỳ tuần 9–10."
+            ],
+            "problem": "Giữ cho bộ tài liệu thiết kế học thuật gần 200 trang đồng nhất với phạm vi chức năng thực tế đã lập trình trong học kỳ 10 tuần luôn tạo ra khoảng cách tự nhiên giữa bản vẽ tổng thể và sản phẩm demo.",
+            "decision": "Hoàn chỉnh bản thiết kế kiến trúc 5 tác nhân chặt chẽ đúng yêu cầu môn SWD392, đồng thời ghi nhận trung thực các màn hình đã chạy ổn định (xác thực, hồ sơ, bảng tin, CRUD tin tuyển dụng) ở Phần V.",
+            "media": {
+              "system-high-level": {
+                "title": "Tuần\u00A09–10 · Kiến trúc tổng thể hệ thống hoàn chỉnh"
+              },
+              "package-diagram": {
+                "title": "Tuần\u00A09–10 · Cấu trúc 9 Package Backend Spring Boot"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "Quá trình xây dựng Linkify trong môn SWD392 giúp nhóm 5 thành viên nhìn nhận kiến trúc phần mềm như một tài liệu định hướng xuyên suốt quá trình triển khai thay vì làm cho có sau khi code xong:"
+        ],
+        "conclusionPoints": [
+          "Kiến trúc rõ từ đầu giúp giảm sửa đổi về sau: định nghĩa sớm ranh giới 5 tác nhân, 40 quy tắc nghiệp vụ, 16 bảng dữ liệu và 9 package Spring Boot giúp nhánh Backend và Frontend phối hợp nhịp nhàng khi bước vào lập trình song song.",
+          "Định vị sản phẩm quan trọng không kém sơ đồ kỹ thuật: góp ý của giảng viên tại buổi thuyết trình lần 1 giúp nhóm định hình rõ Linkify thành bảng tin xã hội chuyên về việc làm thay vì trang quản trị tuyển dụng khô cứng.",
+          "Trung thực về phạm vi khi bàn giao: thiết kế bản vẽ kiến trúc đầy đủ cho 69 Use Case nhưng ưu tiên hoàn thiện chắc tay nhóm tính năng cốt lõi (xác thực, hồ sơ, bảng tin, CRUD bài đăng) là bài học thực tế về cân bằng giữa khả năng mở rộng và tiến độ 10 tuần."
+        ],
+        "note": [
+          "Linkify được phát triển trong khuôn khổ dự án môn Kiến trúc & Thiết kế Phần mềm SWD392 (Kỳ Summer 2025) nên hiện không còn máy chủ chạy trực tuyến.",
+          "Toàn bộ hai kho mã nguồn Backend và Frontend trên GitHub, bản báo cáo kiến trúc & thiết kế gần 200 trang (kèm 86 sơ đồ UML và ảnh chụp giao diện thực tế), tài liệu đặc tả chức năng PDF cùng nhật ký theo dõi lớp riêng của nhóm T1MU đều được lưu giữ đầy đủ tại đây."
+        ],
+        "heroImageLabel": "Linkify · Giao diện hoàn thiện"
+      },
+      "kos-japan": {
+        "title": "KOS Japan",
+        "subtitle": "Hệ thống Đặt mua Cá\u00A0Koi tại Nhật\u00A0Bản",
+        "heroImageLabel": "KOS Japan · Giao diện gửi yêu cầu tour trại Koi",
+        "summary": "Dự án full-stack nhóm đầu tay gồm 6 vai trò, hỗ trợ đặt tour tham quan trại Koi, chọn mua cá tại chỗ và thanh toán PayPal qua Java Spring Boot, React, PostgreSQL và AWS — được giữ nguyên vẹn như bài học thực tế về sự phức tạp quá mức.",
+        "roleValue": "Backend Developer (Java / Spring Boot) · Nhóm 5 thành viên",
+        "timeframeValue": "10 tuần · Tháng 8–11/2024",
+        "overview": "KOS Japan (Koi Ordering System in Japan) là dự án phần mềm làm việc nhóm full-stack đầu tiên của mình, thực hiện cùng 4 thành viên trong học kỳ 10 tuần (Tháng 8–11/2024) tại Đại học FPT dưới sự hướng dẫn của giảng viên Đỗ Tấn Nhàn. Hệ thống kết nối khách hàng cá nhân với các trại cá Koi tại Nhật Bản — từ khâu gửi yêu cầu tour tùy chỉnh, lên lịch trình tham quan, đặt mua cá Koi lẻ / gói cá ngay tại trại, thanh toán nhiều đợt qua PayPal hoặc tiền mặt đến theo dõi giao hàng.\n\nNhìn lại, điều đáng giá nhất ở dự án đầu tay này lại nằm ở chính những khiếm khuyết của nó. Nhóm 5 người đã chia hệ thống thành tới 6 tác nhân (khách vãng lai, khách hàng, quản lý, nhân viên kinh doanh, nhân viên tư vấn và nhân viên giao hàng), dựng lên một quy trình 12 bước nặng thủ công với 4 lần quản lý phải can thiệp duyệt/phân công cho mỗi đơn hàng và phình phạm vi lên 36 màn hình. Điều thú vị là dù cả nhóm bỏ ra rất nhiều giờ để code và sửa lỗi xuyên suốt các bước chuyển giao đó, không một ai dừng lại để nhận ra quy trình đang bị phức tạp hóa không cần thiết — và hoàn toàn có thể cắt giảm hoặc gộp bớt vai trò để luồng vận hành gọn nhẹ, tối ưu hơn nhiều.\n\nVới vai trò một trong hai Backend Developer (Java Spring Boot + PostgreSQL), mình trực tiếp phụ trách Backend cho 13/36 màn hình — gồm toàn bộ luồng đơn đặt cá, chi tiết cá Koi, thanh toán PayPal 3 chặng (100% tour, cọc 50% cá, thanh toán 100% phần còn lại), hồ sơ người dùng, bảng điều khiển nhân viên tư vấn và API cho nhân viên giao hàng — đồng thời thiết kế và viết tài liệu lược đồ cơ sở dữ liệu vật lý 17 bảng trong SRD. Giữ lại dự án này nguyên vẹn cùng những hạn chế ban đầu là cách mình ghi nhận vạch xuất phát — bài học giúp mình luôn đặt câu hỏi về độ gọn của quy trình trước khi viết code ở các dự án sau.",
+        "requirements": [
+          "Hệ thống phân quyền 6 tác nhân (khách vãng lai, khách hàng, quản lý, nhân viên kinh doanh, nhân viên tư vấn và nhân viên giao hàng) trải rộng trên 36 màn hình được theo dõi.",
+          "Yêu cầu & báo giá tour trại Koi Nhật Bản: khách hàng gửi mong muốn về dòng cá và thời gian đi; quản lý phân công nhân viên kinh doanh tạo lịch trình và báo giá, sau đó quay lại quản lý duyệt hoặc yêu cầu làm lại.",
+          "Vòng đời booking 7 trạng thái tuần tự: Đã yêu cầu → Chờ báo giá → Đã duyệt báo giá → Đã thanh toán tour → Đang diễn ra → Chuẩn bị đơn hàng → Hoàn tất.",
+          "Quản lý đơn đặt cá tại trại: nhân viên tư vấn đồng hành cùng khách tại Nhật Bản, tạo đơn đặt cá gắn với booking và trại, thêm từng con Koi hoặc gói cá, ghi nhận tiền cọc tiền mặt hoặc thanh toán trực tuyến.",
+          "Luồng thanh toán 3 mốc: thanh toán 100% chi phí tour qua PayPal trước chuyến đi, đặt cọc 50% đơn cá tại trại và xác nhận thanh toán đủ 100% trước khi giao hàng.",
+          "Quản trị danh mục & giao vận: quản lý cập nhật danh sách trại Koi, giống cá Koi và tiếp tục phân công thủ công cho nhân viên giao hàng cập nhật trạng thái vận chuyển tới khi hoàn tất.",
+          "Triển khai đám mây: đóng gói Backend Spring Boot + PostgreSQL cùng Frontend React bằng Docker và triển khai trên AWS (EC2, RDS, S3)."
+        ],
+        "diagrams": {
+          "context-diagram": {
+            "title": "Sơ đồ ngữ cảnh hệ thống (6 tác nhân)",
+            "caption": "Ranh giới tương tác giữa khách vãng lai, khách hàng, quản lý, kinh doanh, tư vấn và giao hàng",
+            "desc": "Mô tả toàn bộ luồng dữ liệu vào/ra giữa các tác nhân và KOS Japan. Ngay từ sơ đồ ngữ cảnh, việc tách nghiệp vụ nội bộ thành 4 vai trò nhân sự riêng biệt đã báo trước khối lượng chuyển giao cồng kềnh mà nhóm phải mất nhiều tuần để triển khai.",
+            "recap": [
+              "Phía khách hàng: khách vãng lai xem trang chủ và tìm tour; khách hàng gửi yêu cầu tour tùy chỉnh, đặt tour, đặt mua cá Koi và thanh toán cọc/đủ tiền.",
+              "Bốn vai trò nội bộ tách rời: quản lý duyệt báo giá và điều phối nhân sự, nhân viên kinh doanh lập lịch trình & báo giá, nhân viên tư vấn ghi nhận đơn cá tại trại, nhân viên giao hàng cập nhật vận chuyển.",
+              "Góc nhìn nhìn lại: hoàn toàn có thể gộp nhân viên kinh doanh và tư vấn — hoặc để nhân sự tự nhận việc thay vì mọi bước đều qua quản lý — mà vẫn giữ trọn giá trị nghiệp vụ."
+            ]
+          },
+          "business-process": {
+            "title": "Lưu đồ quy trình nghiệp vụ 12 bước",
+            "caption": "Toàn bộ thủ tục vận hành với 4 điểm nghẽn duyệt/phân công thủ công của quản lý",
+            "desc": "Ghi lại đầy đủ 12 bước nghiệp vụ từ lúc khách gửi yêu cầu đến khi cá Koi được giao. Đây là minh họa rõ nhất cho điểm mù của dự án đầu tay: cả 5 thành viên cần mẫn lập trình từng chốt kiểm duyệt thủ công mà không nhận ra chính quy trình này đang tự làm chậm hệ thống.",
+            "recap": [
+              "Quản lý phải can thiệp thủ công tới 4 lần cho một đơn hàng: (1) phân công nhân viên kinh doanh, (2) duyệt hoặc trả về để làm lại báo giá, (3) phân công nhân viên tư vấn sau khi khách thanh toán tour, và (4) phân công nhân viên giao hàng khi kết thúc chuyến đi.",
+              "Nhiều nhánh thanh toán đan xen (PayPal trực tuyến và đặt cọc tiền mặt tại trại, kèm kiểm tra thanh toán đủ trước khi giao hàng) làm nhân đôi công sức đồng bộ trạng thái giữa FE và BE.",
+              "Điều nhóm đã bỏ lỡ lúc đó: cắt bớt các lớp chuyển giao thừa — như tự động điều phối yêu cầu hoặc gom vai trò tư vấn và kinh doanh — sẽ giúp giảm mạnh số màn hình và thời gian thao tác."
+            ]
+          },
+          "state-transition": {
+            "title": "Sơ đồ chuyển đổi trạng thái booking",
+            "caption": "7 trạng thái nối tiếp được chuyền tay qua 5 vai trò đăng nhập",
+            "desc": "Theo dõi đường đi bắt buộc của một booking qua 7 trạng thái — Đã yêu cầu, Chờ báo giá, Đã duyệt báo giá, Đã thanh toán tour, Đang diễn ra, Chuẩn bị đơn hàng và Hoàn tất — trong đó gần như mỗi bước chuyển đều đòi hỏi một vai trò khác nhau thực hiện.",
+            "recap": [
+              "Khách hàng kích hoạt Đã yêu cầu và Đã thanh toán tour; nhân viên kinh doanh chuyển sang Chờ báo giá; quản lý duyệt sang Đã duyệt báo giá.",
+              "Nhân viên tư vấn chịu trách nhiệm hai mốc Đang diễn ra (bắt đầu tour) và Chuẩn bị đơn hàng (kết thúc tour), trước khi nhân viên giao hàng chốt sang Hoàn tất.",
+              "Vì mỗi lần đổi trạng thái gắn với một tài khoản khác nhau, chỉ riêng việc kiểm thử trọn vẹn một luồng đã phải đăng nhập xoay vòng qua 5 vai trò."
+            ]
+          },
+          "screen-flow": {
+            "title": "Sơ đồ luồng màn hình (Sitemap)",
+            "caption": "Phân nhánh sau đăng nhập ra hơn 28 màn hình theo từng vai trò",
+            "desc": "Bản đồ màn hình vẽ bằng Whimsical cho thấy ma trận phân quyền 6 tác nhân đã khiến giao diện phình ra thành hàng loạt cặp màn hình danh sách/chi tiết song song cho yêu cầu, báo giá, đặt tour, trại Koi, nhân sự, đơn cá và giao vận.",
+            "recap": [
+              "Luồng trước đăng nhập khá gọn (trang chủ, danh sách/chi tiết trại, đăng ký, đăng nhập), nhưng ngay sau khi đăng nhập lập tức tỏa ra 12 nhánh song song.",
+              "Riêng vai trò quản lý đã chiếm tới 12 màn hình trong bảng theo dõi chỉ để xem, duyệt và phân công qua lại giữa 3 nhóm nhân viên còn lại.",
+              "Lý giải trực quan vì sao 5 thành viên tốn gần trọn 10 tuần cho các bảng quản trị và chuyển giao thay vì trau chuốt các màn hình trải nghiệm khách hàng."
+            ]
+          },
+          "conceptual-erd": {
+            "title": "Sơ đồ thực thể quan hệ khái niệm (ERD)",
+            "caption": "Mô hình 12 thực thể ban đầu kết nối trại Koi, chuyến đi, booking và đơn cá",
+            "desc": "Bản ERD khái niệm ban đầu mô tả các thực thể cốt lõi — trại Koi, giống cá, điểm đến, chuyến đi, booking, tài khoản, đơn đặt cá, cá lẻ, gói cá, chi tiết đơn và thư viện ảnh — trước khi mở rộng thêm bảng thanh toán và bảng trung gian khi triển khai.",
+            "recap": [
+              "Bảng booking nằm ở trung tâm với tới 4 khóa ngoại cùng trỏ về bảng tài khoản (khách hàng, nhân viên kinh doanh, nhân viên tư vấn, nhân viên giao hàng) — phản ánh trực diện chuỗi bàn giao 4 nhân sự.",
+              "Tách riêng cá lẻ và gói cá thông qua hai bảng chi tiết đơn hàng song song.",
+              "Phần lưu trữ media và giao dịch thanh toán lúc này còn tinh gọn trước khi được tách chi tiết ở lược đồ vật lý PostgreSQL."
+            ]
+          },
+          "database-schema": {
+            "title": "Lược đồ cơ sở dữ liệu vật lý (17 bảng)",
+            "caption": "Lược đồ PostgreSQL thiết kế trên dbdiagram.io kèm bảng thanh toán và media tách biệt",
+            "desc": "Lược đồ vật lý 17 bảng PostgreSQL do mình thiết kế và biên soạn chi tiết trong SRD — mở rộng từ 12 thực thể ban đầu để hỗ trợ quan hệ nhiều-nhiều giữa trại và giống cá, thư viện ảnh, cơ chế xóa mềm (soft delete) và nhật ký thanh toán riêng cho tour với đơn cá.",
+            "recap": [
+              "Mở rộng từ 12 thực thể lên 17 bảng vật lý khi bổ sung các bảng trung gian giống cá theo trại, thư viện media cho cá/gói cá và bảng thanh toán tách biệt cho tour với đơn cá.",
+              "Áp dụng cơ chế xóa mềm (soft delete) trên các bảng chính để bảo toàn lịch sử booking và đơn hàng mà không phá vỡ ràng buộc khóa ngoại.",
+              "Tách riêng bảng thanh toán tour khỏi thanh toán đơn cá giúp cô lập rõ luồng thanh toán 100% tour với luồng đặt cọc 50% + tất toán 50% đơn cá Koi."
+            ]
+          }
+        },
+        "documents": {
+          "specification": "Tài liệu Đặc tả Yêu cầu Phần mềm (SRD)",
+          "presentation": "Slide Thuyết trình Cuối kỳ",
+          "tracking": "Bảng Theo dõi 36 Màn hình & Phân công"
+        },
+        "documentFiles": {
+          "srd-document": {
+            "title": "KOS Japan — Tài liệu Đặc tả Yêu cầu Phần mềm (SRD)",
+            "desc": "Bản xuất đầy đủ tài liệu SRD gồm lịch sử thay đổi, quy trình nghiệp vụ 12 bước, 28 chi tiết màn hình, ma trận phân quyền 6 tác nhân, ERD, sơ đồ trạng thái, đặc tả chức năng và thiết kế CSDL 17 bảng."
+          },
+          "presentation-deck": {
+            "title": "KOS Japan — Slide Thuyết trình Cuối kỳ (18 trang)",
+            "desc": "Bộ slide báo cáo dự án trình bày bối cảnh bài toán, kiến trúc Spring Boot + React + PostgreSQL + PayPal + AWS, 5 kịch bản demo theo vai trò, kết quả đạt được và các hạn chế còn tồn tại."
+          },
+          "project-tracking": {
+            "title": "KOS Japan — Ma trận Theo dõi 36 Màn hình & Phân công",
+            "desc": "Chuyển đổi từ file bảng tính theo dõi gốc, thể hiện toàn bộ 36 màn hình theo 6 tác nhân, người phụ trách FE/BE (đánh dấu 13 màn hình Backend của mình), độ phức tạp và trạng thái hoàn thành 34/36."
+          }
+        },
+        "weeks": {
+          "stage-01": {
+            "label": "Tuần\u00A01–2 · Tháng 8 – Giữa Tháng 9",
+            "title": "Khởi động dự án, chốt phạm vi 6 tác nhân & mô hình hóa quy trình",
+            "summary": "Thành lập nhóm 5 thành viên cho dự án full-stack đầu tay, xác định bài toán đặt tour và mua cá Koi tại Nhật Bản, lập Sơ đồ ngữ cảnh 6 tác nhân (ghi nhận 10/09) và phác thảo quy trình 12 bước từ đặt tour tới giao cá.",
+            "tasks": [
+              "Xác định phạm vi nghiệp vụ KOS Japan bao gồm yêu cầu tour trại Koi tùy chỉnh, chọn cá tại trại, thanh toán nhiều đợt và giao vận.",
+              "Hoàn thành Sơ đồ ngữ cảnh (10/09) và chia nhỏ 36 màn hình cho 6 vai trò (khách vãng lai, khách hàng, quản lý, nhân viên kinh doanh, nhân viên tư vấn và nhân viên giao hàng) trong bảng theo dõi.",
+              "Chia nhóm thành 3 lập trình viên Frontend (React) và 2 Backend Developer (Java Spring Boot + PostgreSQL), trong đó mình phụ trách nhánh Backend cho đơn cá, chi tiết cá Koi, thanh toán PayPal, hồ sơ người dùng và giao hàng."
+            ],
+            "problem": "Lần đầu làm dự án nhóm và chưa có kinh nghiệm thiết kế sản phẩm, cả nhóm mặc định rằng càng nhiều vai trò thì hệ thống càng \"đầy đủ giống doanh nghiệp\" — chốt luôn 6 tác nhân và 4 chốt duyệt thủ công của quản lý mà chưa kiểm chứng xem nhóm 5 người có thực sự cần quy trình nặng như vậy không.",
+            "decision": "Giữ nguyên bộ khung 6 tác nhân và chia đều 36 màn hình cho 5 thành viên để nhanh chóng vào guồng lập trình — quyết định giúp ai cũng có việc ngay từ đầu, nhưng vô tình gieo sẵn gánh nặng thủ tục cho suốt 10 tuần sau đó.",
+            "media": {
+              "context-diagram": {
+                "title": "Tuần\u00A01–2 · Sơ đồ ngữ cảnh 6 tác nhân"
+              },
+              "business-process": {
+                "title": "Tuần\u00A01–2 · Quy trình 12 bước & 4 chốt duyệt của quản lý"
+              }
+            }
+          },
+          "stage-02": {
+            "label": "Tuần\u00A03–4 · Cuối Tháng 9",
+            "title": "Lược đồ PostgreSQL 17 bảng, nền tảng Spring Boot & nhóm tính năng đầu tiên",
+            "summary": "Mở rộng bản ERD 12 thực thể thành lược đồ vật lý 17 bảng trên PostgreSQL, dựng kiến trúc phân lớp Spring Boot + React và đưa vào chạy các màn hình quản lý trại Koi cùng biểu mẫu yêu cầu tour đầu tiên (dữ liệu test xuất hiện từ 15–25/09).",
+            "tasks": [
+              "Mở rộng ERD khái niệm thành lược đồ vật lý 17 bảng, bổ sung các bảng trung gian cho giống cá và thư viện ảnh, cơ chế xóa mềm (soft delete) và tách riêng bảng thanh toán tour với đơn cá.",
+              "Thiết lập cấu trúc Backend Spring Boot theo 3 lớp Controller → Service → Repository kết nối PostgreSQL cùng luồng đăng nhập phân quyền.",
+              "Đưa vào hoạt động các màn hình quản lý trại & giống Koi cho quản lý và biểu mẫu gửi yêu cầu tour cho khách hàng, ghi nhận các bản ghi đặt tour đầu tiên giai đoạn 15–25/09."
+            ],
+            "problem": "Vì mỗi booking phải lưu cùng lúc 4 khóa ngoại nhân sự (khách hàng, nhân viên kinh doanh, tư vấn và giao hàng) kèm hai luồng thanh toán tour và cá riêng biệt, lược đồ dữ liệu phình to rất nhanh ngay cả khi giao diện vẫn đang định hình.",
+            "decision": "Chuẩn hóa cơ chế xóa mềm (soft delete) và tách sớm bảng thanh toán tour khỏi thanh toán đơn cá để nhánh API đơn đặt cá & PayPal của mình có thể phát triển song song, ít xung đột với nhánh đặt tour.",
+            "media": {
+              "database-schema": {
+                "title": "Tuần\u00A03–4 · Lược đồ vật lý PostgreSQL 17 bảng"
+              },
+              "ui-trip-request": {
+                "title": "Tuần\u00A03–4 · Màn hình gửi yêu cầu tour trại Koi"
+              },
+              "ui-farm-management": {
+                "title": "Tuần\u00A03–4 · Quản lý thêm mới & danh sách trại Koi"
+              }
+            }
+          },
+          "stage-03": {
+            "label": "Tuần\u00A05–6 · Đầu – Giữa Tháng 10",
+            "title": "Chuỗi phân công của quản lý, lập tour kinh doanh & theo dõi của khách hàng",
+            "summary": "Tích hợp khúc giữa của quy trình 12 bước — từ danh sách tour yêu cầu của quản lý, quản lý đặt tour & lập lịch trình của nhân viên kinh doanh đến trang chuyến đi và danh sách cá Koi của khách hàng — bước vào đợt kiểm thử tích hợp dày đặc ngày 15–17/10.",
+            "tasks": [
+              "Kết nối luồng phân công nhân viên kinh doanh và duyệt báo giá của quản lý với màn hình quản lý đặt tour và tạo/chỉnh sửa lịch trình.",
+              "Xây dựng API Backend cho hai màn hình phức tạp nhất mình phụ trách: chi tiết cá Koi đã mua và quản lý hồ sơ tài khoản.",
+              "Chạy kiểm thử tích hợp nhiều vai trò xuyên suốt 15–17/10, xác minh bộ lọc trạng thái booking trên trang chuyến đi của tôi và danh sách cá Koi của khách hàng."
+            ],
+            "problem": "Chỉ để test trọn một vòng đi của đơn tour, cả nhóm phải đăng nhập ra vào liên tục giữa khách hàng → quản lý → nhân viên kinh doanh → quay lại quản lý → quay lại khách hàng — thế nhưng vì quá mải mê sửa bug và ghép API, không một ai trong 5 người dừng lại nhận ra cả nhóm đang tốn hàng giờ cho những bước trung gian hoàn toàn có thể tinh giản.",
+            "decision": "Tiếp tục bám sát danh sách 36 màn hình để giữ nhịp đồng bộ giữa FE và BE, đảm bảo trạng thái cập nhật đúng giữa các vai trò trong khi coi sự rườm rà khi test như chuyện hiển nhiên của dự án.",
+            "media": {
+              "ui-requested-tours": {
+                "title": "Tuần\u00A05–6 · Quản lý phân công kinh doanh cho tour yêu cầu"
+              },
+              "ui-booking-management": {
+                "title": "Tuần\u00A05–6 · Nhân viên kinh doanh quản lý đơn đặt tour"
+              },
+              "ui-my-trip": {
+                "title": "Tuần\u00A05–6 · Khách hàng theo dõi chuyến đi theo trạng thái"
+              },
+              "ui-my-koi": {
+                "title": "Tuần\u00A05–6 · Khách hàng theo dõi danh sách cá Koi đã mua"
+              }
+            }
+          },
+          "stage-04": {
+            "label": "Tuần\u00A07–8 · Cuối Tháng 10",
+            "title": "Đơn đặt cá, thanh toán PayPal 3 chặng, giao vận & đợt chạy nước rút SRD",
+            "summary": "Hoàn thiện phân hệ đơn đặt cá cho nhân viên tư vấn, tích hợp PayPal cho cả 3 mốc thanh toán, hoàn tất bảng điều khiển chuẩn bị đơn của nhân viên giao hàng (22–26/10) và tăng tốc hoàn thiện toàn bộ tài liệu SRD trong 6 ngày (22–27/10).",
+            "tasks": [
+              "Hoàn thiện các API cho bảng điều khiển nhân viên tư vấn, danh sách đơn đặt cá, tạo đơn cá mới và thêm cá Koi / gói cá vào đơn, hỗ trợ xác nhận trạng thái đã cọc tiền mặt.",
+              "Triển khai 3 luồng thanh toán PayPal (100% chi phí tour, cọc 50% đơn cá và thanh toán 100% phần còn lại) cùng các API xem đơn và chốt hoàn thành cho nhân viên giao hàng.",
+              "Thực hiện đợt nước rút hoàn thiện tài liệu SRD ngày 22–27/10 — trong đó mình biên soạn lược đồ CSDL 17 bảng và chi tiết từng trường dữ liệu vào ngày 26/10 cùng các phần quy trình, luồng màn hình và ERD."
+            ],
+            "problem": "Do nhóm ở trạng thái \"code trước, viết tài liệu sau\" suốt 6 tuần kể từ dòng nhật ký sơ đồ ngữ cảnh ngày 10/09, gần như toàn bộ tài liệu SRD bị dồn vào cuối tháng 10 — song song với áp lực đồng bộ chính xác trạng thái tiền mặt và PayPal giữa nhân viên tư vấn và nhân viên giao hàng.",
+            "decision": "Ưu tiên chốt ổn định các API đơn đặt cá, PayPal và giao hàng trước để dùng chính ảnh giao diện đang chạy và cấu trúc bảng thật đưa vào SRD ngày 26–27/10 thay vì viết tài liệu theo giả định.",
+            "media": {
+              "ui-fish-orders": {
+                "title": "Tuần\u00A07–8 · Nhân viên tư vấn quản lý đơn cá & thêm Koi"
+              },
+              "ui-delivery-prepare": {
+                "title": "Tuần\u00A07–8 · Bảng điều khiển chuẩn bị & giao đơn hàng"
+              },
+              "state-transition": {
+                "title": "Tuần\u00A07–8 · Chuỗi 7 trạng thái chuyển giao booking"
+              }
+            }
+          },
+          "stage-05": {
+            "label": "Tuần\u00A09–10 · Cuối Tháng 10 – Tháng 11",
+            "title": "Triển khai AWS, chốt tiến độ 34/36 màn hình & bảo vệ cuối kỳ",
+            "summary": "Đóng gói và triển khai hệ thống lên AWS (EC2, RDS, S3, Docker), chốt bảng theo dõi ở mức 34/36 màn hình hoàn thành và báo cáo cuối kỳ với bộ slide 18 trang gồm 5 kịch bản demo cùng phần tự nhìn nhận hạn chế.",
+            "tasks": [
+              "Triển khai Backend Spring Boot, cơ sở dữ liệu PostgreSQL, lưu trữ ảnh và giao diện React lên AWS (EC2, RDS, S3 Bucket) qua Docker.",
+              "Tổng kết ma trận theo dõi 36 màn hình với 34 màn hình hoàn thành — gồm trọn vẹn 13/13 màn hình Backend mình phụ trách — đồng thời ghi nhận trung thực 2 màn hình chưa kịp hoàn tất là trang chủ cho khách (đang làm dở) và đánh giá cá Koi (chưa triển khai).",
+              "Trình bày 5 kịch bản vận hành theo từng tác nhân, kiến trúc triển khai, mã nguồn GitHub và nêu thẳng các giới hạn (chưa có bản đồ theo dõi giao hàng, chưa tích hợp VNPay/MoMo ngoài PayPal)."
+            ],
+            "problem": "Việc dồn phần lớn quỹ thời gian 10 tuần để dựng 12 màn hình cho vai trò quản lý và 4 lớp bàn giao nhân sự đã lấy mất thời gian dành cho các trang khám phá của khách hàng (trang chủ, đánh giá cá Koi) cũng như bản đồ giao hàng và cổng thanh toán nội địa.",
+            "decision": "Chọn ưu tiên vận hành trơn tru và triển khai thực tế trọn vẹn lõi nghiệp vụ 5 vai trò trên AWS thay vì làm dở dang thêm cổng thanh toán hay bản đồ, đồng thời minh bạch mọi phần còn thiếu trong slide bảo vệ.",
+            "media": {
+              "screen-flow": {
+                "title": "Tuần\u00A09–10 · Sơ đồ toàn bộ luồng màn hình hệ thống"
+              }
+            }
+          }
+        },
+        "conclusion": [
+          "KOS Japan là dự án phần mềm nhóm đầu tiên của mình, và chính những điểm chưa hoàn hảo lại mang đến bài học quý giá hơn bất kỳ bản demo hoàn mỹ nào:"
+        ],
+        "conclusionPoints": [
+          "Tư duy lối mòn (tunnel vision) trong nhóm 5 người là có thật: cả nhóm bỏ ra hàng chục giờ để dựng 6 tác nhân, 12 bước thủ tục, 4 chốt duyệt của quản lý và 36 màn hình nhưng không một lần dừng lại tự hỏi liệu cắt giảm hoặc gộp bớt vai trò (như hợp nhất kinh doanh & tư vấn hay bỏ bớt khâu phân công thủ công) có giúp hệ thống tốt hơn gấp nhiều lần không.",
+          "Quy trình phức tạp tạo ra chi phí kỹ thuật khổng lồ: mỗi tác nhân dư ra làm nhân lên khóa ngoại trong CSDL, trạng thái chuyển đổi, bảng quản trị và số lần đổi tài khoản khi test — trực tiếp ngốn mất thời gian lẽ ra dành cho trang chủ khách, đánh giá cá Koi hay bản đồ giao hàng.",
+          "Code trước, viết tài liệu sau luôn tạo nợ tài liệu: khoảng trống 6 tuần giữa Sơ đồ ngữ cảnh (10/09) và đợt chạy nước rút SRD (22–27/10) chính là lý do ở các dự án sau như Linkify hay Evidence Pilot, mình luôn chốt kiến trúc và quy tắc nghiệp vụ rõ ràng ngay từ đầu.",
+          "Hoàn thiện được sản phẩm thật vẫn đáng tự hào: dù quy trình bị phức tạp hóa và còn nhiều nét thô mộc của dự án đầu tay, nhóm vẫn hoàn thành 34/36 màn hình, chạy thật thanh toán PayPal 3 chặng và đưa Spring Boot + React + PostgreSQL lên AWS bằng Docker."
+        ],
+        "note": [
+          "KOS Japan được giữ lại nguyên vẹn trong portfolio này cùng tất cả những khiếm khuyết đặc trưng của dự án đầu tay — bộ khung 6 tác nhân quá tải, 4 chốt duyệt thủ công của quản lý và bảng theo dõi trung thực ở mức 34/36 màn hình.",
+          "Chính việc nhìn lại cách cả 5 người miệt mài code một quy trình rườm rà mà không nhận ra mình hoàn toàn có thể cắt bớt vai trò và tinh giản luồng là bước ngoặt giúp mình biết đặt câu hỏi về thiết kế quy trình trước khi viết dòng code đầu tiên ở mọi dự án về sau.",
+          "Kho mã nguồn GitHub công khai, toàn bộ tài liệu SRD (kèm 15 sơ đồ và ảnh chụp giao diện thực tế), bộ slide thuyết trình 18 trang và bảng theo dõi 36 màn hình đã chuyển sang HTML đều được lưu trữ đầy đủ tại đây."
+        ]
+      }
+    }
+  },
+  "updates": {
+    "back": "Quay lại trang cập nhật",
+    "readMore": "Đọc chi tiết",
+    "entries": "{n} bài viết",
+    "empty": "Chưa có cập nhật nào — hãy quay lại sau nhé.",
+    "category": "Danh mục",
+    "role": "Phạm vi & vai trò",
+    "stack": "Tech stack",
+    "repository": "Mã nguồn",
+    "zoomTip": "Nhấn ảnh để phóng to",
+    "categories": {
+      "skill": "Mở rộng kỹ năng",
+      "activity": "Hoạt động",
+      "milestone": "Cột mốc"
+    },
+    "sections": {
+      "tldr": "Điểm nhấn kỹ năng · Tóm tắt",
+      "overview": "Bối cảnh & mục tiêu",
+      "built": "Những gì đã xây dựng & phụ trách",
+      "highlights": "Điểm nhấn kỹ thuật",
+      "walkthrough": "Ảnh minh họa & luồng thao tác",
+      "code": "Mã nguồn tiêu biểu",
+      "takeaway": "Bài học ứng dụng"
+    },
+    "codeViewer": {
+      "lines": "{n} dòng",
+      "copy": "Sao chép",
+      "copied": "Đã chép",
+      "raw": "Mở tệp",
+      "loading": "Đang tải mã nguồn…",
+      "error": "Không thể tải tệp mã nguồn này."
+    },
+    "items": {
+      "android-semizalo": {
+        "title": "Ứng dụng nhóm chat Android Native",
+        "frameCaption": "Android · Nhật ký nhóm",
+        "description": "Xây dựng ứng dụng Android (Java + SQLite) đa màn hình mô phỏng quản lý nhóm chat kiểu Zalo với transaction an toàn (atomic), ràng buộc khóa ngoại và xử lý nền ngoài UI thread trong giới hạn 3 giờ.",
+        "role": "Cá nhân · Triển khai trọn gói Android Native",
+        "tldr": "Khẳng định tư duy kỹ thuật Backend — tách lớp rõ ràng, toàn vẹn dữ liệu quan hệ, transaction an toàn và quản lý luồng bất đồng bộ — vẫn áp dụng mượt mà sang lập trình Mobile Native dưới áp lực thời gian 3 giờ.",
+        "body": [
+          "Nguyên mẫu ứng dụng nhóm chat Android này được lập trình, kiểm thử trên máy ảo và nộp trọn vẹn trong khung thời gian 3 giờ của bài thi thực hành môn Lập trình Di động (PRM392). Đề bài mô phỏng luồng quản lý nhóm chat kiểu Zalo: tạo nhóm, thêm nhanh liên hệ mới, theo dõi nhật ký sự kiện ra/vào nhóm và xem chi tiết thành viên.",
+          "Thay vì dồn toàn bộ xử lý vào một màn hình cho kịp giờ, mình áp dụng nguyên tắc tách lớp quen thuộc từ Java/Spring Boot để tách riêng tầng truy cập SQLite, DTO hiển thị, luồng nền và giao diện Android."
+        ],
+        "built": [
+          "Luồng điều hướng 4 màn hình: danh sách nhóm chat, tạo nhóm & chọn thành viên, dòng thời gian sự kiện nhóm và chi tiết nhóm kèm thao tác rời nhóm.",
+          "Hộp thoại thêm liên hệ tại chỗ cho phép nhập tên, số điện thoại và chọn ảnh đại diện ngay trong lúc tạo nhóm mà không gián đoạn thao tác.",
+          "Cơ sở dữ liệu SQLite 4 bảng quan hệ (người dùng, nhóm, thành viên và nhật ký sự kiện) kèm cơ chế tự nạp dữ liệu mẫu lần đầu an toàn.",
+          "Dòng thời gian sự kiện dạng bong bóng (pill) kiểu Zalo tự động ghi nhận mốc thành viên tham gia và rời nhóm theo thứ tự thời gian."
+        ],
+        "highlights": [
+          "Kiến trúc phân lớp rõ ràng: Tổ chức mã nguồn thành 6 package (adapters, database, dtos, models, ui, utils) thay vì viết dồn cục trong một Activity.",
+          "Transaction SQLite an toàn: Bật ràng buộc khóa ngoại có xóa dây chuyền (cascade) và bọc các thao tác đa bảng như tạo nhóm hay rời nhóm trong transaction nguyên vẹn để dữ liệu thành viên và nhật ký luôn đồng bộ.",
+          "Xử lý bất đồng bộ ngoài UI thread: Xây dựng bộ điều phối luồng dùng chung (luồng I/O đơn luồng kết hợp trả kết quả về main thread) để truy vấn SQLite không bao giờ làm đơ giao diện.",
+          "Xử lý ảnh chuẩn Android hiện đại: Dùng bộ chọn ảnh Photo Picker tích hợp (không cần xin quyền bộ nhớ) và sao chép tệp vào bộ nhớ nội bộ của ứng dụng để giữ đường dẫn ổn định giữa các phiên.",
+          "Truy vấn JOIN ánh xạ sang DTO: Kết hợp dữ liệu nhiều bảng bằng INNER JOIN và ánh xạ trực tiếp sang các DTO riêng cho giao diện, gắn với 4 RecyclerView Adapter."
+        ],
+        "codeIntro": "Vì bài thi được code, chạy thử và nộp trực tiếp trong 3 giờ (chưa đẩy lên GitHub), các tệp mã nguồn Java cốt lõi được đính kèm bên dưới để xem trực tiếp.",
+        "gallery": {
+          "architecture-java": {
+            "title": "Cấu trúc gói mã nguồn Java",
+            "caption": "Phân tách rành mạch giữa tầng giao diện, adapter, truy cập cơ sở dữ liệu SQLite, DTO, model và lớp tiện ích xử lý nền."
+          },
+          "architecture-res": {
+            "title": "Cấu trúc tài nguyên Android",
+            "caption": "10 tệp bố cục XML, nền bong bóng nhật ký tùy chỉnh, menu thanh công cụ và tài nguyên chế độ tối."
+          },
+          "screen-chats": {
+            "title": "Màn hình chính · Danh sách nhóm chat",
+            "caption": "Hiển thị các nhóm chat sắp xếp theo thời gian tạo mới nhất cùng nút nổi (FAB) tạo nhóm mới trên máy ảo Pixel 7."
+          },
+          "screen-create": {
+            "title": "Tạo nhóm · Thiết lập & chọn thành viên",
+            "caption": "Chọn ảnh đại diện nhóm, đặt tên nhóm, chọn nhiều thành viên qua danh sách và nút thêm liên hệ mới ngay tại chỗ."
+          },
+          "screen-dialog": {
+            "title": "Hộp thoại thêm liên hệ mới",
+            "caption": "Biểu mẫu thêm liên hệ hỗ trợ chọn ảnh đại diện, lưu thẳng vào SQLite và tự động làm mới danh sách chọn thành viên."
+          },
+          "screen-timeline": {
+            "title": "Nhật ký nhóm · Dòng sự kiện",
+            "caption": "Hiển thị các mốc thành viên tham gia và rời nhóm theo thời gian từ truy vấn JOIN giữa bảng nhật ký và người dùng."
+          },
+          "screen-detail": {
+            "title": "Chi tiết nhóm · Thành viên & rời nhóm",
+            "caption": "Liệt kê thành viên cùng trạng thái hoạt động và thực thi thao tác rời nhóm trong một SQLite transaction an toàn."
+          }
+        },
+        "takeaway": [
+          "Ngay cả trong bài thi thực hành 3 giờ ngoài mảng web sở trường, việc giữ thói quen tách lớp, dùng transaction và tách luồng nền giúp giảm lỗi và debug nhanh hơn rõ rệt — minh chứng rằng nền tảng kỹ thuật vững giúp thích nghi nhanh với mọi nền tảng mới."
+        ]
+      },
+      "unity-hero-adventure": {
+        "title": "Hero Adventure",
+        "subtitle": "Game hành động 2D với C# & Unity\u00A06",
+        "frameCaption": "Unity\u00A06 · Chiến đấu 2D",
+        "description": "Đồng phát triển tựa game hành động pixel-art 2D gồm 5 màn chơi trên Unity\u00A06 (C#) trong nhóm 3 người, phụ trách cơ chế hitbox chiến đấu, HUD/hồi sinh, thiết kế trùm cuối và lưu tiến trình bằng Firebase.",
+        "role": "Khởi tạo dự án, viết GDD & phát triển gameplay cốt lõi",
+        "tldr": "Chứng minh năng lực thực hành C# hướng đối tượng và kiến trúc component ngoài mảng web — làm việc trực tiếp với vòng lặp game thời gian thực trên Unity\u00A06, collider đồng bộ khung hình hoạt ảnh và lưu trữ Firebase.",
+        "body": [
+          "Hero Adventure là tựa game hành động 2D phong cách pixel-art xây dựng bằng Unity\u00A06 và C# cùng nhóm 3 thành viên (T1MU) trong học kỳ Hè 2025. Người chơi điều khiển Hero Knight vượt qua 5 màn chơi — Dark Forest, Dungeon, Ancient Castle, World of the Deaths và đấu trường trùm cuối Aegis — tích lũy buff vĩnh viễn sau mỗi lần hạ boss.",
+          "Dù trọng tâm chính là phát triển web Java/Spring Boot, việc xây dựng game thời gian thực giúp mình rèn thêm tư duy về vòng đời component, vật lý 2D gắn với animation và phối hợp làm việc nhóm trên các scene Unity qua GitHub."
+        ],
+        "built": [
+          "Khởi tạo dự án Unity\u00A06, cấu trúc tài nguyên (asset) và kho mã nguồn GitHub, đồng thời biên soạn và cập nhật tài liệu thiết kế game (GDD) qua các phiên bản (v1.0 → v1.2).",
+          "Xây dựng màn\u00A01 (Dark Forest): cơ chế chiến đấu cận chiến cho nhân vật chính (chém kiếm, đỡ khiên có hồi chiêu, nhảy/lộn né cùng hệ thống cảm biến mặt đất và tường) và hành vi hai nhóm kẻ địch.",
+          "Thiết kế hệ thống nhận diện đòn đánh chính xác theo từng khung hình bằng vùng tấn công gắn collider trên timeline hoạt ảnh kết hợp cơ chế xử lý sát thương dùng chung.",
+          "Triển khai giao diện và vòng lặp game: thanh máu nhân vật (HUD), màn hình kết thúc (Game Over), cơ chế hồi đầy máu khi chuyển màn và luồng lưu buff/điểm số bằng Firebase.",
+          "Thiết kế và phát triển màn\u00A05 (trùm cuối Aegis) với 2 giai đoạn chiến đấu khác nhau cùng công thức xếp hạng điểm theo thời gian hạ boss, số lần thử và lượng máu còn lại."
+        ],
+        "highlights": [
+          "Kiến trúc Component bằng C#: Áp dụng lập trình hướng đối tượng C# và script MonoBehaviour trên các prefab nhân vật, kẻ địch, hitbox và UI tách biệt.",
+          "Hitbox đồng bộ theo khung hình hoạt ảnh: Gắn keyframe vị trí và trạng thái bật/tắt vùng tấn công ngay trên timeline hoạt ảnh chém để vùng sát thương khớp chặt với đường kiếm.",
+          "Cơ chế sát thương hai chiều đồng nhất: Dùng chung một luồng xử lý trừ máu, nháy sáng khi trúng đòn (hit-flash) và chuyển trạng thái bị thương cho cả nhân vật lẫn kẻ địch.",
+          "Quản lý trạng thái & lưu trữ đám mây: Kết hợp thiết kế boss 2 giai đoạn với cơ chế lưu buff vĩnh viễn và điểm số qua Firebase."
+        ],
+        "gallery": {
+          "hitbox-timeline": {
+            "title": "Unity Editor · Đồng bộ hitbox trên timeline hoạt ảnh",
+            "caption": "Timeline hoạt ảnh tấn công đồng bộ tọa độ và trạng thái bật/tắt collider vùng đánh theo từng khung hình cùng các cảm biến mặt đất và tường."
+          },
+          "hit-feedback": {
+            "title": "Cơ chế chiến đấu · Xử lý sát thương & hiệu ứng trúng đòn",
+            "caption": "Cận cảnh va chạm collider vùng tấn công kích hoạt hiệu ứng nháy trắng (hit-flash) và hoạt ảnh chịu sát thương."
+          },
+          "level-dungeon": {
+            "title": "Màn\u00A02 · Bối cảnh hầm ngục (Dungeon)",
+            "caption": "Màn chơi hang động ngầm với quái Skeleton và Boss Rồng sau khi người chơi nhận buff vĩnh viễn đầu tiên."
+          },
+          "level-hell": {
+            "title": "Màn\u00A04 · Bối cảnh World of the Deaths",
+            "caption": "Pháo đài gothic trong không gian dung nham dẫn tới cuộc đối đầu với Fire Lord Demon."
+          },
+          "boss-aegis": {
+            "title": "Màn\u00A05 · Trùm cuối Aegis",
+            "caption": "Màn đấu trùm cuối nhiều giai đoạn, chấm điểm xếp hạng dựa trên thời gian hạ gục, số lần thử và lượng máu còn lại."
+          },
+          "boss-phases": {
+            "title": "Aegis · Chuyển giai đoạn & chiêu thức",
+            "caption": "Thiết kế chiêu thức và chuyển trạng thái riêng biệt giữa 2 giai đoạn chiến đấu."
+          }
+        },
+        "takeaway": [
+          "Thực hành với C# và Unity\u00A06 giúp mình nắm chắc hơn tư duy quản lý trạng thái thời gian thực và vòng đời hướng sự kiện, đồng thời khẳng định khả năng học nhanh ngôn ngữ và công cụ mới đủ sâu để khởi tạo codebase và đảm nhận phần lõi cho nhóm."
+        ]
+      }
+    }
+  }
+}

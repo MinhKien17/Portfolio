@@ -1,0 +1,844 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Report (14.3.2025 → 28.3.2025)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 0 auto;
+		padding: 2rem clamp(1.5rem, 5vw, 3.25rem) 3rem;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="1b310d64-bf4b-808c-8097-d8a3fdfbf071" class="page sans"><header><h1 class="page-title" dir="auto">Report (14.3.2025 → 28.3.2025)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="1b310d64-bf4b-8114-bbea-ecea82d55ec7" class="" dir="auto">Group 03</h1><h2 id="1b310d64-bf4b-8159-988a-e16e56170319" class="" dir="auto">I. Đoàn Minh Kiên</h2><p id="1b310d64-bf4b-8170-9751-d1f576f079de" class="" dir="auto">MSSV: SE170383</p><h2 id="1b310d64-bf4b-816a-91b6-c0bb9dfae4d4" class="" dir="auto">II. Công việc đã làm:</h2><ol type="1" id="1b310d64-bf4b-809a-a1fa-d233efffa305" class="numbered-list" start="1" dir="auto"><li><strong>Thiết kê lại UI của Quiz Edit</strong></li></ol><p id="1b310d64-bf4b-80c9-a49e-d3bdc671f48e" class="" dir="auto">Phần Detail có thể click để mở rộng</p><div id="1b310d64-bf4b-80f7-abe0-cb8605b4a626" class="column-list" data-notion-column-list="" dir="auto"><div id="1b310d64-bf4b-8081-9b23-c393a1371257" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1b310d64-bf4b-8079-b62e-edb0456884d1" class="image" data-notion-image="image.png" dir="ltr"><a href="image.png"><img style="width:709.9861450195312px" src="image.png"/></a></figure></div><div id="1b310d64-bf4b-80e8-979f-f3758fc918fc" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1b310d64-bf4b-8052-a85b-c3a9df89ba34" class="image" data-notion-image="image%201.png" dir="ltr"><a href="image%201.png"><img style="width:331.9861145019531px" src="image%201.png"/></a></figure></div></div><p id="1b310d64-bf4b-8049-9732-ec7f60106468" class="" dir="auto">
+</p><ol type="1" id="1b310d64-bf4b-80d0-9851-ea4715add4dc" class="numbered-list" start="2" dir="auto"><li><strong>Đặt lại tên của Quiz tạo bởi AI</strong></li></ol><figure id="1b310d64-bf4b-80a9-ba0d-e97a64828db6" class="image" data-notion-image="image%202.png" dir="ltr"><a href="image%202.png"><img style="width:709.9722290039062px" src="image%202.png"/></a></figure><p id="1b310d64-bf4b-805a-a344-c93903902938" class="" dir="auto">
+</p><ol type="1" id="1b310d64-bf4b-8066-b19c-d66990d28568" class="numbered-list" start="3" dir="auto"><li><strong>Quiz dành cho Student</strong></li></ol><figure id="1b410d64-bf4b-80f6-abdf-c407c046d4ed" class="image" data-notion-image="image%203.png" dir="ltr"><a href="image%203.png"><img style="width:709.9861450195312px" src="image%203.png"/></a></figure><p id="1b410d64-bf4b-80ed-bb94-dce5af1872a9" class="" dir="auto">
+</p><ol type="1" id="1b310d64-bf4b-80d5-bbf2-eb0e5806c059" class="numbered-list" start="4" dir="auto"><li><strong>Review cho Quiz Student</strong></li></ol><figure id="1b410d64-bf4b-8023-91db-e2b0c539e85e" class="image" data-notion-image="image%204.png" dir="ltr"><a href="image%204.png"><img style="width:709.9861450195312px" src="image%204.png"/></a></figure><p id="1b410d64-bf4b-80e9-8db9-caf4eaa796f6" class="" dir="auto">
+</p><figure id="1b410d64-bf4b-8068-81c3-dc95e8fc70f7" class="image" data-notion-image="image%205.png" dir="ltr"><a href="image%205.png"><img style="width:709.9722290039062px" src="image%205.png"/></a></figure><p id="1b410d64-bf4b-809a-8b0d-feefc80f8d6a" class="" dir="auto">
+</p><ol type="1" id="1b410d64-bf4b-80fe-8059-df3a1d4f2d84" class="numbered-list" start="5" dir="auto"><li><strong>Làm thử Test Quiz cho Student</strong></li></ol><figure id="1b410d64-bf4b-807a-8fe4-d70acae5642f" class="image" data-notion-image="image%206.png" dir="ltr"><a href="image%206.png"><img style="width:709.9861450195312px" src="image%206.png"/></a></figure><p id="1b410d64-bf4b-806e-9d71-ecad35d117dc" class="" dir="auto">
+</p><p id="1b410d64-bf4b-8014-ab45-cc43e74f4b36" class="" dir="auto">Fetch khi Student chưa làm xong Quiz</p><figure id="1b410d64-bf4b-807f-87e7-c31b40ca81dd" class="image" data-notion-image="image%207.png" dir="ltr"><a href="image%207.png"><img style="width:709.9722290039062px" src="image%207.png"/></a></figure><p id="1b410d64-bf4b-8052-a798-cfdbdc998790" class="" dir="auto">
+</p><p id="1b410d64-bf4b-8010-b1ed-c18fa554ec63" class="" dir="auto">Ra điểm khi xong</p><figure id="1b410d64-bf4b-80f7-8552-dc04a1e4fec9" class="image" data-notion-image="image%208.png" dir="ltr"><a href="image%208.png"><img style="width:709.9861450195312px" src="image%208.png"/></a></figure><p id="1b410d64-bf4b-80fc-8394-dc978400f7f7" class="" dir="auto">
+</p><p id="1b410d64-bf4b-8086-9004-d79fac8a4cc9" class="" dir="auto">Báo lỗi với những câu làm sai</p><figure id="1b410d64-bf4b-80d3-a951-e33d84e3c21c" class="image" data-notion-image="image%209.png" dir="ltr"><a href="image%209.png"><img style="width:709.9861450195312px" src="image%209.png"/></a></figure><p id="1b410d64-bf4b-80e1-9d7d-e426d2a95ba6" class="" dir="auto">
+</p><ol type="1" id="1b410d64-bf4b-80b1-8a92-d1d230a3130c" class="numbered-list" start="6" dir="auto"><li><strong>Làm Assessment cho Student nộp</strong></li></ol><figure id="1b910d64-bf4b-80ff-9fbe-d790e2598275" class="image" data-notion-image="556F7AC3-7253-48F4-8752-6A64D7688FBE.png" dir="ltr"><a href="556F7AC3-7253-48F4-8752-6A64D7688FBE.png"><img style="width:709.9861450195312px" src="556F7AC3-7253-48F4-8752-6A64D7688FBE.png"/></a></figure><p id="1b910d64-bf4b-8012-a9df-fa75dd5b7558" class="" dir="auto">
+</p><p id="1b910d64-bf4b-8026-92c9-c706fc4987c1" class="" dir="auto">Có cả 2 phần Questions và Exercise</p><figure id="1b910d64-bf4b-8009-9ff8-ecc02623ffaf" class="image" data-notion-image="C272C084-7401-434B-8BFB-CC75A203FB05.png" dir="ltr"><a href="C272C084-7401-434B-8BFB-CC75A203FB05.png"><img style="width:709.9722290039062px" src="C272C084-7401-434B-8BFB-CC75A203FB05.png"/></a></figure><p id="1b910d64-bf4b-8040-ae08-d44fe4de298c" class="" dir="auto">
+</p><p id="1b910d64-bf4b-8096-9b3d-d3a78b6186c4" class="" dir="auto">Báo lỗi khi chưa làm xong</p><figure id="1b910d64-bf4b-80d9-b1f3-f1986f72157b" class="image" data-notion-image="D6648C75-AB47-4014-9F1D-6828DFC72ECF.png" dir="ltr"><a href="D6648C75-AB47-4014-9F1D-6828DFC72ECF.png"><img style="width:709.9861450195312px" src="D6648C75-AB47-4014-9F1D-6828DFC72ECF.png"/></a></figure><p id="1b910d64-bf4b-80c2-877e-c1c23fc85f6b" class="" dir="auto">
+</p><p id="1b910d64-bf4b-80c3-a29d-e17e695ea0d4" class="" dir="auto">Khi làm Exercise sẽ mở tab mới, có thể thử RunCode hoặc CustomInput đều được</p><div id="1b910d64-bf4b-80ec-90f4-d5aa006f670a" class="column-list" data-notion-column-list="" dir="auto"><div id="1b910d64-bf4b-8034-9461-d74af8e09c19" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1b910d64-bf4b-8083-97fb-d90adcf0a37d" class="image" data-notion-image="6D6CCC61-E94D-4E8A-B0CA-700227388B70.png" dir="ltr"><a href="6D6CCC61-E94D-4E8A-B0CA-700227388B70.png"><img style="width:710px" src="6D6CCC61-E94D-4E8A-B0CA-700227388B70.png"/></a></figure></div><div id="1b910d64-bf4b-8040-8d74-efac12c6c732" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1b910d64-bf4b-80ea-b058-e3ba70b54fa5" class="image" data-notion-image="5BAAE122-8FC3-4AC9-BFB4-C0B2DC089A94.png" dir="ltr"><a href="5BAAE122-8FC3-4AC9-BFB4-C0B2DC089A94.png"><img style="width:1920px" src="5BAAE122-8FC3-4AC9-BFB4-C0B2DC089A94.png"/></a></figure></div></div><figure id="1b910d64-bf4b-804f-9db2-dd25d58b60b6" class="image" data-notion-image="A08888BC-7A48-40EB-A68B-D3E0B356A76D.png" dir="ltr"><a href="A08888BC-7A48-40EB-A68B-D3E0B356A76D.png"><img style="width:710px" src="A08888BC-7A48-40EB-A68B-D3E0B356A76D.png"/></a></figure><p id="1b910d64-bf4b-80ae-8a9a-eb56d3f8dae9" class="" dir="auto">
+</p><p id="1b910d64-bf4b-80f1-b023-c6f74bf4a693" class="" dir="auto">Sau khi submit thì sẽ về trang Assessment</p><figure id="1b910d64-bf4b-80f8-afa8-d623b065ad96" class="image" data-notion-image="53F0D4B3-56FE-4E97-A1A3-10C07D44D7DA.png" dir="ltr"><a href="53F0D4B3-56FE-4E97-A1A3-10C07D44D7DA.png"><img style="width:709.9722290039062px" src="53F0D4B3-56FE-4E97-A1A3-10C07D44D7DA.png"/></a></figure><p id="1b910d64-bf4b-803b-a5e4-f753e296bd7a" class="" dir="auto">
+</p><ol type="1" id="1b910d64-bf4b-806f-945b-c589dfa2ca5a" class="numbered-list" start="7" dir="auto"><li><strong>Trang review cho INSTRUCTOR</strong></li></ol><figure id="1b910d64-bf4b-80dc-8631-fa092c897cea" class="image" data-notion-image="F9005787-18C7-4418-BB32-191173FC76C3.png" dir="ltr"><a href="F9005787-18C7-4418-BB32-191173FC76C3.png"><img style="width:709.9861450195312px" src="F9005787-18C7-4418-BB32-191173FC76C3.png"/></a></figure><p id="1b910d64-bf4b-8031-bbb8-ee28b08026fd" class="" dir="auto">
+</p><ol type="1" id="1b910d64-bf4b-8057-925e-f238a7e65592" class="numbered-list" start="8" dir="auto"><li><strong>Trang preview Student Assessment cho INSTRUCTOR</strong></li></ol><figure id="1b910d64-bf4b-802f-ad23-eaa260b0c79d" class="image" data-notion-image="DF29E7A7-C3CE-49AE-B147-97EBD5B4A452.png" dir="ltr"><a href="DF29E7A7-C3CE-49AE-B147-97EBD5B4A452.png"><img style="width:709.9861450195312px" src="DF29E7A7-C3CE-49AE-B147-97EBD5B4A452.png"/></a></figure><p id="1b910d64-bf4b-8099-a09f-c3c7aa955330" class="" dir="auto">
+</p><ol type="1" id="1b910d64-bf4b-804f-9284-d0001a47b5f7" class="numbered-list" start="9" dir="auto"><li><strong>Trang chấm điểm cho INSTRUCTOR</strong></li></ol><p id="1b910d64-bf4b-806a-b8bc-f36fcd838426" class="" dir="auto">Có thể hiển thị đáp án đúng sai, trả lời của Student với đáp án đúng</p><figure id="1b910d64-bf4b-80c4-a7f8-cce60febac29" class="image" data-notion-image="92E81523-A390-4B19-B985-465A2AB88CCA.png" dir="ltr"><a href="92E81523-A390-4B19-B985-465A2AB88CCA.png"><img style="width:709.9722290039062px" src="92E81523-A390-4B19-B985-465A2AB88CCA.png"/></a></figure><p id="1b910d64-bf4b-800a-87e8-ff9a5cc95a6a" class="" dir="auto">
+</p><p id="1b910d64-bf4b-80ff-a6ef-cfcfe4e02535" class="" dir="auto">Có thể điều chỉnh điểm và xem các test case</p><figure id="1b910d64-bf4b-8019-af54-fbb14b13a991" class="image" data-notion-image="E7CDA1AD-6FDE-46DA-97BF-7655225F7A03.png" dir="ltr"><a href="E7CDA1AD-6FDE-46DA-97BF-7655225F7A03.png"><img style="width:709.9861450195312px" src="E7CDA1AD-6FDE-46DA-97BF-7655225F7A03.png"/></a></figure><p id="1c710d64-bf4b-808d-b85f-db7999d8e294" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-80fe-9bf1-f044109c300b" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><strong>Làm lại Assessment cho STUDENT</strong></li></ol><p id="1c710d64-bf4b-80b5-aa6a-c528d400f547" class="" dir="auto">Có thể nộp file hoặc đường link của gg docs.</p><figure id="1c710d64-bf4b-8006-a24f-efe1b69462d8" class="image" data-notion-image="E72EE265-706D-458F-BFB8-664E274E949E.png" dir="ltr"><a href="E72EE265-706D-458F-BFB8-664E274E949E.png"><img style="width:709.9861450195312px" src="E72EE265-706D-458F-BFB8-664E274E949E.png"/></a></figure><p id="1c710d64-bf4b-80d2-ab25-f84a4c83f5e0" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-80fa-8d8f-cf6c8418fe1d" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li><strong> Làm lại trang review của INSTRUCTOR</strong></li></ol><p id="1c710d64-bf4b-8069-b70a-c75522375731" class="" dir="auto">Hiện các MCQ hoặc TF Question, các testcase đã passed…</p><figure id="1c710d64-bf4b-80a0-bece-c4bc96f2c9d8" class="image" data-notion-image="18C8F796-ED7E-48C3-BFCC-3EDCC9ACA615.png" dir="ltr"><a href="18C8F796-ED7E-48C3-BFCC-3EDCC9ACA615.png"><img style="width:709.9722290039062px" src="18C8F796-ED7E-48C3-BFCC-3EDCC9ACA615.png"/></a></figure><p id="1c710d64-bf4b-8093-a303-d65c911c5a31" class="" dir="auto">
+</p><p id="1c710d64-bf4b-808f-bfcb-d81e1174f54e" class="" dir="auto">Có thể download file hoặc click vào đường link để xem bài của Student</p><figure id="1c710d64-bf4b-8049-a6bb-d962505b1426" class="image" data-notion-image="C6B03304-08ED-47BB-8269-7DEBD9507C6C.png" dir="ltr"><a href="C6B03304-08ED-47BB-8269-7DEBD9507C6C.png"><img style="width:710px" src="C6B03304-08ED-47BB-8269-7DEBD9507C6C.png"/></a></figure><p id="1c710d64-bf4b-80fe-8c9d-d4cfa3306aff" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-8000-b717-fbc8dc3961c5" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li><strong>Thêm validation cho Generate Quiz</strong></li></ol><p id="1c710d64-bf4b-8012-9eb3-f1a12669d34c" class="" dir="auto">Cần thêm thông tin mới có thể generate được Quiz<div class="indented"><figure id="1c710d64-bf4b-800f-a591-c312a79b6b5c" class="image" data-notion-image="Screenshot_2025-03-20_144558.png" dir="ltr"><a href="Screenshot_2025-03-20_144558.png"><img style="width:681.9861450195312px" src="Screenshot_2025-03-20_144558.png"/></a></figure></div></p><p id="1c710d64-bf4b-80f2-bc04-e9eaa16f5097" class="" dir="auto">Xử lý Quiz khi user không chọn topic vẫn có thể generate được</p><figure id="1c710d64-bf4b-8054-a191-d5d49cd3ba80" class="image" data-notion-image="Screenshot_2025-03-20_144609.png" dir="ltr"><a href="Screenshot_2025-03-20_144609.png"><img style="width:456px" src="Screenshot_2025-03-20_144609.png"/></a></figure><p id="1c710d64-bf4b-80dc-bbb7-f8f87d95a96a" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-803b-8106-d127f7df389d" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li><strong>Làm lại Grade Student Assessment</strong></li></ol><figure id="1c710d64-bf4b-8081-a2c3-eda24fca3951" class="image" data-notion-image="5D38DB5E-AC77-4F27-96EF-77B330698612.png" dir="ltr"><a href="5D38DB5E-AC77-4F27-96EF-77B330698612.png"><img style="width:709.9722290039062px" src="5D38DB5E-AC77-4F27-96EF-77B330698612.png"/></a></figure><p id="1c710d64-bf4b-8082-a859-d7d5ebac42ca" class="" dir="auto">
+</p><p id="1c710d64-bf4b-80d6-8ff3-ea4467667654" class="" dir="auto">Phần Total Question Mark sẽ thay đổi dựa trên điểm chấm trên phần Score</p><figure id="1c710d64-bf4b-8072-a5a7-cf38382328c4" class="image" data-notion-image="D0BDD97A-62AA-4368-9B50-4C5B80A89A4C.png" dir="ltr"><a href="D0BDD97A-62AA-4368-9B50-4C5B80A89A4C.png"><img style="width:709.9722290039062px" src="D0BDD97A-62AA-4368-9B50-4C5B80A89A4C.png"/></a></figure><p id="1c710d64-bf4b-80ae-8ac4-c2a5faf11e7c" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-807e-8941-c63a3e4b6998" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li><strong>Làm AI feedback cho INSTRUCTOR Assessment</strong></li></ol><p id="1c710d64-bf4b-802d-8202-dac2369d017c" class="" dir="auto">Mỗi feedback sẽ khác nhau cho từng bài</p><div id="1c710d64-bf4b-80c2-a506-f33b5925eed3" class="column-list" data-notion-column-list="" dir="auto"><div id="1c710d64-bf4b-8048-ab52-c8ad7e1221f0" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1c710d64-bf4b-8046-8088-d96f4e59af35" class="image" data-notion-image="Screenshot_2025-03-25_164120.png" dir="ltr"><a href="Screenshot_2025-03-25_164120.png"><img style="width:709.9861450195312px" src="Screenshot_2025-03-25_164120.png"/></a></figure></div><div id="1c710d64-bf4b-805f-8f62-df9eb47d40ff" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="1c710d64-bf4b-80be-8176-ff362ef2b397" class="image" data-notion-image="Screenshot_2025-03-25_164108.png" dir="ltr"><a href="Screenshot_2025-03-25_164108.png"><img style="width:1920px" src="Screenshot_2025-03-25_164108.png"/></a></figure></div></div><p id="1c710d64-bf4b-80b7-bdf6-e8b8d3659c6d" class="" dir="auto">
+</p><ol type="1" id="1c710d64-bf4b-8034-96b8-ceba0b240937" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li><strong>Làm input Score cho từng STUDENT của mỗi Course</strong></li></ol><p id="1c710d64-bf4b-804f-80f8-f0460e5a9edd" class="" dir="auto">Trước khi update sẽ lấy Grade trước đó</p><figure id="1c710d64-bf4b-80fa-8ff2-e60b6d2d00ef" class="image" data-notion-image="image%2010.png" dir="ltr"><a href="image%2010.png"><img style="width:709.9722290039062px" src="image%2010.png"/></a></figure><p id="1c710d64-bf4b-808e-895a-dbed15fe5295" class="" dir="auto">
+</p><p id="1c710d64-bf4b-808f-bf32-e45d4b37c812" class="" dir="auto">Sau khi update sẽ tự update Course Mark.</p><figure id="1c710d64-bf4b-8060-ae2a-dd1f360c3ba7" class="image" data-notion-image="image%2011.png" dir="ltr"><a href="image%2011.png"><img style="width:709.9722290039062px" src="image%2011.png"/></a></figure><p id="1c710d64-bf4b-801d-8ed5-e87ba5a740ab" class="" dir="auto">
+</p><p id="1c710d64-bf4b-80c6-9b22-d10fb4da173e" class="" dir="auto">Quay lại /inputScores</p><figure id="1c710d64-bf4b-80b8-baea-f14f995c9178" class="image" data-notion-image="image%2012.png" dir="ltr"><a href="image%2012.png"><img style="width:709.9861450195312px" src="image%2012.png"/></a></figure><p id="1c710d64-bf4b-804b-a3b1-f0d2df988b76" class="" dir="auto">
+</p><h2 id="1b310d64-bf4b-8165-abff-d8bf029b7d87" class="" dir="auto">III. Một số vấn đề khác</h2><p id="1b310d64-bf4b-81dd-a00b-ff77cf104aa7" class="" dir="auto">Cần điều chỉnh lại javascript trong trang Assessment của Student khi nộp.</p><p id="1c710d64-bf4b-8035-90d4-cdf3c82f4941" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

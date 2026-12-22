@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidencePilot — AI Workflow &amp; Metrics Summary</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5d6678;
+      --line: #dfe4ec;
+      --paper: #ffffff;
+      --canvas: #f4f6fa;
+      --brand: #3157c8;
+      --brand-soft: #edf1ff;
+      --good: #147a52;
+      --good-soft: #eaf8f1;
+      --warn: #9a5b00;
+      --warn-soft: #fff6df;
+      --bad: #b42318;
+      --bad-soft: #fff0ee;
+      --shadow: 0 12px 34px rgba(23, 32, 51, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 32px auto 64px;
+    }
+
+    header,
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      padding: 34px;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f6ff 100%);
+    }
+
+    section {
+      margin-top: 20px;
+      padding: 28px;
+    }
+
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 44px); }
+    h2 { margin: 0 0 18px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 17px; }
+    p { margin: 8px 0; }
+    a { color: var(--brand); }
+    code { font: .92em Consolas, monospace; }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 15px;
+      overflow-x: auto;
+      border: 1px solid #d7deec;
+      border-radius: 11px;
+      background: #111827;
+      color: #e8edf7;
+      font: 12px/1.55 Consolas, monospace;
+      white-space: pre;
+    }
+
+    pre code { font: inherit; }
+
+    .eyebrow {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta,
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 1px solid #cdd5ea;
+      border-radius: 999px;
+      background: #fff;
+      color: #39435a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .toc a {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .callout {
+      padding: 17px 18px;
+      border-left: 5px solid var(--brand);
+      border-radius: 10px;
+      background: var(--brand-soft);
+    }
+
+    .callout.warn { border-color: #d98900; background: var(--warn-soft); }
+    .callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .card p { color: var(--muted); }
+    .card.good { border-color: #aadcc9; background: var(--good-soft); }
+    .card.warn { border-color: #f0cf83; background: var(--warn-soft); }
+    .card.bad { border-color: #efb7b1; background: var(--bad-soft); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(135px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow > div {
+      position: relative;
+      padding: 15px;
+      border: 1px solid #cfd7e8;
+      border-radius: 12px;
+      background: #fbfcff;
+      text-align: center;
+    }
+
+    .flow > div:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -17px;
+      z-index: 2;
+      width: 24px;
+      color: var(--brand);
+      font-size: 20px;
+      font-weight: 800;
+      transform: translateY(-50%);
+    }
+
+    .flow strong { display: block; margin-bottom: 4px; }
+    .flow small { color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f7f8fb;
+      color: #374159;
+      font-size: 12px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status.yes { color: var(--good); background: var(--good-soft); }
+    .status.partial { color: var(--warn); background: var(--warn-soft); }
+    .status.no { color: var(--bad); background: var(--bad-soft); }
+
+    ol.steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      position: relative;
+      min-height: 96px;
+      padding: 16px 16px 16px 54px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcff;
+      counter-increment: step;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    ul { margin: 8px 0; padding-left: 20px; }
+    li + li { margin-top: 5px; }
+
+    .path {
+      overflow-wrap: anywhere;
+      color: #3f4b65;
+      font: 12px/1.55 Consolas, monospace;
+    }
+
+    .file-ref {
+      overflow-wrap: anywhere;
+      color: #304b9a;
+      font: 12px/1.5 Consolas, monospace;
+      text-decoration: none;
+    }
+
+    .file-ref:hover { text-decoration: underline; }
+
+    .method {
+      color: #24365f;
+      font: 12px/1.5 Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .route-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 13px 0;
+    }
+
+    .route-chain span {
+      position: relative;
+      padding: 7px 10px;
+      border: 1px solid #ccd5e8;
+      border-radius: 9px;
+      background: #f8faff;
+      color: #30405f;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .route-chain span:not(:last-child)::after {
+      content: "→";
+      margin-left: 9px;
+      color: var(--brand);
+    }
+
+    .trace-block {
+      margin-top: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fcfdff;
+    }
+
+    .trace-block:first-of-type { margin-top: 0; }
+    .trace-block h3 { color: #243a78; }
+    .trace-table td:first-child { width: 58px; color: var(--brand); font-weight: 900; }
+    .trace-table td:nth-child(2) { width: 20%; }
+    .trace-table td:nth-child(3) { width: 28%; }
+
+    .scope-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini { font-size: 12px; color: var(--muted); }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow > div:not(:last-child)::after {
+        content: "↓";
+        top: auto;
+        right: 50%;
+        bottom: -19px;
+        transform: translateX(50%);
+      }
+    }
+
+    @media (max-width: 620px) {
+      main { width: min(100% - 18px, 1180px); margin-top: 10px; }
+      header, section { padding: 20px; border-radius: 13px; }
+      .grid, ol.steps { grid-template-columns: 1fr; }
+      .route-chain { display: grid; }
+      .route-chain span:not(:last-child)::after { float: right; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      main { width: 100%; margin: 0; }
+      header, section { box-shadow: none; break-inside: avoid; }
+      .flow > div:not(:last-child)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">EvidencePilot · Code-backed summary</div>
+      <h1>AI Workflow &amp; Metrics Summary</h1>
+      <p class="lead">
+        Tổng hợp route → frontend function → Java controller/service/queue → FastAPI/provider → persistence,
+        cùng metric hiện có, khoảng trống quan sát và các vấn đề đã xác nhận trong source hiện tại.
+      </p>
+      <div class="meta">
+        <span class="badge">Ngày kiểm tra: 16/08/2026</span>
+        <span class="badge">EvidencePilot: main @ 9971e5b</span>
+        <span class="badge">EvidencePilot_models: main @ db60664</span>
+        <span class="badge">Phạm vi: source-level, chưa rerun E2E</span>
+        <span class="badge">Source links cục bộ đã kiểm tra</span>
+      </div>
+      <nav class="toc" aria-label="Điều hướng nhanh">
+        <a href="#route-map">Route map</a>
+        <a href="#trace-extraction">Extraction</a>
+        <a href="#trace-citation">Citation Review</a>
+        <a href="#trace-evidence">Trace Evidence</a>
+        <a href="#trace-suggestions">AI Generate Suggestions</a>
+        <a href="#metrics">Metrics</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Kết luận</h2>
+      <div class="callout">
+        <strong>Đã có class/sequence diagram và tài liệu rule rời rạc, nhưng chưa có một tài liệu canonical duy nhất</strong>
+        bao phủ đầy đủ trigger → queue → model → validation → persistence → UI, đồng thời phân biệt
+        metric nghiệp vụ, metric vận hành và metric chất lượng AI.
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <article class="card good">
+          <h3>Đã có</h3>
+          <p>Async job, health, extraction counters và HITL telemetry cho Citation Review.</p>
+        </article>
+        <article class="card warn">
+          <h3>Chưa đồng bộ</h3>
+          <p>Report 4 và Citation Review rules có chi tiết đã lệch source hiện tại.</p>
+        </article>
+        <article class="card bad">
+          <h3>Thiếu</h3>
+          <p>Latency, token/cost, cache-hit, retry/error rate và quality benchmark tập trung.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="feedback-coverage">
+      <h2>Coverage theo feedback</h2>
+      <div class="callout">
+        Hai tên trong feedback đều là flow riêng trong source hiện tại. Bảng này dùng đúng từ khóa
+        <strong>Trace Evidence</strong> và <strong>AI Generate Suggestions</strong> để reviewer nhận ra ngay,
+        đồng thời liên kết tới trace file-by-file bên dưới.
+      </div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Feature / alias</th><th>Frontend page route</th><th>API + async job</th><th>Trace chi tiết</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Trace Evidence</strong><br><span class="mini">Tên code: Evidence Trace</span></td>
+              <td>
+                Student: <code>/student/projects/:projectId</code><br>
+                Instructor: <code>/instructor/projects/:id/evidence-traces</code>
+              </td>
+              <td><code>GET/PATCH .../evidence-traces</code> + <code>TRACE_RECHECK</code></td>
+              <td><a href="#trace-evidence"><strong>Trace C — mở flow</strong></a></td>
+            </tr>
+            <tr>
+              <td><strong>AI Generate Suggestions</strong><br><span class="mini">Tên code: Section Suggestions</span></td>
+              <td>Instructor: <code>/instructor/requests/:projectId</code></td>
+              <td><code>POST .../suggestions</code> → <code>SECTION_SUGGESTION</code> → <code>/ai/generate</code></td>
+              <td><a href="#trace-suggestions"><strong>Trace D — mở flow</strong></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scope-note">
+        Đây là Section Suggestions hiện hành, không phải Claim Suggestion/Suggestion Decision legacy.
+      </p>
+    </section>
+
+    <section>
+      <h2>Topology chung</h2>
+      <div class="flow" aria-label="Luồng hệ thống AI tổng quát">
+        <div><strong>Frontend</strong><small>Student hoặc Instructor kích hoạt</small></div>
+        <div><strong>Java Backend</strong><small>Authorize, validate, tạo job</small></div>
+        <div><strong>RabbitMQ Worker</strong><small>PENDING → PROCESSING</small></div>
+        <div><strong>FastAPI AI</strong><small>Extract, embed hoặc generate</small></div>
+        <div><strong>Persistence &amp; UI</strong><small>MySQL, MinIO, Qdrant, polling</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Inventory các luồng AI</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Luồng</th>
+              <th>Trigger và xử lý chính</th>
+              <th>Output / persistence</th>
+              <th>Metric hiện có</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Document Extraction &amp; Indexing</strong></td>
+              <td>Upload → extraction queue → FastAPI <code>/extract</code> → chia chunk → dense embedding + sparse vector → Qdrant.</td>
+              <td>Extracted text, media, chunks, vectors và trạng thái <code>READY/FAILED</code>.</td>
+              <td>Đếm <code>QUEUED/PROCESSING/READY/FAILED</code>, chunk count và processing error.</td>
+            </tr>
+            <tr>
+              <td><strong>Citation Review</strong></td>
+              <td>Lưu section → fingerprint/cache → chunk 8.000 ký tự, overlap 400 → retrieve evidence → LLM → strict validation.</td>
+              <td>Snapshot, audit event, review round, tối đa 10 finding và limitations.</td>
+              <td>Provider, model, complete, finding count và job timestamps trong DB.</td>
+            </tr>
+            <tr>
+              <td><strong>Source Matching</strong></td>
+              <td>Job riêng sau Citation Review → embed finding excerpts → Qdrant top 20 → tối đa 3 source khác nhau/finding.</td>
+              <td>Danh sách source candidate theo finding.</td>
+              <td>Chỉ job status/error và candidate count; hiện có contract defect.</td>
+            </tr>
+            <tr>
+              <td><strong>Trace Evidence / Evidence Trace &amp; AI Recheck</strong></td>
+              <td>Lưu hành động sinh viên; vòng review mới có thể tạo <code>TRACE_RECHECK</code> để đánh giá revision.</td>
+              <td><code>EFFECTIVE/PARTIAL/INEFFECTIVE</code>, reason và liên kết giữa các round.</td>
+              <td>HITL telemetry theo project, section và round.</td>
+            </tr>
+            <tr>
+              <td><strong>AI Generate Suggestions (Section Suggestions)</strong></td>
+              <td>Instructor Review Space → review guide + retrieved evidence → LLM trả 1–3 suggestion → validate quote/evidence.</td>
+              <td>Suggestion được giảng viên chọn để chèn vào feedback; không tự sửa section.</td>
+              <td>Job status/result; chưa có acceptance hoặc injection rate.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="route-map">
+      <h2>Route map chi tiết</h2>
+      <div class="callout">
+        <strong>Cách đọc:</strong> bảng đầu là request thấy được từ browser đến Java Backend.
+        Bảng sau là call nội bộ Java worker ↔ FastAPI/provider. Vì vậy mở DevTools chỉ thấy
+        <code>/api/...</code>; không thấy trực tiếp <code>/extract</code>, <code>/ai/generate</code>
+        hoặc <code>/ai/embeddings/batch</code>.
+      </div>
+
+      <h3 style="margin-top:20px">A. Browser → Java Backend</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chức năng</th>
+              <th>HTTP route</th>
+              <th>Frontend code</th>
+              <th>Java entry point</th>
+              <th>Đi tiếp tới</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Upload source/paper</td>
+              <td><code>POST /api/documents</code></td>
+              <td>Multipart upload từ UI</td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.uploadDocument:61–82</a></td>
+              <td><span class="method">DocumentServiceImpl.uploadDocument</span> → MinIO → event → <code>extraction.queue</code></td>
+            </tr>
+            <tr>
+              <td>Poll trạng thái document</td>
+              <td><code>GET /api/documents/{id}</code></td>
+              <td>UI đọc <code>processingStatus</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.getDocumentById:48–59</a></td>
+              <td>Trả <code>UPLOADED/QUEUED/PROCESSING/READY/FAILED</code></td>
+            </tr>
+            <tr>
+              <td>Retry extraction</td>
+              <td><code>POST /api/documents/{id}/re-extract</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Admin/components/ExtractionQueueTab.jsx">ExtractionQueueTab.QueueSection:3–316</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.reExtract:181–194</a></td>
+              <td>Đưa document trở lại extraction pipeline</td>
+            </tr>
+            <tr>
+              <td>Extraction diagnostics</td>
+              <td><code>GET /api/documents/{id}/diagnostics</code></td>
+              <td>Admin-only</td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.getDiagnostics:196–204</a></td>
+              <td>Checkpoint, quality và lỗi xử lý</td>
+            </tr>
+            <tr>
+              <td>Lưu section</td>
+              <td><code>PUT /api/papers/{documentId}/sections/{sectionId}</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.putSectionContent</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.updateSection:225–245</a></td>
+              <td>Lưu bản section dùng để fingerprint/review</td>
+            </tr>
+            <tr>
+              <td>Chạy Citation Review</td>
+              <td><code>POST /api/papers/{documentId}/sections/{sectionId}/review</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.handleRunAiReview:882–937</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.reviewSection:321–344</a></td>
+              <td>Tạo/reuse job <code>SECTION_CITATION_REVIEW</code></td>
+            </tr>
+            <tr>
+              <td>Đọc review cache hiện tại</td>
+              <td><code>GET /api/papers/{documentId}/sections/{sectionId}/review</code></td>
+              <td>Có thể hydrate lại UI</td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.getSectionReview:346–357</a></td>
+              <td>Trả snapshot hiện tại hoặc HTTP 204</td>
+            </tr>
+            <tr>
+              <td>Poll mọi AI job</td>
+              <td><code>GET /api/jobs/{jobId}</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.pollAiJob:212–231</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/JobController.java">JobController.getJob:29–42</a></td>
+              <td>Trả kind, status, result/error và <code>completedAt</code></td>
+            </tr>
+            <tr>
+              <td>Tìm source cho finding</td>
+              <td><code>POST .../review/source-matches</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.fetchAiReviewSources:780–821</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.findReviewSources:359–370</a></td>
+              <td>Tạo job <code>SOURCE_MATCHES</code></td>
+            </tr>
+            <tr>
+              <td>Trace của section</td>
+              <td><code>GET .../sections/{sectionId}/traces</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.fetchSectionTraces:823–839</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.listSectionTraces:385–394</a></td>
+              <td>Đọc <code>evidence_revision_traces</code></td>
+            </tr>
+            <tr>
+              <td>Student xử lý finding</td>
+              <td><code>PATCH .../traces/{traceId}</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.handleDecideTrace:850–880</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.decideOnTrace:372–383</a></td>
+              <td>Lưu action, explanation, after snapshot và evidence link</td>
+            </tr>
+            <tr>
+              <td>Instructor Evidence Trace</td>
+              <td><code>GET /api/projects/{projectId}/evidence-traces</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/EvidenceTraceReview.jsx">EvidenceTraceReview.loadEvidence:32–45</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.listTraces:396–406</a></td>
+              <td>Danh sách trace toàn project</td>
+            </tr>
+            <tr>
+              <td>Instructor judgment</td>
+              <td><code>PATCH /api/projects/{projectId}/evidence-traces/{traceId}/review</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/EvidenceTraceReview.jsx">EvidenceTraceReview.handleReview:56–73</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.reviewTrace:408–419</a></td>
+              <td>Judgment là nguồn tính <code>effectiveRate</code></td>
+            </tr>
+            <tr>
+              <td>HITL telemetry</td>
+              <td><code>GET /api/projects/{projectId}/telemetry</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/EvidenceTraceReview.jsx">EvidenceTraceReview.loadEvidence:32–45</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/TraceTelemetryController.java">TraceTelemetryController.telemetry:28–37</a></td>
+              <td><span class="method">TraceTelemetryService.telemetry</span></td>
+            </tr>
+            <tr>
+              <td>AI Generate Suggestions</td>
+              <td><code>POST /api/papers/{documentId}/sections/{sectionId}/suggestions</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/ReviewSpace.jsx">ReviewSpace.handleGenerateSuggestions:370–397</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.suggestSection:421–443</a></td>
+              <td>Tạo job <code>SECTION_SUGGESTION</code></td>
+            </tr>
+            <tr>
+              <td>Review guides</td>
+              <td><code>GET /api/review-guides</code></td>
+              <td>Instructor Review Space</td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/ReviewGuideController.java">ReviewGuideController.getActiveGuides:22–27</a></td>
+              <td>Checklist theo section type, fallback <code>DEFAULT</code></td>
+            </tr>
+            <tr>
+              <td>Readiness</td>
+              <td><code>GET /api/health/ready</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Admin/components/InfrastructureTab.jsx">InfrastructureTab</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/HealthController.java">HealthController.ready:26–33</a></td>
+              <td>DB, AI worker, Qdrant, MinIO, RabbitMQ</td>
+            </tr>
+            <tr>
+              <td>Extraction queue metrics</td>
+              <td><code>GET /api/admin/documents/extraction-queue</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Admin/components/ExtractionQueueTab.jsx">ExtractionQueueTab.QueueSection:3–316</a></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/AdminController.java">AdminController.extractionQueue:161–164</a></td>
+              <td>Count/list theo document processing status</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px">B. Java worker / FastAPI / provider — route nội bộ</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Caller</th><th>Route / channel</th><th>Receiver code</th><th>Vai trò</th><th>Browser thấy?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Java event publisher</td>
+              <td><code>extraction.queue</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/listener/DocumentExtractionListener.java">DocumentExtractionListener.handle:16–19</a></td>
+              <td>Kích hoạt extraction worker sau commit</td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>Java extraction worker</td>
+              <td><code>POST FastAPI /extract</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/main.py">app.main.extract_document:104–124</a></td>
+              <td>Body chứa filename + Java download URL; response là ZIP bundle</td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>FastAPI extraction</td>
+              <td><code>GET Java /api/documents/{id}/download?token=...</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.downloadDocument:141–165</a></td>
+              <td>FastAPI kéo file gốc bằng worker token</td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>Java extraction/retrieval worker</td>
+              <td><code>POST FastAPI /ai/embeddings/batch</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/main.py">app.main.batch_embeddings:149–153</a></td>
+              <td>Tạo dense vectors; FastAPI gọi Ollama <code>/api/embed</code></td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>Java AI job publisher</td>
+              <td><code>ai.evaluation.queue</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/listener/AiEvaluationListener.java">AiEvaluationListener.handle:20–23</a></td>
+              <td>Chạy review, suggestion, source match hoặc trace recheck</td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>Java review/suggestion worker</td>
+              <td><code>POST FastAPI /ai/generate</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/main.py">app.main.generate:128–132</a></td>
+              <td>Envelope provider/model/response; không trả token usage</td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+            <tr>
+              <td>FastAPI generation provider</td>
+              <td><code>POST GENERATION_BASE_URL/chat/completions</code></td>
+              <td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/generation.py">OpenAICompatibleGenerationProvider.generate:68–172</a></td>
+              <td>Temperature 0, JSON response format, parse <code>choices[0].message.content</code></td>
+              <td><span class="status no">Không</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scope-note">
+        Queue constants nằm tại
+        <a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/config/infrastructure/RabbitMQConfig.java">RabbitMQConfig.java:13–16</a>:
+        <code>extraction.queue</code>, <code>ai.evaluation.queue</code> và <code>ai.evaluation.dlq</code>.
+      </p>
+    </section>
+
+    <section id="trace-extraction">
+      <h2>Trace A — Document Extraction &amp; Indexing</h2>
+      <div class="route-chain" aria-label="Document extraction chain">
+        <span>POST /api/documents</span>
+        <span>MinIO + DB</span>
+        <span>extraction.queue</span>
+        <span>POST /extract</span>
+        <span>chunk + embed</span>
+        <span>MySQL + Qdrant</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>Hop</th><th>Code part</th><th>File / line</th><th>Điều xảy ra</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="method">uploadDocument</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/DocumentController.java">DocumentController.java:61–82</a></td><td>Authorize request multipart và trả HTTP 202.</td></tr>
+            <tr><td>2</td><td><span class="method">uploadDocument</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentServiceImpl.java">DocumentServiceImpl.java:279–330</a></td><td>Tạo document pending, upload file vào MinIO, rồi đánh dấu uploaded.</td></tr>
+            <tr><td>3</td><td><span class="method">markDocumentAsUploaded</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentPersistenceService.java">DocumentPersistenceService.java:61–70</a></td><td>Set <code>UPLOADED</code>, lưu <code>fileUrl</code>, publish <code>DocumentUploadedEvent</code>.</td></tr>
+            <tr><td>4</td><td><span class="method">handleDocumentUploaded</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/event/DocumentUploadedEventListener.java">DocumentUploadedEventListener.java:17–21</a></td><td><code>AFTER_COMMIT</code>; chỉ enqueue sau khi transaction DB thành công.</td></tr>
+            <tr><td>5</td><td><span class="method">triggerExtraction</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SourceExtractionServiceImpl.java">SourceExtractionServiceImpl.java:27–49</a></td><td>Set <code>QUEUED</code>, clear lỗi, gửi documentId vào <code>extraction.queue</code>.</td></tr>
+            <tr><td>6</td><td><span class="method">handle</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/listener/DocumentExtractionListener.java">DocumentExtractionListener.java:16–19</a></td><td>Rabbit listener gọi <code>DocumentExtractionWorker.process</code>.</td></tr>
+            <tr><td>7</td><td><span class="method">process / processDocument</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java">DocumentExtractionWorkerImpl.java:52–144</a></td><td>Set <code>PROCESSING</code>; tạo signed download URL; gọi extract; import media; chunk; embed; lưu; upsert vector; cuối cùng <code>READY</code> hoặc <code>FAILED</code>.</td></tr>
+            <tr><td>8</td><td><span class="method">extractDocument</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java">AiModelClientImpl.java:101–150</a></td><td>POST <code>/extract</code> với filename + download URL; nhận ZIP tối đa 100 MB.</td></tr>
+            <tr><td>9</td><td><span class="method">extract_document</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/main.py">EvidencePilot_models/app/main.py:104–124</a></td><td>FastAPI gọi <code>create_extraction_bundle</code> và stream ZIP về Java.</td></tr>
+            <tr><td>10</td><td><span class="method">create_extraction_bundle / extract_with_mineru</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/extraction.py">app/extraction.py:71–78, 161–202</a></td><td>Download file từ Java, chạy MinerU, đóng gói text/media/metadata.</td></tr>
+            <tr><td>11</td><td><span class="method">embed</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/DocumentExtractionWorkerImpl.java">DocumentExtractionWorkerImpl.java:205–221</a></td><td>Batch text qua <code>/ai/embeddings/batch</code>; kiểm tra số vector và dimension.</td></tr>
+            <tr><td>12</td><td><span class="method">generate_embeddings</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/ollama_client.py">app/ollama_client.py:81–96</a></td><td>FastAPI gọi Ollama <code>/api/embed</code>; Java kết hợp dense + sparse vectors để upsert Qdrant.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <strong>Điểm dễ hiểu nhầm:</strong> <code>/extract</code> không nhận binary upload trực tiếp.
+        Java gửi một <code>download_url</code>; FastAPI gọi ngược về
+        <code>GET /api/documents/{id}/download?token=...</code> để lấy file.
+      </div>
+    </section>
+
+    <section id="trace-citation">
+      <h2>Trace B — Citation Review &amp; Source Matching</h2>
+      <div class="route-chain" aria-label="Citation review chain">
+        <span>save section</span>
+        <span>POST review</span>
+        <span>ai.evaluation.queue</span>
+        <span>retrieve Qdrant</span>
+        <span>POST /ai/generate</span>
+        <span>validate + persist</span>
+        <span>poll job</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>Hop</th><th>Code part</th><th>File / line</th><th>Điều xảy ra</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="method">handleRunAiReview</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.jsx:882–937</a></td><td>Lưu draft trước; POST review; poll job; sau SUCCESS tải traces và source matches.</td></tr>
+            <tr><td>2</td><td><span class="method">reviewSection</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.java:321–344</a></td><td>Authorize write access, tính fingerprint, submit async job.</td></tr>
+            <tr><td>3</td><td><span class="method">submitSectionCitationReview</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:74–101</a></td><td>Reuse active job khi project/document/section/fingerprint giống nhau; kind là <code>SECTION_CITATION_REVIEW</code>.</td></tr>
+            <tr><td>4</td><td><span class="method">submit / publish</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:61–72, 496–504</a></td><td>Lưu <code>PENDING</code> vào <code>ai_evaluation_jobs</code>; publish jobId lên <code>ai.evaluation.queue</code>.</td></tr>
+            <tr><td>5</td><td><span class="method">handle / process</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/listener/AiEvaluationListener.java">AiEvaluationListener.java:20–41</a></td><td>Rabbit consumer gọi service; job chuyển <code>PENDING → PROCESSING → SUCCESS/FAILED</code>.</td></tr>
+            <tr><td>6</td><td><span class="method">run</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:205–272</a></td><td>Dispatch theo kind; review thành công thì materialize Evidence Trace round.</td></tr>
+            <tr><td>7</td><td><span class="method">SectionCitationReviewService.run</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java">SectionCitationReviewService.java:88–129</a></td><td>Verify saved active section + fingerprint; hit snapshot cache hoặc generate; lưu snapshot và audit.</td></tr>
+            <tr><td>8</td><td><span class="method">fingerprint / generate</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java">SectionCitationReviewService.java:178–293</a></td><td>Hash rule/prompt/standard/content/corpus; chunk 8.000 ký tự, overlap 400; gom tối đa 10 findings.</td></tr>
+            <tr><td>9</td><td><span class="method">retrieveEvidence</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java">SectionCitationReviewService.java:308–337</a></td><td>Embed candidate claims; Qdrant topK=5; gom tối đa 12 evidence chunks, mỗi text tối đa 1.200 ký tự.</td></tr>
+            <tr><td>10</td><td><span class="method">generateChunkReview</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java">SectionCitationReviewService.java:354–384</a></td><td>Gọi model với strict JSON; invalid schema được retry một lần.</td></tr>
+            <tr><td>11</td><td><span class="method">generateForReview / generate</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiModelClientImpl.java">AiModelClientImpl.java:75–99</a></td><td>Java POST FastAPI <code>/ai/generate</code>; giữ status 429/502/503 để UI map lỗi.</td></tr>
+            <tr><td>12</td><td><span class="method">OpenAICompatibleGenerationProvider.generate</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot_models/app/generation.py">app/generation.py:68–172</a></td><td>POST provider chat completions, temperature 0, parse <code>choices[0].message.content</code>.</td></tr>
+            <tr><td>13</td><td><span class="method">pollAiJob</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.jsx:212–231</a></td><td>GET job mỗi 1,5 giây, tối đa 240 lần (~6 phút); đọc <code>job.result</code> khi SUCCESS.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="trace-block">
+        <h3>Nhánh Source Matching sau review</h3>
+        <p>
+          <span class="method">fetchAiReviewSources</span> gửi mảng finding tới
+          <code>POST .../review/source-matches</code>. Job <code>SOURCE_MATCHES</code> sau đó gọi
+          <a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/SectionCitationReviewService.java">SectionCitationReviewService.sourceMatches:131–176</a>,
+          embed excerpt, tìm Qdrant top 20 và giữ tối đa 3 source document khác nhau cho mỗi finding.
+        </p>
+        <pre><code>// AiEvaluationServiceImpl.submitSourceMatches:121–137
+payload["findings"] = findings;        // JSON array
+
+// AiEvaluationServiceImpl.runSourceMatches:290–302
+treeToValue(payload["findings"],
+            SectionReviewSourceMatchRequest.class); // expects wrapper object</code></pre>
+        <p class="mini">
+          Đây là contract mismatch đã xác nhận trong code hiện tại: review chính có thể SUCCESS,
+          nhưng job SOURCE_MATCHES fail khi deserialize.
+        </p>
+      </article>
+
+      <article class="trace-block">
+        <h3>Khi Student bấm “Insert citation”</h3>
+        <p>
+          <a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Student/WorkspaceLayout.jsx">WorkspaceLayout.handleInsertReviewCitation:955–1014</a>
+          xác định lại exact excerpt, chèn <code>\cite{citationKey}</code>, PUT section, rồi PATCH trace với
+          <code>studentAction=ADD_CITATION</code>, sourceId, chunkId, evidence quote và relation
+          <code>SUPPORTS</code>. Đây là hai write riêng: section content trước, Evidence Trace sau.
+        </p>
+      </article>
+    </section>
+
+    <section id="trace-evidence">
+      <h2>Trace C — Trace Evidence / Evidence Trace, AI Recheck &amp; Instructor Telemetry</h2>
+      <div class="callout">
+        <strong>Frontend entry:</strong>
+        Student mở <code>/student/projects/:projectId</code> và thao tác trong AI Review drawer;
+        Instructor mở <code>/instructor/projects/:id/evidence-traces</code>.
+        Hai page route được khai báo tại
+        <a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/App.jsx">FE/src/App.jsx:74–77, 95–97</a>.
+      </div>
+      <div class="route-chain" aria-label="Evidence trace chain">
+        <span>Student AI Review</span>
+        <span>review materialize</span>
+        <span>student PATCH trace</span>
+        <span>review vòng kế tiếp</span>
+        <span>TRACE_RECHECK</span>
+        <span>Instructor Evidence Trace</span>
+        <span>telemetry</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>Hop</th><th>Code part</th><th>File / line</th><th>Điều xảy ra</th></tr></thead>
+          <tbody>
+            <tr><td>0A</td><td><span class="method">Student page route</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/App.jsx">App.jsx:95–97</a></td><td><code>/student/projects/:projectId</code> render <code>WorkspaceLayout</code>; Student xem findings, source candidates và section traces.</td></tr>
+            <tr><td>0B</td><td><span class="method">Instructor page route</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/App.jsx">App.jsx:74–77</a></td><td><code>/instructor/projects/:id/evidence-traces</code> render <code>EvidenceTraceReview</code>.</td></tr>
+            <tr><td>1</td><td><span class="method">materialize</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/EvidenceTraceService.java">EvidenceTraceService.java:63–104</a></td><td>Mỗi review tạo round và trace rows từ findings, kể cả khi chưa có student action.</td></tr>
+            <tr><td>2</td><td><span class="method">listSectionTraces</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/EvidenceTraceService.java">EvidenceTraceService.java:259–267</a></td><td>Student UI đọc trace của document + section.</td></tr>
+            <tr><td>3</td><td><span class="method">decide</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/EvidenceTraceService.java">EvidenceTraceService.java:106–153</a></td><td>Validate trace chưa bị instructor lock; lưu action, explanation, after passage/fingerprint/version và source evidence.</td></tr>
+            <tr><td>4</td><td><span class="method">run</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:205–272</a></td><td>Khi review vòng mới nối được với vòng trước đã có action, submit job <code>TRACE_RECHECK</code>.</td></tr>
+            <tr><td>5</td><td><span class="method">recheck</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/EvidenceTraceService.java">EvidenceTraceService.java:170–248</a></td><td>AI so sánh revision và ghi advisory judgment/reason; không thay instructor judgment.</td></tr>
+            <tr><td>6</td><td><span class="method">loadEvidence</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/EvidenceTraceReview.jsx">EvidenceTraceReview.jsx:32–45</a></td><td>Instructor gọi song song traces + telemetry.</td></tr>
+            <tr><td>7</td><td><span class="method">review</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/EvidenceTraceService.java">EvidenceTraceService.java:269–285</a></td><td>Lưu instructor judgment/feedback và map outcome.</td></tr>
+            <tr><td>8</td><td><span class="method">telemetry / counts</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/TraceTelemetryService.java">TraceTelemetryService.java:27–89, 124–152</a></td><td>Aggregate project → section → round; tính action rate, effective rate và average time to action.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <strong>Ownership metric:</strong> AI recheck chỉ là advisory.
+        <code>effectiveRate</code> lấy từ instructor judgment; <code>averageTimeToActionMs</code>
+        lấy từ review round đến student action, không phải model latency.
+      </div>
+    </section>
+
+    <section id="trace-suggestions">
+      <h2>Trace D — AI Generate Suggestions / Instructor Section Suggestions</h2>
+      <div class="callout">
+        <strong>Frontend entry:</strong>
+        Instructor mở <code>/instructor/requests/:projectId</code>, chọn paper + section + review guide,
+        rồi bấm <strong>Generate Suggestions</strong>. Page route render
+        <code>ReviewSpace</code> tại
+        <a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/App.jsx">FE/src/App.jsx:80–83</a>.
+      </div>
+      <div class="route-chain" aria-label="Section suggestion chain">
+        <span>Instructor ReviewSpace</span>
+        <span>GET review guides</span>
+        <span>POST suggestions</span>
+        <span>SECTION_SUGGESTION job</span>
+        <span>retrieve + generate</span>
+        <span>validate 1–3 items</span>
+        <span>inject feedback draft</span>
+        <span>explicit submit</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead><tr><th>Hop</th><th>Code part</th><th>File / line</th><th>Điều xảy ra</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td><span class="method">Instructor page route</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/App.jsx">App.jsx:80–83</a></td><td><code>/instructor/requests/:projectId</code> render <code>ReviewSpace</code>; guide được tải qua <code>GET /api/review-guides</code>.</td></tr>
+            <tr><td>1</td><td><span class="method">handleGenerateSuggestions</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/ReviewSpace.jsx">ReviewSpace.jsx:370–397</a></td><td>POST sectionType, poll job và đưa result vào state.</td></tr>
+            <tr><td>2</td><td><span class="method">suggestSection</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/PaperController.java">PaperController.java:421–443</a></td><td>Authorize instructor/project/section và trả HTTP 202 + jobId.</td></tr>
+            <tr><td>3</td><td><span class="method">submitSectionSuggestion</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:103–119</a></td><td>Lưu payload section/document/type và publish kind <code>SECTION_SUGGESTION</code>.</td></tr>
+            <tr><td>4</td><td><span class="method">run</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:205–272</a></td><td>Load section đã lưu; reject section rỗng; dispatch sang suggestion processor.</td></tr>
+            <tr><td>5</td><td><span class="method">sectionSuggestionResult</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:304–340</a></td><td>Load ReviewGuide hoặc DEFAULT, retrieve evidence, build prompt, gọi model.</td></tr>
+            <tr><td>6</td><td><span class="method">validateSuggestions / parseSuggestionItems</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:342–366, 445–478</a></td><td>Chấp nhận 0–3 item; kiểm tra quote, evidence IDs và giới hạn text; invalid output thành 502.</td></tr>
+            <tr><td>7</td><td><span class="method">process</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/service/impl/AiEvaluationServiceImpl.java">AiEvaluationServiceImpl.java:139–162</a></td><td>Lưu suggestion array vào <code>ai_evaluation_jobs.result_json</code>, set <code>SUCCESS</code> và <code>completed_at</code>.</td></tr>
+            <tr><td>8</td><td><span class="method">pollAiJob</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/ReviewSpace.jsx">ReviewSpace.jsx:356–368</a></td><td>GET <code>/api/jobs/{jobId}</code> mỗi 1,5 giây; khi SUCCESS đưa <code>job.result</code> lên UI.</td></tr>
+            <tr><td>9</td><td><span class="method">injectIntoFeedback</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/ReviewSpace.jsx">ReviewSpace.jsx:399–408</a></td><td>Chỉ thêm suggestion vào feedback draft; chưa persist và không tự sửa paper section.</td></tr>
+            <tr><td>10</td><td><span class="method">handleSubmitFeedback / comment</span></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/FE/src/pages/Instructor/ReviewSpace.jsx">ReviewSpace.jsx:281–301</a><br><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/controller/FeedbackController.java">FeedbackController.java:69–83, 101–115</a></td><td>Chỉ khi Instructor submit form, UI mới POST <code>/api/feedback-requests/{id}/feedback</code> hoặc PATCH <code>/api/instructor-feedback/{id}</code> để persist.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <strong>Persistence boundary:</strong> output AI tồn tại trong <code>ai_evaluation_jobs.result_json</code>.
+        Thao tác “Insert as draft” chỉ đổi React state; nội dung trở thành feedback bền vững sau lần submit riêng vào
+        <code>instructor_feedbacks</code>. Code hiện chưa lưu event generate → insert → submit, nên chưa tính được acceptance rate.
+      </div>
+      <div class="callout bad" style="margin-top:14px">
+        <strong>Polling gap:</strong> <code>ReviewSpace.pollAiJob:356–368</code> hiện không có max poll/timeout,
+        khác Student Citation Review đã giới hạn khoảng 6 phút.
+      </div>
+    </section>
+
+    <section id="storage-map">
+      <h2>Output đi vào đâu?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Store / table</th><th>Owner model/code</th><th>Dữ liệu chính</th><th>Được đọc bởi</th></tr></thead>
+          <tbody>
+            <tr><td><code>documents</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/Document.java">Document.java:15–142</a></td><td>File metadata, processing status/error, chunk count, extraction quality</td><td>Student/Admin document APIs</td></tr>
+            <tr><td><code>document_chunks</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/DocumentChunk.java">DocumentChunk.java:11–49</a></td><td>Chunk index + extracted text</td><td>Retrieval, source display, evidence validation</td></tr>
+            <tr><td><code>ai_evaluation_jobs</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/AiEvaluationJob.java">AiEvaluationJob.java:16–65</a></td><td>Kind, payload, status, result/error, created/started/completed timestamps</td><td><code>GET /api/jobs/{jobId}</code></td></tr>
+            <tr><td><code>review_snapshots</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/ReviewSnapshot.java">ReviewSnapshot.java:12–38</a></td><td>Input fingerprint + response JSON cache</td><td>Citation Review cache lookup</td></tr>
+            <tr><td><code>citation_review_rounds</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/CitationReviewRound.java">CitationReviewRound.java:20–68</a></td><td>Section version/fingerprint, generation meta, summary, complete flag</td><td>Evidence Trace linking + telemetry</td></tr>
+            <tr><td><code>evidence_revision_traces</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/EvidenceRevisionTrace.java">EvidenceRevisionTrace.java:25–145</a></td><td>Finding, student action, before/after evidence, AI recheck, instructor judgment</td><td>Student trace panel + Instructor Evidence Trace</td></tr>
+            <tr><td><code>instructor_feedbacks</code></td><td><a class="file-ref" href="file:///E:/Code/SEP490/EvidencePilot/BE/src/main/java/com/evidencepilot/model/InstructorFeedback.java">InstructorFeedback.java:12–80</a></td><td>Feedback đã được Instructor submit; suggestion chỉ đi vào đây sau bước submit riêng</td><td>Instructor ReviewSpace + Student feedback flow</td></tr>
+            <tr><td>MinIO</td><td><span class="method">DocumentServiceImpl / extraction worker</span></td><td>Raw source, extracted bundle/media</td><td>Download, preview, processing</td></tr>
+            <tr><td>Qdrant</td><td><span class="method">DocumentExtractionWorkerImpl / SourceMatchingService</span></td><td>Dense + sparse vector và chunk payload</td><td>Citation Review, Source Matching, Section Suggestions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scope-note">
+        File/line là baseline tại commit ghi ở đầu trang. Đây là code trace tĩnh; chưa phải runtime span hay distributed trace.
+      </p>
+    </section>
+
+    <section>
+      <h2>Citation Review hoạt động như thế nào?</h2>
+      <ol class="steps">
+        <li><strong>Save trước khi review.</strong><br>Frontend lưu section rồi gửi <code>POST /api/papers/{documentId}/sections/{sectionId}/review</code>.</li>
+        <li><strong>Fingerprint và chống trùng job.</strong><br>Backend hash version, prompt, standard, section content và source corpus; job active cùng input được reuse.</li>
+        <li><strong>Cache hoặc generate.</strong><br>Snapshot có fingerprint phù hợp được trả lại; nếu không, content được chia chunk để xử lý.</li>
+        <li><strong>Retrieve evidence.</strong><br>Candidate claims được embed; Qdrant tìm chunk gần nhất trong các SOURCE document đang active.</li>
+        <li><strong>LLM critique.</strong><br>Model chạy temperature 0 và chỉ được trả hai loại: <code>UNSUBSTANTIATED_CLAIM</code> hoặc <code>SOURCE_DISCREPANCY</code>.</li>
+        <li><strong>Strict validation.</strong><br>Server kiểm tra JSON, exact excerpt, ID evidence, verbatim quote và relation; invalid schema được thử lại một lần.</li>
+        <li><strong>Partial semantics.</strong><br>Nếu ít nhất một chunk thành công, job có thể <code>SUCCESS</code> nhưng response là <code>complete=false</code> kèm <code>limitations</code>.</li>
+        <li><strong>Persist và poll.</strong><br>Snapshot, audit và evidence trace round được lưu; Student UI poll mỗi 1,5 giây, tối đa khoảng 6 phút.</li>
+      </ol>
+      <div class="badges">
+        <span class="badge">Review version: section-critique-v3</span>
+        <span class="badge">Rule catalog: critique-rules-v2</span>
+        <span class="badge">Max findings: 10</span>
+        <span class="badge">Source candidates/finding: 3</span>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2>Metric hiện có</h2>
+      <div class="grid">
+        <article class="card good">
+          <h3>HITL / business metrics</h3>
+          <ul>
+            <li>Review rounds và findings</li>
+            <li>Addressed / unaddressed</li>
+            <li>Pending instructor</li>
+            <li>Effective / partial / ineffective</li>
+            <li>Action rate và effective rate</li>
+            <li>Finding delta giữa các round</li>
+          </ul>
+        </article>
+        <article class="card good">
+          <h3>Extraction operations</h3>
+          <ul>
+            <li>Queued / processing / ready / failed</li>
+            <li>Chunk count</li>
+            <li>Processing error</li>
+            <li>Tối đa 50 row/status trên admin queue</li>
+          </ul>
+        </article>
+        <article class="card good">
+          <h3>Infrastructure health</h3>
+          <ul>
+            <li>Database, Qdrant, MinIO, RabbitMQ</li>
+            <li>Latency của dependency checks</li>
+            <li>AI worker, generation provider và model</li>
+            <li>AI service status: ok / degraded</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <strong>Không nhầm metric:</strong> <code>averageTimeToActionMs</code> là thời gian từ review round đến hành động của sinh viên,
+        không phải AI inference latency. <code>effectiveRate</code> dùng judgment của giảng viên, không dùng AI recheck tự chấm.
+      </div>
+    </section>
+
+    <section>
+      <h2>Metric còn thiếu</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Hiện trạng</th><th>Đề xuất nguồn đo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Job throughput theo kind/status</td><td><span class="status no">Chưa có</span></td><td>Aggregate <code>ai_evaluation_jobs</code></td></tr>
+            <tr><td>Queue wait và processing latency</td><td><span class="status partial">Có timestamp, chưa aggregate</span></td><td><code>createdAt → startedAt → completedAt</code></td></tr>
+            <tr><td>Provider/API latency</td><td><span class="status no">Chưa có</span></td><td>Timer quanh <code>/extract</code>, embeddings và generate</td></tr>
+            <tr><td>Cache-hit rate</td><td><span class="status no">Chưa có</span></td><td>Counter khi review snapshot hit/miss</td></tr>
+            <tr><td>Retry/rate-limit/invalid-schema rate</td><td><span class="status no">Chưa có</span></td><td>Counter theo endpoint, status và job kind</td></tr>
+            <tr><td>Token usage và estimated cost</td><td><span class="status no">Response hiện bỏ usage</span></td><td>Provider <code>usage</code> + model price table</td></tr>
+            <tr><td>Source-match coverage</td><td><span class="status no">Chưa có</span></td><td>% finding có ≥1 candidate, score distribution</td></tr>
+            <tr><td>Suggestion acceptance</td><td><span class="status no">Chưa có</span></td><td>Track generate → inject into feedback</td></tr>
+            <tr><td>Precision/recall hoặc false-positive rate</td><td><span class="status partial">Chỉ có proxy HITL</span></td><td>Labeled evaluation set + instructor judgment</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Vấn đề đã xác nhận trong source</h2>
+      <div class="callout bad">
+        <strong>Source Matching contract mismatch:</strong> submit job ghi <code>findings</code> thành JSON array,
+        nhưng worker deserialize chính array đó thành <code>SectionReviewSourceMatchRequest</code> object.
+        Vì vậy Citation Review chính có thể <code>SUCCESS</code> trong khi <code>SOURCE_MATCHES</code> là <code>FAILED</code>.
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <article class="card warn">
+          <h3>Tài liệu rule bị stale</h3>
+          <p><code>AI-Review-Citation-Rules.md</code> vẫn ghi version và taxonomy cũ.</p>
+        </article>
+        <article class="card warn">
+          <h3>Polling chưa đồng nhất</h3>
+          <p>Student Citation Review đã bounded; Instructor Section Suggestions vẫn poll vô hạn.</p>
+        </article>
+        <article class="card warn">
+          <h3>SUCCESS không đồng nghĩa complete</h3>
+          <p>Cần đọc thêm <code>complete</code> và <code>limitations</code> khi đánh giá Citation Review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nguồn đã đối chiếu</h2>
+      <ul>
+        <li><strong>Report 4 chính thức:</strong> <span class="path">E:\Code\SEP490\docs\reports\Report4_Software Design Document.docx</span></li>
+        <li><strong>Detailed Design source:</strong> <span class="path">E:\Code\SEP490\artifacts\codex\report4-detailed-design\Report4_Detailed_Design_Mermaid.md</span></li>
+        <li><strong>Citation Review service:</strong> <span class="path">E:\Code\SEP490\EvidencePilot\BE\src\main\java\com\evidencepilot\service\impl\SectionCitationReviewService.java</span></li>
+        <li><strong>Async AI jobs:</strong> <span class="path">E:\Code\SEP490\EvidencePilot\BE\src\main\java\com\evidencepilot\service\impl\AiEvaluationServiceImpl.java</span></li>
+        <li><strong>HITL telemetry:</strong> <span class="path">E:\Code\SEP490\EvidencePilot\BE\src\main\java\com\evidencepilot\service\TraceTelemetryService.java</span></li>
+        <li><strong>FastAPI AI service:</strong> <span class="path">E:\Code\SEP490\EvidencePilot_models\app</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      EvidencePilot AI Workflow &amp; Metrics Summary · Source-level baseline · Không chứa credentials hoặc runtime secrets
+    </footer>
+  </main>
+</body>
+</html>
